@@ -860,7 +860,7 @@
         .sheet-close { top: calc(.75rem + env(safe-area-inset-top, 0px)); right: calc(.75rem + env(safe-area-inset-right, 0px)); }
         .bottom-nav {
           display: grid;
-          grid-template-columns: repeat(6, minmax(0, 1fr));
+          grid-template-columns: repeat(7, minmax(0, 1fr));
           position: fixed;
           left: 0;
           right: 0;
@@ -870,26 +870,26 @@
           backdrop-filter: blur(12px);
           -webkit-backdrop-filter: blur(12px);
           border-top: 1px solid var(--line);
-          padding: .25rem .2rem calc(.25rem + env(safe-area-inset-bottom, 0px));
+          padding: .22rem .12rem calc(.22rem + env(safe-area-inset-bottom, 0px));
         }
         .bnav-btn {
           display: flex;
           flex-direction: column;
           align-items: center;
           justify-content: center;
-          gap: .15rem;
+          gap: .12rem;
           background: transparent;
           border: 0;
           color: var(--ink-faint);
-          font-size: .66rem;
+          font-size: .62rem;
           font-weight: 600;
-          letter-spacing: .02em;
-          padding: .35rem .15rem;
+          letter-spacing: .01em;
+          padding: .32rem .08rem;
           min-height: 3.1rem;
           cursor: pointer;
           border-radius: 8px;
         }
-        .bnav-btn svg { width: 1.15rem; height: 1.15rem; }
+        .bnav-btn svg { width: 1.1rem; height: 1.1rem; }
         .bnav-btn[aria-current="page"] { color: var(--gold); background: var(--gold-soft); }
       }
       @media (max-width: 480px) {
@@ -897,16 +897,196 @@
         .top-shield-pill { max-width: 120px; }
       }
 
+      /* ================= COMPLETION TRACKER (PLAYABLE WALKTHROUGH / ATT) ================= */
+      .trk-hero {
+        display: grid;
+        grid-template-columns: 210px minmax(0, 1fr);
+        gap: 1.25rem;
+        background: linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,0)), var(--bg-raise);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius);
+        padding: 1.25rem 1.35rem;
+        margin-bottom: 1.15rem;
+        align-items: center;
+      }
+      .trk-ring-box { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .35rem; }
+      .trk-ring-wrap { position: relative; width: 124px; height: 124px; }
+      .trk-ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+      .trk-ring-bg { fill: none; stroke: var(--bg-sink); stroke-width: 10; }
+      .trk-ring-fg { fill: none; stroke: var(--gold); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset .35s ease; }
+      .trk-ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .trk-ring-pct { font-family: "Cinzel", serif; font-size: 1.55rem; font-weight: 700; color: var(--ink); line-height: 1; font-variant-numeric: tabular-nums; }
+      .trk-ring-sub { font-size: .78rem; color: var(--ink-faint); margin-top: .2rem; font-variant-numeric: tabular-nums; }
+      .trk-ring-caption { font-family: "Cinzel", serif; font-size: .72rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--gold); }
+
+      .trk-cats { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); }
+      .trk-cat-card {
+        text-align: left;
+        background: var(--bg-sink);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: .72rem .85rem;
+        cursor: pointer;
+        color: var(--ink);
+        transition: border-color .14s ease, background .14s ease;
+      }
+      .trk-cat-card:hover { border-color: var(--line-strong); background: var(--bg-raise-hover); }
+      .trk-cat-card[aria-pressed="true"] { border-color: var(--gold); background: var(--gold-soft); }
+      .trk-cat-top { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem; margin-bottom: .35rem; }
+      .trk-cat-name { font-family: "Cinzel", serif; font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); }
+      .trk-cat-num { font-size: .82rem; font-weight: 600; color: var(--gold); font-variant-numeric: tabular-nums; }
+      .trk-bar-track { height: 6px; border-radius: 999px; background: var(--bg-raise); border: 1px solid var(--line); overflow: hidden; }
+      .trk-bar-fill { height: 100%; background: var(--gold); border-radius: 999px; transition: width .25s ease; }
+
+      .trk-upnext {
+        background: linear-gradient(180deg, var(--gold-soft), var(--bg-raise) 75%);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius);
+        padding: 1.05rem 1.25rem;
+        margin-bottom: 1.15rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .85rem 1.2rem;
+      }
+      .trk-upnext-body { flex: 1 1 320px; min-width: 0; }
+      .trk-upnext-kicker { font-family: "Cinzel", serif; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: .22rem; }
+      .trk-upnext-title { margin: 0; font-size: 1.18rem; line-height: 1.3; color: var(--ink); }
+      .trk-upnext-meta { margin: .35rem 0 0; font-size: .92rem; color: var(--ink-soft); display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .55rem; }
+      .trk-upnext-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+
+      .trk-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .55rem .75rem;
+        margin-bottom: 1rem;
+      }
+      .trk-toolbar input[type="search"] {
+        flex: 1 1 220px;
+        min-height: 2.75rem;
+        padding: .45rem .85rem;
+        font-size: .94rem;
+        color: var(--ink);
+        background: var(--bg-raise);
+        border: 1px solid var(--line-strong);
+        border-radius: 9px;
+      }
+      .trk-toolbar input[type="search"]:focus { border-color: var(--gold); outline: none; }
+      .trk-toggle-btn {
+        font-size: .86rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+        background: var(--bg-raise);
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        padding: .42rem .9rem;
+        min-height: 2.75rem;
+        cursor: pointer;
+      }
+      .trk-toggle-btn[aria-pressed="true"] { background: var(--arcane-soft); border-color: var(--arcane); color: var(--arcane); }
+      .trk-reset-btn {
+        font-size: .84rem;
+        font-weight: 600;
+        color: var(--ink-faint);
+        background: transparent;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: .4rem .85rem;
+        min-height: 2.75rem;
+        cursor: pointer;
+      }
+      .trk-reset-btn:hover { border-color: var(--danger); color: var(--danger); }
+      .trk-reset-btn.arm { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+
+      .trk-groups { display: grid; gap: .85rem; }
+      .trk-group {
+        background: var(--bg-raise);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+      .trk-group.is-done { border-color: color-mix(in srgb, var(--good) 45%, var(--line)); }
+      .trk-group summary {
+        list-style: none;
+        cursor: pointer;
+        padding: .85rem 1.1rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .45rem .85rem;
+        min-height: 3.1rem;
+      }
+      .trk-group summary::-webkit-details-marker { display: none; }
+      .trk-caret { color: var(--gold); font-size: .9rem; transition: transform .16s ease; display: inline-block; flex: none; }
+      .trk-group[open] .trk-caret { transform: rotate(90deg); }
+      .trk-group-title { font-family: "Cinzel", serif; font-size: 1rem; font-weight: 600; color: var(--ink); flex: 1 1 200px; min-width: 0; }
+      .trk-group-meta { display: flex; align-items: center; gap: .6rem; flex: none; }
+      .trk-group-count { font-size: .84rem; font-weight: 600; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+      .trk-group-bar { width: 84px; height: 6px; border-radius: 999px; background: var(--bg-sink); border: 1px solid var(--line); overflow: hidden; }
+      .trk-group-bar > span { display: block; height: 100%; background: var(--gold); border-radius: 999px; }
+      .trk-group.is-done .trk-group-bar > span { background: var(--good); }
+      .trk-group-body { border-top: 1px solid var(--line); padding: .55rem .85rem .85rem; display: grid; gap: .38rem; }
+      .trk-group-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: .2rem .15rem .45rem; border-bottom: 1px dashed var(--line); margin-bottom: .25rem; }
+      .trk-group-note { font-size: .84rem; color: var(--ink-faint); }
+      .trk-bulk-btn { font-size: .8rem; font-weight: 600; color: var(--arcane); background: var(--bg-sink); border: 1px solid var(--line); border-radius: 999px; padding: .26rem .72rem; min-height: 2.2rem; cursor: pointer; }
+      .trk-bulk-btn:hover { border-color: var(--arcane); }
+
+      .trk-row {
+        display: flex;
+        align-items: flex-start;
+        gap: .65rem;
+        padding: .52rem .65rem;
+        border-radius: 9px;
+        background: var(--bg-sink);
+        border: 1px solid var(--line);
+        transition: border-color .14s ease, opacity .14s ease;
+      }
+      .trk-row.done { opacity: .76; border-color: color-mix(in srgb, var(--good) 35%, var(--line)); }
+      .trk-row.is-next { border-color: var(--gold); background: linear-gradient(90deg, var(--gold-soft), var(--bg-sink) 65%); }
+      .trk-check {
+        flex: none;
+        width: 1.35rem;
+        height: 1.35rem;
+        margin-top: .16rem;
+        accent-color: var(--gold);
+        cursor: pointer;
+      }
+      .trk-row-main { flex: 1 1 auto; min-width: 0; }
+      .trk-row-top { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; }
+      .trk-row-title { font-weight: 600; font-size: .96rem; color: var(--ink); line-height: 1.35; overflow-wrap: break-word; }
+      .trk-row.done .trk-row-title { text-decoration: line-through; text-decoration-color: var(--ink-faint); color: var(--ink-soft); }
+      .trk-id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .74rem; color: var(--ink-faint); background: var(--bg-raise); border: 1px solid var(--line); border-radius: 5px; padding: .04rem .36rem; }
+      .trk-badge { font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: .08rem .48rem; border: 1px solid; }
+      .trk-badge.synced { background: var(--good-soft); color: var(--good); border-color: var(--good); }
+      .trk-badge.next { background: var(--gold-soft); color: var(--gold); border-color: var(--gold); }
+      .trk-row-sub { margin-top: .22rem; font-size: .86rem; color: var(--ink-faint); display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; line-height: 1.4; }
+      .trk-open-btn { font-size: .82rem; font-weight: 600; color: var(--arcane); background: var(--bg-raise); border: 1px solid var(--line-strong); border-radius: 999px; padding: .24rem .7rem; min-height: 2.2rem; cursor: pointer; flex: none; }
+      .trk-open-btn:hover { border-color: var(--arcane); background: var(--arcane-soft); }
+      .trk-lock-row { display: flex; align-items: center; gap: .55rem; padding: .7rem .8rem; border: 1px dashed var(--danger); border-radius: 9px; background: var(--danger-soft); color: var(--danger); font-size: .9rem; font-weight: 600; }
+
+      @media (max-width: 959px) {
+        .trk-hero { grid-template-columns: 1fr; padding: 1rem; gap: .95rem; }
+        .trk-cats { grid-template-columns: 1fr 1fr; }
+        .trk-toolbar input[type="search"] { font-size: 1.0625rem; }
+        .trk-check { width: 1.5rem; height: 1.5rem; }
+        .trk-open-btn, .trk-bulk-btn { min-height: 2.75rem; }
+      }
+      @media (max-width: 420px) {
+        .trk-cats { grid-template-columns: 1fr; }
+      }
+
       /* ================= PRINT ================= */
       @media print {
         :root, :root[data-theme="dark"] { --bg: #fff; --bg-rail: #fff; --bg-raise: #fff; --bg-sink: #f6f4ef; --ink: #111; --ink-soft: #2b2b2b; --ink-faint: #555; --line: #ccc; --line-strong: #999; --gold: #5e3b00; --gold-soft: #f7ebd0; --gold-ink: #fff; --arcane: #075e6b; --arcane-soft: #eef7f6; --sand: #7d5510; --sand-soft: #faf3e0; --danger: #8f2340; --danger-soft: #fceef2; --good: #245c2a; --good-soft: #edf6ec; --shadow: none; color-scheme: light; }
         body { background: #fff; color: #111; font-size: 10.5pt; }
         .app-shell { display: block; }
-        .sidebar, .topbar, .bottom-nav, .skip-link, .scrim, .sheet, .chron-copy, .quick-actions, .comp-actions, .deck-split, .filters, .tl-tools, .tl-toggle, .subtabs, .quiz-actions, .ex-meta, .codex-index { display: none !important; }
+        .sidebar, .topbar, .bottom-nav, .skip-link, .scrim, .sheet, .chron-copy, .quick-actions, .comp-actions, .deck-split, .filters, .tl-tools, .tl-toggle, .subtabs, .quiz-actions, .ex-meta, .codex-index, .trk-toolbar, .trk-upnext-actions, .trk-bulk-btn { display: none !important; }
         .stage { max-width: none; padding: 0; }
         .view-panel.active, .subpanel.active { display: block !important; }
         .codex-workspace { display: block; }
-        .chronicle-panel, .codex-article, .tl-card, .glance-row, .grudge-row, .gloss-card, .branch, .callout, .beats li, .steps li { box-shadow: none; break-inside: avoid; }
+        .chronicle-panel, .codex-article, .tl-card, .glance-row, .grudge-row, .gloss-card, .branch, .callout, .beats li, .steps li, .trk-group { box-shadow: none; break-inside: avoid; }
       }
     </style>
   </head>
@@ -922,6 +1102,7 @@
         </div>
         <nav class="side-nav" id="side-nav">
           <button type="button" class="nav-btn" data-view="chronicle" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="nav-label">Chronicle</span></button>
+          <button type="button" class="nav-btn" data-view="tracker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg><span class="nav-label">Tracker</span><span class="nav-count" id="nav-tracker-pct">0%</span></button>
           <button type="button" class="nav-btn" data-view="encyclopedia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="nav-label">Encyclopedia</span><span class="nav-count">31</span></button>
           <button type="button" class="nav-btn" data-view="timeline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M6 8.5v7M12 6h8M12 12h8M12 18h6"/></svg><span class="nav-label">Timeline</span><span class="nav-count">23</span></button>
           <button type="button" class="nav-btn" data-view="lore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg><span class="nav-label">Factions &amp; Lore</span><span class="nav-count">6</span></button>
@@ -985,6 +1166,7 @@
                 <p class="chronicle-prompt">Set your campaign checkpoint below — or drop your <code>KareshSync.lua</code> export — and your Play-Along Command Deck locks future spoilers across the entire encyclopedia while briefing you on what just happened and who to speak with next.</p>
                 <div class="quick-actions">
                   <button type="button" class="btn-primary" id="qa-sync">Sync KareshSync.lua</button>
+                  <button type="button" class="btn-secondary" id="qa-tracker">Open Completion Tracker</button>
                   <button type="button" class="btn-secondary" id="qa-codex">Browse Encyclopedia (31)</button>
                   <button type="button" class="btn-secondary" id="qa-story">Read 60-Second Story</button>
                 </div>
@@ -1067,7 +1249,52 @@
             </section>
           </div>
 
-          <!-- ==================== VIEW 2: ENCYCLOPEDIA (CODEX) ==================== -->
+          <!-- ==================== VIEW 2: COMPLETION TRACKER & PLAYABLE WALKTHROUGH ==================== -->
+          <div class="view-panel" id="view-tracker" data-panel="tracker">
+            <div class="view-head">
+              <div>
+                <h2>Completion Tracker &amp; Walkthrough</h2>
+                <p>Track all 95 campaign quests, 8 catch-up steps, 12 bosses, 31 Codex dossiers read, and 12 quiz answers — synced from WoW or checked manually, while honoring your Spoiler Shield.</p>
+              </div>
+            </div>
+
+            <div class="trk-hero">
+              <div class="trk-ring-box">
+                <div class="trk-ring-wrap">
+                  <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="trk-ring-bg" cx="60" cy="60" r="50" />
+                    <circle class="trk-ring-fg" id="trk-ring-fg" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
+                  </svg>
+                  <div class="trk-ring-center">
+                    <span class="trk-ring-pct" id="trk-pct">0%</span>
+                    <span class="trk-ring-sub" id="trk-ratio">0 / 158</span>
+                  </div>
+                </div>
+                <span class="trk-ring-caption">K'aresh Completion</span>
+              </div>
+              <div class="trk-cats" id="trk-cats" role="group" aria-label="Filter tracker by category"></div>
+            </div>
+
+            <div class="trk-upnext" id="trk-upnext">
+              <div class="trk-upnext-body">
+                <span class="trk-upnext-kicker" id="trk-upnext-kicker">Up next in your playthrough</span>
+                <h3 class="trk-upnext-title" id="trk-upnext-title"></h3>
+                <div class="trk-upnext-meta" id="trk-upnext-meta"></div>
+              </div>
+              <div class="trk-upnext-actions" id="trk-upnext-actions"></div>
+            </div>
+
+            <div class="trk-toolbar">
+              <input type="search" id="trk-search" placeholder="Filter quests, bosses, NPCs, zones, or Codex entries…" aria-label="Filter completion tracker" />
+              <button type="button" class="trk-toggle-btn" id="trk-hide-done" aria-pressed="false">Hide completed</button>
+              <button type="button" class="trk-reset-btn" id="trk-reset">Reset manual checks</button>
+            </div>
+
+            <div class="trk-groups" id="trk-groups"></div>
+            <p class="empty-note" id="trk-empty" hidden>Nothing matches that filter. Try clearing the search box or showing completed items.</p>
+          </div>
+
+          <!-- ==================== VIEW 3: ENCYCLOPEDIA (CODEX) ==================== -->
           <div class="view-panel" id="view-encyclopedia" data-panel="encyclopedia">
             <div class="view-head">
               <div>
@@ -1442,9 +1669,10 @@
     </div>
 
     <nav class="bottom-nav" id="bottom-nav" aria-label="Mobile navigation">
-      <button type="button" class="bnav-btn" data-view="chronicle" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Chronicle</span></button>
+      <button type="button" class="bnav-btn" data-view="chronicle" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Home</span></button>
+      <button type="button" class="bnav-btn" data-view="tracker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg><span>Track</span></button>
       <button type="button" class="bnav-btn" data-view="encyclopedia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Codex</span></button>
-      <button type="button" class="bnav-btn" data-view="timeline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M6 8.5v7M12 6h8M12 12h8M12 18h6"/></svg><span>Timeline</span></button>
+      <button type="button" class="bnav-btn" data-view="timeline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M6 8.5v7M12 6h8M12 12h8M12 18h6"/></svg><span>Time</span></button>
       <button type="button" class="bnav-btn" data-view="lore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg><span>Lore</span></button>
       <button type="button" class="bnav-btn" data-view="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>Guide</span></button>
       <button type="button" class="bnav-btn" data-view="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Quiz</span></button>
@@ -2202,8 +2430,11 @@
         }
         codexSelectedId = id;
         updateCodexBack();
+        if (opts && opts.userAction && typeof window.__kareshMarkCodexRead === "function") {
+          window.__kareshMarkCodexRead(id);
+        }
         renderEntryDossier(id, codexEls, function (cid) {
-          selectCodexEntry(cid, { pushHistory: true });
+          selectCodexEntry(cid, { pushHistory: true, userAction: true });
           window.scrollTo({ top: 0, behavior: "smooth" });
         });
         document.querySelectorAll("#codex-list .codex-item").forEach(function (btn) {
@@ -2214,7 +2445,7 @@
       if (codexBack) {
         codexBack.addEventListener("click", function () {
           var prevId = codexHistory.pop();
-          if (prevId) selectCodexEntry(prevId, { fromBack: true });
+          if (prevId) selectCodexEntry(prevId, { fromBack: true, userAction: true });
         });
       }
 
@@ -2253,7 +2484,7 @@
         var e = byId[id];
         if (!e) return;
         if (window.innerWidth >= 960 && activeView === "encyclopedia" && !(opts && opts.forceSheet)) {
-          selectCodexEntry(id, { pushHistory: true });
+          selectCodexEntry(id, { pushHistory: true, userAction: true });
           return;
         }
         var wasOpen = sheet.classList.contains("open");
@@ -2265,6 +2496,9 @@
         }
         currentSheetId = id;
         updateSheetBack();
+        if (typeof window.__kareshMarkCodexRead === "function") {
+          window.__kareshMarkCodexRead(id);
+        }
         if (sheetOpenCodex) sheetOpenCodex.hidden = window.innerWidth < 960;
         renderEntryDossier(id, sheetEls, function (cid) { openEntry(cid, { forceSheet: true }); sheet.scrollTop = 0; });
         scrim.classList.add("open");
@@ -2648,7 +2882,7 @@
           ibody.appendChild(ip);
           item.appendChild(thumb);
           item.appendChild(ibody);
-          item.addEventListener("click", function () { selectCodexEntry(e.id); });
+          item.addEventListener("click", function () { selectCodexEntry(e.id, { userAction: true }); });
           list.appendChild(item);
 
           /* Mobile visual card */
@@ -2755,6 +2989,9 @@
               else if (li2 === oi) l.classList.add("wrong");
               l.querySelector("input").disabled = true;
             });
+            if (oi === item.right && typeof window.__kareshMarkQuizCorrect === "function") {
+              window.__kareshMarkQuizCorrect(qi);
+            }
             updateScore();
           });
           label.appendChild(input);
@@ -2843,6 +3080,8 @@
         if (comp) comp.scrollIntoView({ behavior: "smooth", block: "start" });
         if (syncFile) syncFile.click();
       });
+      var qaTracker = document.getElementById("qa-tracker");
+      if (qaTracker) qaTracker.addEventListener("click", function () { setView("tracker"); });
       var qaCodex = document.getElementById("qa-codex");
       if (qaCodex) qaCodex.addEventListener("click", function () { setView("encyclopedia"); });
       var qaStory = document.getElementById("qa-story");
@@ -3278,7 +3517,7 @@
         allTxt.appendChild(allSmall);
         allBtn.appendChild(allNum);
         allBtn.appendChild(allTxt);
-        allBtn.addEventListener("click", function () { chronicleSyncInfo = null; chronicleQuestSeq = null; chronicleCompletedIds = null; setCompanion(-1); });
+        allBtn.addEventListener("click", function () { chronicleSyncInfo = null; chronicleQuestSeq = null; chronicleCompletedIds = null; window.__kareshSyncedRaw = null; setCompanion(-1); });
         cpPicker.appendChild(allBtn);
         cpButtons.push(allBtn);
         CHECKPOINTS.forEach(function (cp, i) {
@@ -3298,7 +3537,7 @@
           txt.appendChild(sm);
           b.appendChild(num);
           b.appendChild(txt);
-          b.addEventListener("click", function () { chronicleSyncInfo = null; chronicleQuestSeq = null; chronicleCompletedIds = null; setCompanion(i); });
+          b.addEventListener("click", function () { chronicleSyncInfo = null; chronicleQuestSeq = null; chronicleCompletedIds = null; window.__kareshSyncedRaw = null; setCompanion(i); });
           cpPicker.appendChild(b);
           cpButtons.push(b);
         });
@@ -3407,6 +3646,7 @@
         applyShield();
         if (typeof updateScore === "function") updateScore();
         renderChronicle();
+        if (typeof window.__kareshRenderTracker === "function") window.__kareshRenderTracker();
         if (typeof runSearch === "function" && typeof gsInput !== "undefined" && gsInput && gsInput.value.trim()) runSearch();
         if (i >= 0) {
           var lockedBlocks = document.querySelectorAll("[data-shield].is-locked").length;
@@ -3428,6 +3668,7 @@
           chronicleSyncInfo = null;
           chronicleQuestSeq = null;
           chronicleCompletedIds = null;
+          window.__kareshSyncedRaw = null;
           setCompanion(companionCp + 1);
           window.scrollTo({ top: 0, behavior: "smooth" });
         }
@@ -3534,6 +3775,7 @@
           });
           chronicleQuestSeq = questSeq;
           chronicleCompletedIds = completedCount > 0 ? completedMap : null;
+          window.__kareshSyncedRaw = { quests: quests, achievements: achievements };
 
           chronicleSyncInfo = characterRaw ? { character: character, realm: realm } : null;
           setCompanion(idx);
@@ -3980,7 +4222,7 @@
           });
         });
 
-        var VIEW_KEYS = { "1": "chronicle", "2": "encyclopedia", "3": "timeline", "4": "lore", "5": "guide", "6": "quiz" };
+        var VIEW_KEYS = { "1": "chronicle", "2": "tracker", "3": "encyclopedia", "4": "timeline", "5": "lore", "6": "guide", "7": "quiz" };
         document.addEventListener("keydown", function (e) {
           var active = document.activeElement;
           var tag = active && active.tagName ? active.tagName.toLowerCase() : "";
@@ -3993,7 +4235,7 @@
               if (gs.value) gs.select();
             }
           } else if (e.key === "Escape") {
-            if (active && (active.id === "gs-input" || active.id === "ex-search")) {
+            if (active && (active.id === "gs-input" || active.id === "ex-search" || active.id === "trk-search")) {
               if (active.value) {
                 active.value = "";
                 active.dispatchEvent(new Event("input", { bubbles: true }));
@@ -4008,6 +4250,791 @@
             if (typeof setView === "function") setView(VIEW_KEYS[e.key]);
           }
         });
+
+        /* ---------- Playable Completion Tracker (AllTheThings-style + Spoiler Shield) ---------- */
+        var TRK_KEY = "karesh-tracker-v1";
+        var trkState = { quests: {}, catchup: {}, bosses: {}, codex: {}, quiz: {} };
+        try {
+          var raw = window.localStorage && localStorage.getItem(TRK_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              ["quests", "catchup", "bosses", "codex", "quiz"].forEach(function (k) {
+                if (parsed[k] && typeof parsed[k] === "object") trkState[k] = parsed[k];
+              });
+            }
+          }
+        } catch (e) {}
+        function saveTracker() {
+          try { if (window.localStorage) localStorage.setItem(TRK_KEY, JSON.stringify(trkState)); } catch (e) {}
+        }
+
+        /* Verified chapter unlock checkpoints matching MAPPING.md / CHECKPOINTS */
+        var CHAPTER_GATE = {
+          "11.2 Ch.1 A Shadowy Invitation": 1,
+          "11.2 Ch.2 Void Alliance": 2,
+          "11.2 Ch.3 Desert Power": 2,
+          "11.2 Side: Diving Into Phase Diving": 3,
+          "11.2 Ch.4 Shadows En Garde": 3,
+          "11.2 Ch.5 The Light of K'aresh": 5,
+          "11.2.7 Ch.1 Radiant Visions": 7,
+          "11.2.7 Ch.2 A Meeting with Minn'da": 8,
+          "11.2.7 Ch.3 Paths Forward": 8
+        };
+
+        /* Extract verified Catch-Up steps (8) & Bosses (12) from the page's own static DOM */
+        var CATCHUP_ITEMS = [];
+        document.querySelectorAll("#playorder .steps > li").forEach(function (li, idx) {
+          var st = li.querySelector("strong");
+          var wh = li.querySelector(".where");
+          var sh = li.getAttribute("data-shield");
+          CATCHUP_ITEMS.push({
+            key: "cu-" + idx,
+            idx: idx,
+            title: st ? st.textContent.trim() : ("Step " + (idx + 1)),
+            where: wh ? wh.textContent.trim() : "",
+            shield: sh ? parseInt(sh, 10) : 0
+          });
+        });
+
+        var BOSS_ITEMS = [];
+        document.querySelectorAll("#bosses .steps > li").forEach(function (li, idx) {
+          var st = li.querySelector("strong");
+          var wh = li.querySelector(".where");
+          var sh = li.getAttribute("data-shield");
+          var whereTxt = wh ? wh.textContent.trim() : "";
+          BOSS_ITEMS.push({
+            key: "boss-" + idx,
+            title: st ? st.textContent.trim() : ("Boss " + (idx + 1)),
+            where: whereTxt,
+            group: whereTxt.indexOf("Eco-Dome") !== -1 ? "aldani" : "manaforge",
+            shield: sh ? parseInt(sh, 10) : 5
+          });
+        });
+        BOSS_ITEMS.push({
+          key: "boss-reshanor",
+          title: "Reshanor, the Untethered",
+          where: "K'aresh · World Boss (Untethered Space)",
+          group: "world",
+          shield: 2
+        });
+
+        var trkCat = "all";
+        var trkQuery = "";
+        var trkHideDone = false;
+        var trkOpenGroups = {};
+        var trkResetArmed = false;
+        var trkResetTimer = null;
+
+        function isQuestSynced(qid) {
+          return !!(chronicleCompletedIds && chronicleCompletedIds[qid]);
+        }
+        function isQuestDone(qid) {
+          return isQuestSynced(qid) || !!trkState.quests[qid];
+        }
+        function isCatchupSynced(idx) {
+          var raw = window.__kareshSyncedRaw;
+          if (!raw) return false;
+          var q = raw.quests || {};
+          var a = raw.achievements || {};
+          if (idx === 0) return !!q["85036"];
+          if (idx === 5) return !!(a["41970"] || q["85037"]);
+          if (idx === 6) return !!(a["41598"] && a["42780"]);
+          if (idx === 7) return !!q["84949"];
+          return false;
+        }
+        function isCatchupDone(item) {
+          return isCatchupSynced(item.idx) || !!trkState.catchup[item.key];
+        }
+        function isBossSynced(item) {
+          var raw = window.__kareshSyncedRaw;
+          if (!raw || !raw.achievements) return false;
+          if (item.group === "manaforge") return !!raw.achievements["41598"];
+          if (item.group === "aldani") return !!raw.achievements["42780"];
+          return false;
+        }
+        function isBossDone(item) {
+          return isBossSynced(item) || !!trkState.bosses[item.key];
+        }
+        function isCodexDone(id) { return !!trkState.codex[id]; }
+        function isQuizDone(qi) { return !!trkState.quiz[qi]; }
+
+        function buildChapters() {
+          var order = [];
+          var map = {};
+          QUEST_MAP.forEach(function (qm) {
+            if (!map[qm.chapter]) {
+              map[qm.chapter] = { name: qm.chapter, gate: CHAPTER_GATE[qm.chapter] || 0, quests: [] };
+              order.push(qm.chapter);
+            }
+            map[qm.chapter].quests.push(qm);
+          });
+          return order.map(function (name) { return map[name]; });
+        }
+        var CHAPTERS = buildChapters();
+
+        function computeStats() {
+          var qDone = 0;
+          QUEST_MAP.forEach(function (qm) { if (isQuestDone(qm.id)) qDone++; });
+          var cuDone = 0;
+          CATCHUP_ITEMS.forEach(function (it) { if (isCatchupDone(it)) cuDone++; });
+          var bDone = 0;
+          BOSS_ITEMS.forEach(function (it) { if (isBossDone(it)) bDone++; });
+          var cDone = 0;
+          ENTRIES.forEach(function (e) { if (isCodexDone(e.id)) cDone++; });
+          var zDone = 0;
+          QUIZ.forEach(function (_, qi) { if (isQuizDone(qi)) zDone++; });
+          var total = QUEST_MAP.length + CATCHUP_ITEMS.length + BOSS_ITEMS.length + ENTRIES.length + QUIZ.length;
+          var done = qDone + cuDone + bDone + cDone + zDone;
+          return {
+            done: done,
+            total: total,
+            pct: total ? Math.round((done / total) * 100) : 0,
+            cats: [
+              { id: "campaign", label: "Campaign", done: qDone, total: QUEST_MAP.length },
+              { id: "catchup", label: "Catch-Up", done: cuDone, total: CATCHUP_ITEMS.length },
+              { id: "bosses", label: "Bosses", done: bDone, total: BOSS_ITEMS.length },
+              { id: "codex", label: "Codex Read", done: cDone, total: ENTRIES.length },
+              { id: "quiz", label: "Quiz", done: zDone, total: QUIZ.length }
+            ]
+          };
+        }
+
+        function findUpNextQuest() {
+          for (var i = 0; i < QUEST_MAP.length; i++) {
+            var qm = QUEST_MAP[i];
+            if (!isQuestDone(qm.id)) {
+              /* Honor spoiler shield: do not jump ahead of locked chapters except the immediate next step after a synced quest */
+              var gate = CHAPTER_GATE[qm.chapter] || 0;
+              var allow = companionCp < 0 || companionCp >= gate || (chronicleQuestSeq != null && qm.s === chronicleQuestSeq + 1);
+              if (allow) return qm;
+              return null;
+            }
+          }
+          return null;
+        }
+
+        function makeNpcChip(name) {
+          var entryId = QUEST_GIVER_ENTRIES[name];
+          if (entryId && byId[entryId]) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "who-btn chron-chip";
+            b.textContent = name;
+            b.addEventListener("click", function () { openEntry(entryId); });
+            return b;
+          }
+          var sp = document.createElement("span");
+          sp.textContent = name;
+          return sp;
+        }
+
+        function renderTracker() {
+          var ringFg = document.getElementById("trk-ring-fg");
+          var pctEl = document.getElementById("trk-pct");
+          var ratioEl = document.getElementById("trk-ratio");
+          var navPct = document.getElementById("nav-tracker-pct");
+          var catsEl = document.getElementById("trk-cats");
+          var groupsEl = document.getElementById("trk-groups");
+          var emptyEl = document.getElementById("trk-empty");
+          if (!catsEl || !groupsEl) return;
+
+          var stats = computeStats();
+          var circ = 314.16;
+          if (ringFg) ringFg.style.strokeDashoffset = String(circ * (1 - (stats.total ? stats.done / stats.total : 0)));
+          if (pctEl) pctEl.textContent = stats.pct + "%";
+          if (ratioEl) ratioEl.textContent = stats.done + " / " + stats.total;
+          if (navPct) navPct.textContent = stats.pct + "%";
+
+          /* Category cards (act as ATT category filters) */
+          catsEl.innerHTML = "";
+          var allCatBtn = document.createElement("button");
+          allCatBtn.type = "button";
+          allCatBtn.className = "trk-cat-card";
+          allCatBtn.setAttribute("aria-pressed", trkCat === "all" ? "true" : "false");
+          allCatBtn.innerHTML = "";
+          var at = document.createElement("div");
+          at.className = "trk-cat-top";
+          var an = document.createElement("span");
+          an.className = "trk-cat-name";
+          an.textContent = "All Categories";
+          var anum = document.createElement("span");
+          anum.className = "trk-cat-num";
+          anum.textContent = stats.done + " / " + stats.total;
+          at.appendChild(an);
+          at.appendChild(anum);
+          var ab = document.createElement("div");
+          ab.className = "trk-bar-track";
+          var af = document.createElement("div");
+          af.className = "trk-bar-fill";
+          af.style.width = stats.pct + "%";
+          ab.appendChild(af);
+          allCatBtn.appendChild(at);
+          allCatBtn.appendChild(ab);
+          allCatBtn.addEventListener("click", function () { trkCat = "all"; renderTracker(); });
+          catsEl.appendChild(allCatBtn);
+
+          stats.cats.forEach(function (c) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "trk-cat-card";
+            btn.setAttribute("aria-pressed", trkCat === c.id ? "true" : "false");
+            var top = document.createElement("div");
+            top.className = "trk-cat-top";
+            var nm = document.createElement("span");
+            nm.className = "trk-cat-name";
+            nm.textContent = c.label;
+            var num = document.createElement("span");
+            num.className = "trk-cat-num";
+            num.textContent = c.done + " / " + c.total;
+            top.appendChild(nm);
+            top.appendChild(num);
+            var bar = document.createElement("div");
+            bar.className = "trk-bar-track";
+            var fill = document.createElement("div");
+            fill.className = "trk-bar-fill";
+            fill.style.width = (c.total ? Math.round((c.done / c.total) * 100) : 0) + "%";
+            bar.appendChild(fill);
+            btn.appendChild(top);
+            btn.appendChild(bar);
+            btn.addEventListener("click", function () { trkCat = (trkCat === c.id ? "all" : c.id); renderTracker(); });
+            catsEl.appendChild(btn);
+          });
+
+          /* Up Next playable walkthrough spotlight */
+          var nextQuest = findUpNextQuest();
+          var unKicker = document.getElementById("trk-upnext-kicker");
+          var unTitle = document.getElementById("trk-upnext-title");
+          var unMeta = document.getElementById("trk-upnext-meta");
+          var unActs = document.getElementById("trk-upnext-actions");
+          unMeta.innerHTML = "";
+          unActs.innerHTML = "";
+          if (nextQuest) {
+            unKicker.textContent = "Up next · " + nextQuest.chapter;
+            unTitle.textContent = "“" + nextQuest.name + "”";
+            var idTag = document.createElement("span");
+            idTag.className = "trk-id";
+            idTag.textContent = "Quest #" + nextQuest.id;
+            unMeta.appendChild(idTag);
+            if (nextQuest.giver) {
+              unMeta.appendChild(document.createTextNode("Speak with "));
+              unMeta.appendChild(makeNpcChip(nextQuest.giver));
+            }
+            if (nextQuest.loc) {
+              unMeta.appendChild(document.createTextNode("· " + nextQuest.loc));
+            }
+            var doneBtn = document.createElement("button");
+            doneBtn.type = "button";
+            doneBtn.className = "btn-primary";
+            doneBtn.textContent = "Mark complete ✓";
+            doneBtn.addEventListener("click", function () {
+              trkState.quests[nextQuest.id] = true;
+              saveTracker();
+              renderTracker();
+            });
+            unActs.appendChild(doneBtn);
+          } else {
+            var unread = null;
+            for (var ei = 0; ei < ENTRIES.length; ei++) {
+              if (!isCodexDone(ENTRIES[ei].id)) { unread = ENTRIES[ei]; break; }
+            }
+            if (companionCp >= 0 && companionCp < CHECKPOINTS.length - 1) {
+              unKicker.textContent = "Caught up to your Spoiler Shield";
+              unTitle.textContent = "All unlocked quests at “" + CHECKPOINTS[companionCp].label + "” are checked off.";
+              unMeta.textContent = "Advance your checkpoint in Chronicle (or sync a fresh KareshSync.lua) to unlock the next chapter.";
+              var goChron = document.createElement("button");
+              goChron.type = "button";
+              goChron.className = "btn-secondary";
+              goChron.textContent = "Open Chronicle →";
+              goChron.addEventListener("click", function () { setView("chronicle"); });
+              unActs.appendChild(goChron);
+            } else if (unread) {
+              unKicker.textContent = "All 95 campaign quests complete · Next unread Codex dossier";
+              unTitle.textContent = unread.name;
+              unMeta.textContent = unread.sub;
+              var readBtn = document.createElement("button");
+              readBtn.type = "button";
+              readBtn.className = "btn-primary";
+              readBtn.textContent = "Read dossier →";
+              readBtn.addEventListener("click", function () { openEntry(unread.id); });
+              unActs.appendChild(readBtn);
+            } else {
+              unKicker.textContent = "100% K'aresh Chronicle & Codex";
+              unTitle.textContent = "Every tracked quest, boss, dossier, and quiz check is complete.";
+              unMeta.textContent = "You are completely ready for Midnight.";
+            }
+          }
+
+          /* Render Accordion Groups */
+          groupsEl.innerHTML = "";
+          var groupsRendered = 0;
+
+          function makeGroup(gid, title, doneCount, totalCount, defaultOpen, lockedMsg, bulkCfg, rows) {
+            if (!lockedMsg && rows.length === 0) return;
+            groupsRendered++;
+            var det = document.createElement("details");
+            det.className = "trk-group" + (!lockedMsg && totalCount > 0 && doneCount === totalCount ? " is-done" : "");
+            var isOpen = typeof trkOpenGroups[gid] === "boolean" ? trkOpenGroups[gid] : !!defaultOpen;
+            det.open = isOpen;
+            det.addEventListener("toggle", function () { trkOpenGroups[gid] = det.open; });
+
+            var sum = document.createElement("summary");
+            var caret = document.createElement("span");
+            caret.className = "trk-caret";
+            caret.setAttribute("aria-hidden", "true");
+            caret.textContent = "▸";
+            var gt = document.createElement("span");
+            gt.className = "trk-group-title";
+            gt.textContent = title;
+            var meta = document.createElement("span");
+            meta.className = "trk-group-meta";
+            var cnt = document.createElement("span");
+            cnt.className = "trk-group-count";
+            var pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
+            cnt.textContent = lockedMsg ? ("Locked · " + totalCount + " items") : (doneCount + " / " + totalCount + " (" + pct + "%)");
+            meta.appendChild(cnt);
+            if (!lockedMsg) {
+              var gbar = document.createElement("span");
+              gbar.className = "trk-group-bar";
+              var gfill = document.createElement("span");
+              gfill.style.width = pct + "%";
+              gbar.appendChild(gfill);
+              meta.appendChild(gbar);
+            }
+            sum.appendChild(caret);
+            sum.appendChild(gt);
+            sum.appendChild(meta);
+            det.appendChild(sum);
+
+            var body = document.createElement("div");
+            body.className = "trk-group-body";
+            if (lockedMsg) {
+              var lockRow = document.createElement("div");
+              lockRow.className = "trk-lock-row";
+              lockRow.textContent = lockedMsg;
+              body.appendChild(lockRow);
+            } else {
+              if (bulkCfg) {
+                var actRow = document.createElement("div");
+                actRow.className = "trk-group-actions";
+                var note = document.createElement("span");
+                note.className = "trk-group-note";
+                note.textContent = bulkCfg.note;
+                var bbtn = document.createElement("button");
+                bbtn.type = "button";
+                bbtn.className = "trk-bulk-btn";
+                bbtn.textContent = bulkCfg.label;
+                bbtn.addEventListener("click", bulkCfg.onClick);
+                actRow.appendChild(note);
+                actRow.appendChild(bbtn);
+                body.appendChild(actRow);
+              }
+              rows.forEach(function (r) { body.appendChild(r); });
+            }
+            det.appendChild(body);
+            groupsEl.appendChild(det);
+          }
+
+          /* 1. Campaign Chapters (95 quests) */
+          if (trkCat === "all" || trkCat === "campaign") {
+            CHAPTERS.forEach(function (ch) {
+              var doneInChap = 0;
+              var syncedInChap = 0;
+              ch.quests.forEach(function (qm) {
+                if (isQuestDone(qm.id)) doneInChap++;
+                if (isQuestSynced(qm.id)) syncedInChap++;
+              });
+              var chapLocked = companionCp >= 0 && companionCp < ch.gate && syncedInChap === 0 && !(nextQuest && nextQuest.chapter === ch.name);
+              if (chapLocked) {
+                if (trkQuery) return;
+                makeGroup("ch-" + ch.name, ch.name, 0, ch.quests.length, false, "Spoiler-locked — unlocks at “" + CHECKPOINTS[ch.gate].label + ".”", null, []);
+                return;
+              }
+              var rows = [];
+              ch.quests.forEach(function (qm) {
+                var done = isQuestDone(qm.id);
+                var synced = isQuestSynced(qm.id);
+                var isNext = !!(nextQuest && nextQuest.id === qm.id);
+                if (trkHideDone && done) return;
+                if (trkQuery) {
+                  var hay = (qm.name + " " + qm.chapter + " " + (qm.giver || "") + " " + (qm.loc || "") + " " + qm.id).toLowerCase();
+                  if (hay.indexOf(trkQuery) === -1) return;
+                }
+                var row = document.createElement("div");
+                row.className = "trk-row" + (done ? " done" : "") + (isNext ? " is-next" : "");
+                var cb = document.createElement("input");
+                cb.type = "checkbox";
+                cb.className = "trk-check";
+                cb.checked = done;
+                cb.disabled = synced;
+                cb.setAttribute("aria-label", "Mark " + qm.name + " complete");
+                cb.addEventListener("change", function () {
+                  if (cb.checked) trkState.quests[qm.id] = true;
+                  else delete trkState.quests[qm.id];
+                  saveTracker();
+                  renderTracker();
+                });
+                var main = document.createElement("div");
+                main.className = "trk-row-main";
+                var top = document.createElement("div");
+                top.className = "trk-row-top";
+                var ttl = document.createElement("span");
+                ttl.className = "trk-row-title";
+                ttl.textContent = qm.name;
+                var qid = document.createElement("span");
+                qid.className = "trk-id";
+                qid.textContent = "#" + qm.id;
+                top.appendChild(ttl);
+                top.appendChild(qid);
+                if (synced) {
+                  var sb = document.createElement("span");
+                  sb.className = "trk-badge synced";
+                  sb.textContent = "✓ Synced";
+                  top.appendChild(sb);
+                } else if (isNext) {
+                  var nb = document.createElement("span");
+                  nb.className = "trk-badge next";
+                  nb.textContent = "Up next";
+                  top.appendChild(nb);
+                }
+                main.appendChild(top);
+                if (qm.giver || qm.loc) {
+                  var sub = document.createElement("div");
+                  sub.className = "trk-row-sub";
+                  if (qm.giver) sub.appendChild(makeNpcChip(qm.giver));
+                  if (qm.loc) {
+                    var loc = document.createElement("span");
+                    loc.textContent = (qm.giver ? "· " : "") + qm.loc;
+                    sub.appendChild(loc);
+                  }
+                  main.appendChild(sub);
+                }
+                row.appendChild(cb);
+                row.appendChild(main);
+                rows.push(row);
+              });
+              var allDone = doneInChap === ch.quests.length;
+              var defaultOpen = !!(nextQuest && nextQuest.chapter === ch.name) || !!trkQuery;
+              makeGroup("ch-" + ch.name, ch.name, doneInChap, ch.quests.length, defaultOpen, null, {
+                note: syncedInChap > 0 ? (syncedInChap + " synced from WoW export") : "Check quests off as you play",
+                label: allDone ? "Clear manual checks" : "Mark chapter complete",
+                onClick: function () {
+                  ch.quests.forEach(function (qm) {
+                    if (allDone) delete trkState.quests[qm.id];
+                    else trkState.quests[qm.id] = true;
+                  });
+                  saveTracker();
+                  renderTracker();
+                }
+              }, rows);
+            });
+          }
+
+          /* 2. Story Catch-Up (8 steps) */
+          if (trkCat === "all" || trkCat === "catchup") {
+            var cuDone = 0;
+            var cuRows = [];
+            CATCHUP_ITEMS.forEach(function (it) {
+              var done = isCatchupDone(it);
+              if (done) cuDone++;
+              var locked = companionCp >= 0 && companionCp < it.shield && !done;
+              if (locked) {
+                if (!trkQuery) {
+                  var lr = document.createElement("div");
+                  lr.className = "trk-lock-row";
+                  lr.textContent = "Step " + (it.idx + 1) + " · Spoiler-locked until “" + CHECKPOINTS[it.shield].label + ".”";
+                  cuRows.push(lr);
+                }
+                return;
+              }
+              if (trkHideDone && done) return;
+              if (trkQuery && (it.title + " " + it.where).toLowerCase().indexOf(trkQuery) === -1) return;
+              var synced = isCatchupSynced(it.idx);
+              var row = document.createElement("div");
+              row.className = "trk-row" + (done ? " done" : "");
+              var cb = document.createElement("input");
+              cb.type = "checkbox";
+              cb.className = "trk-check";
+              cb.checked = done;
+              cb.disabled = synced;
+              cb.setAttribute("aria-label", "Mark " + it.title + " complete");
+              cb.addEventListener("change", function () {
+                if (cb.checked) trkState.catchup[it.key] = true;
+                else delete trkState.catchup[it.key];
+                saveTracker();
+                renderTracker();
+              });
+              var main = document.createElement("div");
+              main.className = "trk-row-main";
+              var top = document.createElement("div");
+              top.className = "trk-row-top";
+              var ttl = document.createElement("span");
+              ttl.className = "trk-row-title";
+              ttl.textContent = (it.idx + 1) + ". " + it.title;
+              top.appendChild(ttl);
+              if (synced) {
+                var sb = document.createElement("span");
+                sb.className = "trk-badge synced";
+                sb.textContent = "✓ Synced";
+                top.appendChild(sb);
+              }
+              main.appendChild(top);
+              if (it.where) {
+                var sub = document.createElement("div");
+                sub.className = "trk-row-sub";
+                sub.textContent = it.where;
+                main.appendChild(sub);
+              }
+              row.appendChild(cb);
+              row.appendChild(main);
+              cuRows.push(row);
+            });
+            makeGroup("cat-catchup", "Story Catch-Up Path (Experience It in Order)", cuDone, CATCHUP_ITEMS.length, trkCat === "catchup" || !!trkQuery, null, null, cuRows);
+          }
+
+          /* 3. Bosses (12) */
+          if (trkCat === "all" || trkCat === "bosses") {
+            var bDone = 0;
+            var bRows = [];
+            BOSS_ITEMS.forEach(function (it) {
+              var done = isBossDone(it);
+              if (done) bDone++;
+              var locked = companionCp >= 0 && companionCp < it.shield && !done;
+              if (locked) {
+                if (!trkQuery) {
+                  var lr = document.createElement("div");
+                  lr.className = "trk-lock-row";
+                  lr.textContent = "Boss encounter · Spoiler-locked until “" + CHECKPOINTS[it.shield].label + ".”";
+                  bRows.push(lr);
+                }
+                return;
+              }
+              if (trkHideDone && done) return;
+              if (trkQuery && (it.title + " " + it.where).toLowerCase().indexOf(trkQuery) === -1) return;
+              var synced = isBossSynced(it);
+              var row = document.createElement("div");
+              row.className = "trk-row" + (done ? " done" : "");
+              var cb = document.createElement("input");
+              cb.type = "checkbox";
+              cb.className = "trk-check";
+              cb.checked = done;
+              cb.disabled = synced;
+              cb.setAttribute("aria-label", "Mark " + it.title + " defeated");
+              cb.addEventListener("change", function () {
+                if (cb.checked) trkState.bosses[it.key] = true;
+                else delete trkState.bosses[it.key];
+                saveTracker();
+                renderTracker();
+              });
+              var main = document.createElement("div");
+              main.className = "trk-row-main";
+              var top = document.createElement("div");
+              top.className = "trk-row-top";
+              var ttl = document.createElement("span");
+              ttl.className = "trk-row-title";
+              ttl.textContent = it.title;
+              top.appendChild(ttl);
+              if (synced) {
+                var sb = document.createElement("span");
+                sb.className = "trk-badge synced";
+                sb.textContent = "✓ Synced";
+                top.appendChild(sb);
+              }
+              main.appendChild(top);
+              var sub = document.createElement("div");
+              sub.className = "trk-row-sub";
+              sub.textContent = it.where;
+              main.appendChild(sub);
+              row.appendChild(cb);
+              row.appendChild(main);
+              bRows.push(row);
+            });
+            makeGroup("cat-bosses", "K'aresh Bosses (Manaforge Omega · Eco-Dome Al'dani · World Boss)", bDone, BOSS_ITEMS.length, trkCat === "bosses" || !!trkQuery, null, null, bRows);
+          }
+
+          /* 4. Codex Dossiers Read (31) */
+          if (trkCat === "all" || trkCat === "codex") {
+            var cDone = 0;
+            var cRows = [];
+            ENTRIES.forEach(function (e) {
+              var done = isCodexDone(e.id);
+              if (done) cDone++;
+              if (trkHideDone && done) return;
+              if (trkQuery && (e.name + " " + e.sub + " " + KIND_LABEL[e.kind]).toLowerCase().indexOf(trkQuery) === -1) return;
+              var row = document.createElement("div");
+              row.className = "trk-row" + (done ? " done" : "");
+              var cb = document.createElement("input");
+              cb.type = "checkbox";
+              cb.className = "trk-check";
+              cb.checked = done;
+              cb.setAttribute("aria-label", "Mark " + e.name + " dossier read");
+              cb.addEventListener("change", function () {
+                if (cb.checked) trkState.codex[e.id] = true;
+                else delete trkState.codex[e.id];
+                saveTracker();
+                renderTracker();
+              });
+              var main = document.createElement("div");
+              main.className = "trk-row-main";
+              var top = document.createElement("div");
+              top.className = "trk-row-top";
+              var ttl = document.createElement("span");
+              ttl.className = "trk-row-title";
+              ttl.textContent = e.name;
+              var kd = document.createElement("span");
+              kd.className = "kind " + e.kind;
+              kd.textContent = KIND_LABEL[e.kind];
+              top.appendChild(ttl);
+              top.appendChild(kd);
+              if (entryGated(e.id)) {
+                var ah = document.createElement("span");
+                ah.className = "ahead-tag";
+                ah.textContent = "Ahead";
+                top.appendChild(ah);
+              }
+              main.appendChild(top);
+              var sub = document.createElement("div");
+              sub.className = "trk-row-sub";
+              sub.textContent = e.sub;
+              main.appendChild(sub);
+              var openBtn = document.createElement("button");
+              openBtn.type = "button";
+              openBtn.className = "trk-open-btn";
+              openBtn.textContent = done ? "Re-read" : "Read →";
+              openBtn.addEventListener("click", function () { openEntry(e.id); });
+              row.appendChild(cb);
+              row.appendChild(main);
+              row.appendChild(openBtn);
+              cRows.push(row);
+            });
+            makeGroup("cat-codex", "Codex Dossiers Read", cDone, ENTRIES.length, trkCat === "codex" || !!trkQuery, null, {
+              note: "Automatically checks off as you read entries in the Encyclopedia",
+              label: cDone === ENTRIES.length ? "Clear all read" : "Mark all read",
+              onClick: function () {
+                var clearAll = cDone === ENTRIES.length;
+                ENTRIES.forEach(function (e) {
+                  if (clearAll) delete trkState.codex[e.id];
+                  else trkState.codex[e.id] = true;
+                });
+                saveTracker();
+                renderTracker();
+              }
+            }, cRows);
+          }
+
+          /* 5. Lore Quiz Mastery (12) */
+          if (trkCat === "all" || trkCat === "quiz") {
+            var zDone = 0;
+            var zRows = [];
+            QUIZ.forEach(function (item, qi) {
+              var done = isQuizDone(qi);
+              if (done) zDone++;
+              var need = QUIZ_SHIELD[qi] || 0;
+              var locked = companionCp >= 0 && companionCp < need && !done;
+              if (locked) {
+                if (!trkQuery) {
+                  var lr = document.createElement("div");
+                  lr.className = "trk-lock-row";
+                  lr.textContent = "Question " + (qi + 1) + " · Spoiler-locked until “" + CHECKPOINTS[need].label + ".”";
+                  zRows.push(lr);
+                }
+                return;
+              }
+              if (trkHideDone && done) return;
+              if (trkQuery && item.q.toLowerCase().indexOf(trkQuery) === -1) return;
+              var row = document.createElement("div");
+              row.className = "trk-row" + (done ? " done" : "");
+              var cb = document.createElement("input");
+              cb.type = "checkbox";
+              cb.className = "trk-check";
+              cb.checked = done;
+              cb.setAttribute("aria-label", "Mark quiz question " + (qi + 1) + " mastered");
+              cb.addEventListener("change", function () {
+                if (cb.checked) trkState.quiz[qi] = true;
+                else delete trkState.quiz[qi];
+                saveTracker();
+                renderTracker();
+              });
+              var main = document.createElement("div");
+              main.className = "trk-row-main";
+              var top = document.createElement("div");
+              top.className = "trk-row-top";
+              var ttl = document.createElement("span");
+              ttl.className = "trk-row-title";
+              ttl.textContent = (qi + 1) + ". " + item.q;
+              top.appendChild(ttl);
+              main.appendChild(top);
+              var goQuiz = document.createElement("button");
+              goQuiz.type = "button";
+              goQuiz.className = "trk-open-btn";
+              goQuiz.textContent = "Take Quiz →";
+              goQuiz.addEventListener("click", function () { setView("quiz"); });
+              row.appendChild(cb);
+              row.appendChild(main);
+              row.appendChild(goQuiz);
+              zRows.push(row);
+            });
+            makeGroup("cat-quiz", "Lore Quiz Mastery", zDone, QUIZ.length, trkCat === "quiz" || !!trkQuery, null, null, zRows);
+          }
+
+          if (emptyEl) emptyEl.hidden = groupsRendered > 0;
+        }
+
+        window.__kareshRenderTracker = renderTracker;
+        window.__kareshMarkCodexRead = function (id) {
+          if (!id || trkState.codex[id]) return;
+          trkState.codex[id] = true;
+          saveTracker();
+          renderTracker();
+        };
+        window.__kareshMarkQuizCorrect = function (qi) {
+          if (trkState.quiz[qi]) return;
+          trkState.quiz[qi] = true;
+          saveTracker();
+          renderTracker();
+        };
+
+        var trkSearch = document.getElementById("trk-search");
+        if (trkSearch) {
+          trkSearch.addEventListener("input", function () {
+            trkQuery = trkSearch.value.trim().toLowerCase();
+            renderTracker();
+          });
+        }
+        var trkHideBtn = document.getElementById("trk-hide-done");
+        if (trkHideBtn) {
+          trkHideBtn.addEventListener("click", function () {
+            trkHideDone = !trkHideDone;
+            trkHideBtn.setAttribute("aria-pressed", trkHideDone ? "true" : "false");
+            trkHideBtn.textContent = trkHideDone ? "Showing missing only" : "Hide completed";
+            renderTracker();
+          });
+        }
+        var trkResetBtn = document.getElementById("trk-reset");
+        if (trkResetBtn) {
+          trkResetBtn.addEventListener("click", function () {
+            if (!trkResetArmed) {
+              trkResetArmed = true;
+              trkResetBtn.classList.add("arm");
+              trkResetBtn.textContent = "Click again to clear";
+              clearTimeout(trkResetTimer);
+              trkResetTimer = setTimeout(function () {
+                trkResetArmed = false;
+                trkResetBtn.classList.remove("arm");
+                trkResetBtn.textContent = "Reset manual checks";
+              }, 3500);
+              return;
+            }
+            clearTimeout(trkResetTimer);
+            trkResetArmed = false;
+            trkResetBtn.classList.remove("arm");
+            trkResetBtn.textContent = "Reset manual checks";
+            trkState = { quests: {}, catchup: {}, bosses: {}, codex: {}, quiz: {} };
+            saveTracker();
+            renderTracker();
+          });
+        }
+        renderTracker();
       })();
     </script>
   </body>
