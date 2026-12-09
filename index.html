@@ -919,24 +919,58 @@
       .trk-ring-sub { font-size: .78rem; color: var(--ink-faint); margin-top: .2rem; font-variant-numeric: tabular-nums; }
       .trk-ring-caption { font-family: "Cinzel", serif; font-size: .72rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--gold); }
 
-      .trk-cats { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); }
+      .trk-hero-right { display: flex; flex-direction: column; gap: .7rem; min-width: 0; }
+      .trk-scope-row { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+      .trk-scope-btn {
+        font-family: "Cinzel", serif;
+        font-size: .78rem;
+        font-weight: 700;
+        letter-spacing: .04em;
+        color: var(--ink-soft);
+        background: var(--bg-sink);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: .34rem .82rem;
+        min-height: 2.35rem;
+        cursor: pointer;
+        transition: border-color .14s ease, background .14s ease, color .14s ease;
+      }
+      .trk-scope-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+      .trk-scope-btn[aria-pressed="true"] { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
+      .trk-cat-groups { display: flex; flex-direction: column; gap: .68rem; }
+      .trk-cat-section { display: flex; flex-direction: column; gap: .38rem; }
+      .trk-cat-kicker {
+        font-family: "Cinzel", serif;
+        font-size: .68rem;
+        font-weight: 700;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem;
+      }
+      .trk-cats { display: grid; gap: .45rem; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
       .trk-cat-card {
         text-align: left;
         background: var(--bg-sink);
         border: 1px solid var(--line);
         border-radius: 10px;
-        padding: .72rem .85rem;
+        padding: .58rem .68rem;
         cursor: pointer;
         color: var(--ink);
         transition: border-color .14s ease, background .14s ease;
       }
       .trk-cat-card:hover { border-color: var(--line-strong); background: var(--bg-raise-hover); }
       .trk-cat-card[aria-pressed="true"] { border-color: var(--gold); background: var(--gold-soft); }
-      .trk-cat-top { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem; margin-bottom: .35rem; }
-      .trk-cat-name { font-family: "Cinzel", serif; font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); }
-      .trk-cat-num { font-size: .82rem; font-weight: 600; color: var(--gold); font-variant-numeric: tabular-nums; }
-      .trk-bar-track { height: 6px; border-radius: 999px; background: var(--bg-raise); border: 1px solid var(--line); overflow: hidden; }
+      .trk-cat-top { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem; margin-bottom: .3rem; }
+      .trk-cat-name { font-family: "Cinzel", serif; font-size: .72rem; font-weight: 700; letter-spacing: .03em; color: var(--ink); }
+      .trk-cat-num { font-size: .76rem; font-weight: 600; color: var(--gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .trk-bar-track { height: 5px; border-radius: 999px; background: var(--bg-raise); border: 1px solid var(--line); overflow: hidden; }
       .trk-bar-fill { height: 100%; background: var(--gold); border-radius: 999px; transition: width .25s ease; }
+      .trk-cat-card.col-accent .trk-bar-fill { background: var(--arcane); }
+      .trk-cat-card.col-accent .trk-cat-num { color: var(--arcane); }
 
       .trk-upnext {
         background: linear-gradient(180deg, var(--gold-soft), var(--bg-raise) 75%);
@@ -1030,8 +1064,10 @@
       .trk-group-body { border-top: 1px solid var(--line); padding: .55rem .85rem .85rem; display: grid; gap: .38rem; }
       .trk-group-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: .2rem .15rem .45rem; border-bottom: 1px dashed var(--line); margin-bottom: .25rem; }
       .trk-group-note { font-size: .84rem; color: var(--ink-faint); }
+      .trk-group-btns { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
       .trk-bulk-btn { font-size: .8rem; font-weight: 600; color: var(--arcane); background: var(--bg-sink); border: 1px solid var(--line); border-radius: 999px; padding: .26rem .72rem; min-height: 2.2rem; cursor: pointer; }
       .trk-bulk-btn:hover { border-color: var(--arcane); }
+      .trk-bulk-btn.copied { color: var(--good); border-color: var(--good); background: var(--good-soft); }
 
       .trk-row {
         display: flex;
@@ -1061,9 +1097,14 @@
       .trk-badge { font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: .08rem .48rem; border: 1px solid; }
       .trk-badge.synced { background: var(--good-soft); color: var(--good); border-color: var(--good); }
       .trk-badge.next { background: var(--gold-soft); color: var(--gold); border-color: var(--gold); }
-      .trk-row-sub { margin-top: .22rem; font-size: .86rem; color: var(--ink-faint); display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; line-height: 1.4; }
-      .trk-open-btn { font-size: .82rem; font-weight: 600; color: var(--arcane); background: var(--bg-raise); border: 1px solid var(--line-strong); border-radius: 999px; padding: .24rem .7rem; min-height: 2.2rem; cursor: pointer; flex: none; }
-      .trk-open-btn:hover { border-color: var(--arcane); background: var(--arcane-soft); }
+      .trk-badge.reward { background: var(--arcane-soft); color: var(--arcane); border-color: var(--arcane); text-transform: none; letter-spacing: .01em; font-weight: 600; }
+      .trk-badge.phase { background: var(--sand-soft); color: var(--sand); border-color: var(--sand); }
+      .trk-row-sub { margin-top: .22rem; font-size: .86rem; color: var(--ink-faint); display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .45rem; line-height: 1.45; }
+      .trk-row-how { margin-top: .22rem; font-size: .84rem; color: var(--ink-soft); line-height: 1.45; }
+      .trk-open-btn, .trk-way-btn { font-size: .8rem; font-weight: 600; color: var(--arcane); background: var(--bg-raise); border: 1px solid var(--line-strong); border-radius: 999px; padding: .24rem .68rem; min-height: 2.2rem; cursor: pointer; flex: none; white-space: nowrap; }
+      .trk-open-btn:hover, .trk-way-btn:hover { border-color: var(--arcane); background: var(--arcane-soft); }
+      .trk-way-btn { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .76rem; }
+      .trk-way-btn.copied { color: var(--good); border-color: var(--good); background: var(--good-soft); }
       .trk-lock-row { display: flex; align-items: center; gap: .55rem; padding: .7rem .8rem; border: 1px dashed var(--danger); border-radius: 9px; background: var(--danger-soft); color: var(--danger); font-size: .9rem; font-weight: 600; }
 
       @media (max-width: 959px) {
@@ -1071,9 +1112,9 @@
         .trk-cats { grid-template-columns: 1fr 1fr; }
         .trk-toolbar input[type="search"] { font-size: 1.0625rem; }
         .trk-check { width: 1.5rem; height: 1.5rem; }
-        .trk-open-btn, .trk-bulk-btn { min-height: 2.75rem; }
+        .trk-open-btn, .trk-bulk-btn, .trk-way-btn, .trk-scope-btn { min-height: 2.75rem; }
       }
-      @media (max-width: 420px) {
+      @media (max-width: 340px) {
         .trk-cats { grid-template-columns: 1fr; }
       }
 
@@ -1254,7 +1295,7 @@
             <div class="view-head">
               <div>
                 <h2>Completion Tracker &amp; Walkthrough</h2>
-                <p>Track all 95 campaign quests, 8 catch-up steps, 12 bosses, 31 Codex dossiers read, and 12 quiz answers — synced from WoW or checked manually, while honoring your Spoiler Shield.</p>
+                <p>Track all 290 verified K'aresh items — 158 Story &amp; Lore milestones plus 132 Patch 11.2 Collectibles (Mounts, Pets, Toys, Achievements, Rares, and Treasures) — auto-synced from WoW or checked manually, while honoring your Spoiler Shield.</p>
               </div>
             </div>
 
@@ -1267,12 +1308,15 @@
                   </svg>
                   <div class="trk-ring-center">
                     <span class="trk-ring-pct" id="trk-pct">0%</span>
-                    <span class="trk-ring-sub" id="trk-ratio">0 / 158</span>
+                    <span class="trk-ring-sub" id="trk-ratio">0 / 290</span>
                   </div>
                 </div>
                 <span class="trk-ring-caption">K'aresh Completion</span>
               </div>
-              <div class="trk-cats" id="trk-cats" role="group" aria-label="Filter tracker by category"></div>
+              <div class="trk-hero-right">
+                <div class="trk-scope-row" id="trk-scope" role="group" aria-label="Filter tracker scope"></div>
+                <div class="trk-cat-groups" id="trk-cats" role="group" aria-label="Filter tracker by category"></div>
+              </div>
             </div>
 
             <div class="trk-upnext" id="trk-upnext">
@@ -1285,7 +1329,7 @@
             </div>
 
             <div class="trk-toolbar">
-              <input type="search" id="trk-search" placeholder="Filter quests, bosses, NPCs, zones, or Codex entries…" aria-label="Filter completion tracker" />
+              <input type="search" id="trk-search" placeholder="Filter quests, mounts, pets, toys, rares, treasures, achievements, or IDs…" aria-label="Filter completion tracker" />
               <button type="button" class="trk-toggle-btn" id="trk-hide-done" aria-pressed="false">Hide completed</button>
               <button type="button" class="trk-reset-btn" id="trk-reset">Reset manual checks</button>
             </div>
@@ -4252,14 +4296,21 @@
         });
 
         /* ---------- Playable Completion Tracker (AllTheThings-style + Spoiler Shield) ---------- */
+        var COLLECTIBLES = {"mounts":[{"key":"mnt-blue-barry","name":"Blue Barry","itemId":242733,"source":"Quest · The K'aresh Trust (Renown 9)","where":"Tazavesh · Ba'eth → Griftah","way":"/way #2472 48.7 41.5 Griftah (A Blue for You)","how":"Reach Renown 9 with The K'aresh Trust and complete the questline ending in “A Blue for You” (#90769).","questId":90769,"achId":null,"shield":2},{"key":"mnt-ruby-void-creeper","name":"Ruby Void Creeper","itemId":242729,"source":"Renown Vendor · The K'aresh Trust (Renown 15)","where":"Tazavesh · Om'sirik","way":"/way #2472 40.6 29.2 Om'sirik","how":"Sold by Quartermaster Om'sirik for 8,125 Resonance Crystals at K'aresh Trust Renown 15.","questId":null,"achId":null,"shield":2},{"key":"mnt-terror-of-the-wastes","name":"Terror of the Wastes","itemId":237484,"source":"Renown Vendor · The K'aresh Trust (Renown 19)","where":"Tazavesh · Om'sirik","way":"/way #2472 40.6 29.2 Om'sirik","how":"Sold by Quartermaster Om'sirik for 11,375 Resonance Crystals at K'aresh Trust Renown 19.","questId":null,"achId":null,"shield":2},{"key":"mnt-translocated-gorger","name":"Translocated Gorger","itemId":246159,"source":"World Event · Devourer Attacks","where":"K'aresh · Devourer Attack bosses","way":null,"how":"Combine 20 Devoured Energy-Pods dropped by Devourer Attack rare bosses across K'aresh (1 pod per boss per week, Warband-wide).","questId":null,"achId":null,"shield":2},{"key":"mnt-delvers-mana-skimmer","name":"Delver's Mana-Skimmer","itemId":238051,"source":"Delves · Season 3 Quest","where":"Dornogal / Tazavesh · Brann Bronzebeard","way":"/way #2472 47.1 19.9 Brann's Repossessed Gear","how":"Awarded by the Season 3 Delve intro quest “Repossessed!” (#91782) from Brann Bronzebeard.","questId":91782,"achId":null,"shield":2},{"key":"mnt-acidic-void-creeper","name":"Acidic Void Creeper","itemId":242730,"source":"Phase Diving Vendor","where":"Overlook Zo'Shuul · Shad'anis","way":"/way #2371 50.4 36.3 Shad'anis","how":"Sold by Shad'anis for 7 Untethered Coins (earned from the weekly Phase Diving quest “More Than Just a Phase”).","questId":null,"achId":null,"shield":3},{"key":"mnt-lavender-karroc","name":"Lavender K'arroc","itemId":242717,"source":"Phase Diving Vendor","where":"Overlook Zo'Shuul · Shad'anis","way":"/way #2371 50.4 36.3 Shad'anis","how":"Sold by Shad'anis for 10 Untethered Coins (earned from the weekly Phase Diving quest “More Than Just a Phase”).","questId":null,"achId":null,"shield":3},{"key":"mnt-pearlescent-krolusk","name":"Pearlescent Krolusk","itemId":246067,"source":"Rare Drop · Phase Diving","where":"K'aresh · Urmag","way":"/way #2371 70.2 49.8 Urmag","how":"Low drop chance from the Phase Diving rare Urmag (lootable once per day per character).","questId":null,"achId":null,"shield":3},{"key":"mnt-sthaarbs-last-lunch","name":"Sthaarbs's Last Lunch","itemId":246160,"source":"Rare Drop · Phase Diving","where":"The Oasis · Sthaarbs","way":"/way #2371 75.8 32.9 Sthaarbs portal","how":"Low drop chance from the Phase Diving rare Sthaarbs on the floating Oasis platforms.","questId":null,"achId":null,"shield":3},{"key":"mnt-terror-of-the-night","name":"Terror of the Night","itemId":237485,"source":"Achievement · Vigilante (#41980)","where":"Tazavesh · Constable Zo'ardaz","way":null,"how":"Complete all 6 weekly K'aresh Warrant quests to earn the Vigilante achievement (#41980).","questId":null,"achId":41980,"shield":3},{"key":"mnt-phase-lost-slateback","name":"Phase-Lost Slateback","itemId":250240,"source":"Achievement · Phase-Lost-and-Found (#61017)","where":"K'aresh · Untethered Space orbs","way":null,"how":"Collect all Phase-Lost weapon appearances from Phase Diving orbs (requires Reshii Wraps trait “Secrets of the Depths”).","questId":null,"achId":61017,"shield":3},{"key":"mnt-curious-slateback","name":"Curious Slateback","itemId":242734,"source":"Weekly Cache · Ecological Succession","where":"The Oasis · Wriggling Pinnacle Cache","way":"/way #2371 75.9 34.2 Ve'nari (The Oasis)","how":"Chance to drop from the weekly Wriggling Pinnacle Cache awarded by Ecological Succession.","questId":null,"achId":null,"shield":4},{"key":"mnt-resplendent-karroc","name":"Resplendent K'arroc","itemId":242713,"source":"Quest · Ecological Succession Finale","where":"The Oasis · Ve'nari","way":"/way #2371 75.9 34.2 Ve'nari","how":"Earn “Ecological Stability” (#41811) by maxing all 7 Oasis species, then complete Ve'nari's quest “The Hope of K'aresh” (#88976).","questId":88976,"achId":null,"shield":4},{"key":"mnt-vandals-gearglider","name":"Vandal's Gearglider","itemId":186640,"source":"Raid Renown · Manaforge Vandals (Renown 8)","where":"Shadow Point · Manaforge Vandals camp","way":"/way #2371 42.0 22.4 Manaforge Vandals","how":"Reach Renown 8 with the Manaforge Vandals and complete “Welcome to the Team” (#91487).","questId":91487,"achId":null,"shield":5},{"key":"mnt-the-bone-freezer","name":"The Bone Freezer","itemId":242728,"source":"Raid Renown · Manaforge Vandals (Renown 14)","where":"Shadow Point · Manaforge Vandals camp","way":"/way #2371 42.0 22.4 Manaforge Vandals","how":"Reach Renown 14 with the Manaforge Vandals and complete “Freezing Over” (#91954).","questId":91954,"achId":null,"shield":5},{"key":"mnt-umbral-karroc","name":"Umbral K'arroc","itemId":242714,"source":"Raid Meta · Glory of the Omega Raider (#41597)","where":"Manaforge Omega","way":null,"how":"Complete all 8 boss challenge achievements in Manaforge Omega for Glory of the Omega Raider (#41597).","questId":null,"achId":41597,"shield":6},{"key":"mnt-royal-voidwing","name":"Royal Voidwing","itemId":246445,"source":"Raid Quest · Heroic Dimensius (Season 3)","where":"Manaforge Omega · Dimensius, the All-Devouring","way":null,"how":"Loot Mark of the Twilight Oath from Heroic+ Dimensius and turn in “A Twilight Oath's End” (#91413). Season 3 limited-time.","questId":91413,"achId":null,"shield":6},{"key":"mnt-unbound-star-eater","name":"Unbound Star-Eater","itemId":243061,"source":"Mythic Raid Drop · Dimensius","where":"Manaforge Omega (Mythic)","way":null,"how":"Drops from Dimensius, the All-Devouring on Mythic difficulty in Manaforge Omega.","questId":null,"achId":null,"shield":6}],"pets":[{"key":"pet-mr-long-legs","name":"Mr. Long-Legs","itemId":245269,"source":"Treasure · Ancient Coffer","where":"Castigaar · Ruined Tower","way":"/way #2371 60.9 38.4 Ancient Coffer","how":"Collect the Battered Journal (66.6 44.8) and Submerged Bottle (76.2 31.2), then open the Ancient Coffer (#86416).","questId":86416,"achId":null,"shield":2},{"key":"pet-ixthal-observling","name":"Ixthal the Observling","itemId":243158,"source":"Treasure · Skeletal Tail Bones","where":"Northeast of The Oasis","way":"/way #2371 77.8 27.9 Skeletal Tail Bones","how":"Loot the Skeletal Tail Bones wedged at the base of the mountain (#86322).","questId":86322,"achId":null,"shield":2},{"key":"pet-hekatarnos","name":"Heka'Tarnos, Bringer of Discord","itemId":245272,"source":"Rare Drop · Heka'tamos","where":"The Oasis","way":"/way #2371 75.2 31.0 Heka'tamos","how":"Gather the 4 Oasis elemental buffs and light the Brazier of Elemental Union to summon Heka'tamos.","questId":null,"achId":null,"shield":2},{"key":"pet-palekti","name":"Palek'ti, the Mouth of Nothingness","itemId":245214,"source":"Rare Drop · Malek'ta","where":"Central K'aresh","way":"/way #2371 54.1 58.8 Malek'ta","how":"Stand on the swirling sand until you gain “Noticing You,” then jump repeatedly to summon Malek'ta.","questId":null,"achId":null,"shield":2},{"key":"pet-saorhon","name":"Sao'rhon","itemId":245256,"source":"Delve Drop · Ethereal Delves","where":"K'aresh · Archival Assault Heavy Trunk","way":null,"how":"Chance to drop from the end-of-delve Heavy Trunk in Patch 11.2 Ethereal Delves.","questId":null,"achId":null,"shield":2},{"key":"pet-duskthief","name":"Duskthief","itemId":245254,"source":"Rare Drop · Phase Diving","where":"Eco-Dome: Primus · The Nightreaver","way":"/way #2371 51.9 57.7 The Nightreaver","how":"Drops from the Phase Diving rare The Nightreaver patrolling around Eco-Dome: Primus.","questId":null,"achId":null,"shield":3},{"key":"pet-jimmy","name":"Jimmy","itemId":244915,"source":"Rare Drop · Phase Diving","where":"Serrated Peaks · Morgil the Netherspawn","way":"/way #2371 56.1 50.4 Morgil the Netherspawn","how":"Drops from the Phase Diving rare Morgil the Netherspawn southeast of Archival Assault.","questId":null,"achId":null,"shield":3},{"key":"pet-penumbral-terror","name":"Penumbral Terror","itemId":244910,"source":"Phase Diving Vendor","where":"Overlook Zo'Shuul · Shad'anis","way":"/way #2371 50.4 36.3 Shad'anis","how":"Sold by Shad'anis for 4 Untethered Coins.","questId":null,"achId":null,"shield":3},{"key":"pet-starlight","name":"Starlight","itemId":245255,"source":"Achievement · Bounty Seeker (#41979)","where":"Tazavesh · Constable Zo'ardaz","way":null,"how":"Complete 4 weekly K'aresh Warrant quests to earn the Bounty Seeker achievement (#41979).","questId":null,"achId":41979,"shield":3},{"key":"pet-cerulean-lapbug","name":"Cerulean Lapbug","itemId":245274,"source":"Weekly Cache · Ecological Succession","where":"The Oasis · Wriggling Pinnacle Cache","way":"/way #2371 75.9 34.2 The Oasis","how":"Drops from the weekly Wriggling Pinnacle Cache in The Oasis (first account cache each week guarantees one of 12 Oasis pets).","questId":null,"achId":null,"shield":4},{"key":"pet-copper-lapbug","name":"Copper Lapbug","itemId":245273,"source":"Weekly Cache · Ecological Succession","where":"The Oasis · Wriggling Pinnacle Cache","way":null,"how":"Drops from the weekly Wriggling Pinnacle Cache in The Oasis.","questId":null,"achId":null,"shield":4},{"key":"pet-cyan-siphonmite","name":"Cyan Siphonmite","itemId":244916,"source":"Weekly Cache · Ecological Succession","where":"The Oasis · Wriggling Pinnacle Cache","way":null,"how":"Drops from the weekly Wriggling Pinnacle Cache in The Oasis.","questId":null,"achId":null,"shield":4},{"key":"pet-dread-horrorling","name":"Dread Horrorling","itemId":244907,"source":"Weekly Cache · Ecological Succession","where":"The Oasis · Wriggling Pinnacle Cache","way":null,"how":"Drops from the weekly Wriggling Pinnacle Cache in The Oasis.","questId":null,"achId":null,"shield":4},{"key":"pet-graceful-cosmic-ray-pup","name":"Graceful Cosmic Ray Pup","itemId":245252,"source":"Weekly Cache · Ecological Succession","where":"The Oasis · Wriggling Pinnacle Cache","way":null,"how":"Drops from the weekly Wriggling Pinnacle Cache in The Oasis.","questId":null,"achId":null,"shield":4},{"key":"pet-impartial-watcher","name":"Impartial Watcher","itemId":244909,"source":"Weekly Cache · Ecological Succession","where":"The Oasis · Wriggling Pinnacle Cache","way":null,"how":"Drops from the weekly Wriggling Pinnacle Cache in The Oasis.","questId":null,"achId":null,"shield":4},{"key":"pet-inquisitive-cosmic-ray-pup","name":"Inquisitive Cosmic Ray Pup","itemId":245253,"source":"Weekly Cache · Ecological Succession","where":"The Oasis · Wriggling Pinnacle Cache","way":null,"how":"Drops from the weekly Wriggling Pinnacle Cache in The Oasis.","questId":null,"achId":null,"shield":4},{"key":"pet-scrappy-thorntail","name":"Scrappy Thorntail","itemId":244468,"source":"Weekly Cache · Ecological Succession","where":"The Oasis · Wriggling Pinnacle Cache","way":null,"how":"Drops from the weekly Wriggling Pinnacle Cache in The Oasis.","questId":null,"achId":null,"shield":4},{"key":"pet-shimmering-inchshifter","name":"Shimmering Inchshifter","itemId":245215,"source":"Weekly Cache · Ecological Succession","where":"The Oasis · Wriggling Pinnacle Cache","way":null,"how":"Drops from the weekly Wriggling Pinnacle Cache in The Oasis.","questId":null,"achId":null,"shield":4},{"key":"pet-veridian-thorntail","name":"Veridian Thorntail","itemId":244467,"source":"Weekly Cache · Ecological Succession","where":"The Oasis · Wriggling Pinnacle Cache","way":null,"how":"Drops from the weekly Wriggling Pinnacle Cache in The Oasis.","questId":null,"achId":null,"shield":4},{"key":"pet-vitriolic-inchshifter","name":"Vitriolic Inchshifter","itemId":245212,"source":"Weekly Cache · Ecological Succession","where":"The Oasis · Wriggling Pinnacle Cache","way":null,"how":"Drops from the weekly Wriggling Pinnacle Cache in The Oasis.","questId":null,"achId":null,"shield":4},{"key":"pet-xanthous-siphonmite","name":"Xanthous Siphonmite","itemId":244914,"source":"Weekly Cache · Ecological Succession","where":"The Oasis · Wriggling Pinnacle Cache","way":null,"how":"Drops from the weekly Wriggling Pinnacle Cache in The Oasis.","questId":null,"achId":null,"shield":4},{"key":"pet-zoya","name":"Zo'ya","itemId":246694,"source":"Raid Renown · Manaforge Vandals (Renown 8)","where":"Shadow Point · Manaforge Vandals camp","way":"/way #2371 42.0 22.4 Zo'ya","how":"Reach Renown 8 with the Manaforge Vandals and complete “A Curious Companion” (#91489).","questId":91489,"achId":null,"shield":5},{"key":"pet-looker-gazkreth-jr","name":"Looker Gaz'kreth Jr.","itemId":244913,"source":"Raid Renown · Manaforge Vandals (Renown 13)","where":"Shadow Point · Manaforge Vandals camp","way":"/way #2371 42.0 22.4 Manaforge Vandals","how":"Reach Renown 13 with the Manaforge Vandals and complete “Seeing Eye to Eye” (#91530).","questId":91530,"achId":null,"shield":5}],"toys":[{"key":"toy-post-hearthstone","name":"P.O.S.T. Master's Express Hearthstone","itemId":245970,"source":"Treasure · Mailroom Distribution","where":"Tazavesh · The P.O.S.T.","way":"/way #2472 47.8 62.7 Mailroom Distribution","how":"Click the Mail Overflow outside The P.O.S.T. unmounted and deliver packages to the 4 glowing floor circles inside (#86467).","questId":86467,"achId":null,"shield":2},{"key":"toy-chowdars-ribbon","name":"Chowdar's Favorite Ribbon","itemId":242323,"source":"Rare Drop · “Chowdar”","where":"Tazavesh (southeast edge)","way":"/way #2472 72.5 81.9 Chowdar","how":"Drops from the normal rare “Chowdar” patrolling southeast of Tazavesh.","questId":null,"achId":null,"shield":2},{"key":"toy-mana-bound-ethergate","name":"Delver's Mana-Bound Ethergate","itemId":243056,"source":"Delves · Season 3 Vendor","where":"Dornogal · Delver's Headquarters","way":null,"how":"Purchased with Resonance Crystals from the Season 3 Delve rewards vendor.","questId":null,"achId":null,"shield":2},{"key":"toy-etheric-brannmorpher","name":"Etheric Brannmorpher","itemId":244792,"source":"Delves · Season 3 Vendor","where":"Dornogal · Delver's Headquarters","way":null,"how":"Purchased with Resonance Crystals from the Season 3 Delve rewards vendor.","questId":null,"achId":null,"shield":2},{"key":"toy-guise-phase-diver","name":"Guise of the Phase Diver","itemId":246903,"source":"Phase Diving Vendor","where":"Overlook Zo'Shuul · Shad'anis","way":"/way #2371 50.4 36.3 Shad'anis","how":"Sold by Shad'anis for 3 Untethered Coins. Grants cosmetic Phase Diving particle effects.","questId":null,"achId":null,"shield":3},{"key":"toy-overtuned-goggles","name":"Overtuned K'areshi Goggles","itemId":246905,"source":"Phase Diving Vendor","where":"Overlook Zo'Shuul · Shad'anis","way":"/way #2371 50.4 36.3 Shad'anis","how":"Sold by Shad'anis for 3 Untethered Coins. Makes players and NPCs appear as Ethereals for 10 min.","questId":null,"achId":null,"shield":3},{"key":"toy-kareshi-supply-crate","name":"K'areshi Supply Crate","itemId":246908,"source":"Phase Diving Vendor","where":"Overlook Zo'Shuul · Shad'anis","way":"/way #2371 50.4 36.3 Shad'anis","how":"Sold by Shad'anis for 3 Untethered Coins. Rummage for K'areshi-themed held items.","questId":null,"achId":null,"shield":3},{"key":"toy-broker-supply-crate","name":"Broker Supply Crate","itemId":246907,"source":"Phase Diving Vendor","where":"Overlook Zo'Shuul · Shad'anis","way":"/way #2371 50.4 36.3 Shad'anis","how":"Sold by Shad'anis for 3 Untethered Coins. Rummage for Broker-themed held items.","questId":null,"achId":null,"shield":3},{"key":"toy-ethereal-stall","name":"Ethereal Stall","itemId":250722,"source":"Phase Diving Vendor","where":"Overlook Zo'Shuul · Shad'anis","way":"/way #2371 50.4 36.3 Shad'anis","how":"Sold by Shad'anis for 3 Untethered Coins.","questId":null,"achId":null,"shield":3},{"key":"toy-etheric-victory","name":"Etheric Victory","itemId":244470,"source":"Delve Quest · Defeating Ky'veza","where":"Voidrazor Sanctuary · Nexus-Princess Ky'veza","way":null,"how":"Awarded by the Season 3 Delve nemesis quest “Defeating Ky'veza” (#91089) from Brann Bronzebeard.","questId":91089,"achId":null,"shield":3},{"key":"toy-cosmic-hearthstone","name":"Cosmic Hearthstone","itemId":246565,"source":"Raid Drop · Dimensius","where":"Manaforge Omega · Dimensius, the All-Devouring","way":null,"how":"Drops from Dimensius, the All-Devouring in Manaforge Omega.","questId":null,"achId":null,"shield":6}],"achievements":[{"key":"ach-41970","name":"The Knife's Edge","achId":41970,"group":"Zone & Story","how":"Complete the Ghosts of K'aresh main campaign storylines.","reward":null,"shield":2},{"key":"ach-42739","name":"Sojourner of K'aresh","achId":42739,"group":"Zone & Story","how":"Complete all optional K'aresh side storylines across Tazavesh and K'aresh.","reward":"K'aresh Trust Reputation","shield":2},{"key":"ach-42740","name":"Explore K'aresh","achId":42740,"group":"Zone & Story","how":"Reveal every subzone across the shattered shards of K'aresh.","reward":null,"shield":2},{"key":"ach-42727","name":"K'aresh Glyph Hunter","achId":42727,"group":"Zone & Story","how":"Collect all 8 Skyriding Glyphs across K'aresh and Tazavesh.","reward":null,"shield":2},{"key":"ach-42022","name":"A Trusted Partner","achId":42022,"group":"Zone & Story","how":"Reach Renown 20 with The K'aresh Trust.","reward":"Title: of the Twilight Star","shield":2},{"key":"ach-42679","name":"Archival Assault Discoveries","achId":42679,"group":"Zone & Story","how":"Find all hidden sturdy chests inside the Archival Assault delve in K'aresh.","reward":null,"shield":2},{"key":"ach-42771","name":"Archival Assault Stories","achId":42771,"group":"Zone & Story","how":"Complete all story variants of the Archival Assault delve.","reward":null,"shield":2},{"key":"ach-42731","name":"Become a Hero. Become a Phasediver!","achId":42731,"group":"Phase Diving & Exploration","how":"Obtain the Reshii Wraps and unlock Phase Diving through “Another World.”","reward":"Unlocks Phase Conduit network","shield":3},{"key":"ach-42742","name":"Power of the Reshii","achId":42742,"group":"Phase Diving & Exploration","how":"Unlock all trait nodes on your Reshii Wraps artifact cloak.","reward":"Reshii Hood & Reshii Mantle cosmetics","shield":3},{"key":"ach-42761","name":"Remnants of a Shattered World","achId":42761,"group":"Phase Diving & Exploration","how":"Defeat all 19 K'aresh rare enemies across normal space and Untethered Space.","reward":"K'aresh Trust Reputation","shield":3},{"key":"ach-42741","name":"Treasures of K'aresh","achId":42741,"group":"Phase Diving & Exploration","how":"Discover all 27 hidden treasures across normal K'aresh and Phase Diving.","reward":null,"shield":3},{"key":"ach-60890","name":"Secrets of the K'areshi","achId":60890,"group":"Phase Diving & Exploration","how":"Locate all 10 hidden lore books and objects across Tazavesh, K'aresh, and Untethered Space.","reward":"K'aresh Trust Reputation","shield":3},{"key":"ach-42729","name":"Dangerous Prowlers of K'aresh","achId":42729,"group":"Phase Diving & Exploration","how":"Find and /pet all 6 purrkins (C.T., Empurror, K'aresh'ire, Little Ms. Phaser, Mar, The King in Silver).","reward":null,"shield":3},{"key":"ach-42736","name":"Ixthar's Legacy","achId":42736,"group":"Phase Diving & Exploration","how":"Loot Ixthar's Favorite Crystal (64.1 44.0) and defeat Ixthar the Unblinking while Phase Diving.","reward":null,"shield":3},{"key":"ach-42730","name":"Jump, Jump, and Away!","achId":42730,"group":"Phase Diving & Exploration","how":"Scale the broken wall in Ruins of Yaathron while Phase Diving to loot the Ethereal Voidforged Container (52.0 68.4).","reward":"Buckler of the Last Stand","shield":3},{"key":"ach-42738","name":"We've All Got Swords!","achId":42738,"group":"Phase Diving & Exploration","how":"Collect the Phase Diving sword treasures hidden across K'aresh.","reward":null,"shield":3},{"key":"ach-61017","name":"Phase-Lost-and-Found","achId":61017,"group":"Phase Diving & Exploration","how":"Collect all Phase-Lost weapon appearances from Phase Diving orbs.","reward":"Mount: Phase-Lost Slateback","shield":3},{"key":"ach-41979","name":"Bounty Seeker","achId":41979,"group":"Warrants & Activities","how":"Complete 4 weekly Warrant quests from Constable Zo'ardaz in Tazavesh.","reward":"Pet: Starlight","shield":3},{"key":"ach-41980","name":"Vigilante","achId":41980,"group":"Warrants & Activities","how":"Complete all 6 weekly K'aresh Warrant quests from Constable Zo'ardaz.","reward":"Mount: Terror of the Night","shield":3},{"key":"ach-41978","name":"Moonlighter","achId":41978,"group":"Warrants & Activities","how":"Complete K'aresh side activities.","reward":"Ensemble: Ethereal Sash Cache","shield":3},{"key":"ach-42737","name":"Capstoned","achId":42737,"group":"Warrants & Activities","how":"Complete the K'aresh capstone quests.","reward":null,"shield":3},{"key":"ach-41808","name":"Otherworldly Ecologist","achId":41808,"group":"Ecological Succession","how":"Complete all 8 Oasis guest-specialist questlines for Ve'nari in The Oasis.","reward":"K'aresh Trust Reputation","shield":4},{"key":"ach-41811","name":"Ecological Stability","achId":41811,"group":"Ecological Succession","how":"Raise all 7 introduced species in The Oasis to maximum ecological integration.","reward":"Unlocks “The Hope of K'aresh” (Resplendent K'arroc)","shield":4},{"key":"ach-41815","name":"Ecological Succession","achId":41815,"group":"Ecological Succession","how":"Complete the Ecological Succession achievements in The Oasis.","reward":null,"shield":4},{"key":"ach-60889","name":"Unraveled and Persevering","achId":60889,"group":"Ecological Succession","how":"K'aresh Zone Meta-Achievement combining K'aresh story, exploration, rares, treasures, and activities.","reward":"Part of The War Within expansion meta","shield":4},{"key":"ach-60940","name":"Vandals! In! Space!","achId":60940,"group":"Raid & Dungeon","how":"Reach Renown 15 with the Manaforge Vandals inside Manaforge Omega.","reward":"Manaforge Omega teleport (Path of the All-Devouring)","shield":5},{"key":"ach-41598","name":"Manaforge Omega","achId":41598,"group":"Raid & Dungeon","how":"Defeat all 8 bosses in Manaforge Omega on any difficulty.","reward":null,"shield":6},{"key":"ach-41599","name":"Heroic: Manaforge Omega","achId":41599,"group":"Raid & Dungeon","how":"Defeat all 8 bosses in Manaforge Omega on Heroic difficulty.","reward":null,"shield":6},{"key":"ach-41597","name":"Glory of the Omega Raider","achId":41597,"group":"Raid & Dungeon","how":"Complete all 8 boss challenge achievements in Manaforge Omega.","reward":"Mount: Umbral K'arroc","shield":6},{"key":"ach-42780","name":"Eco-Dome Al'dani","achId":42780,"group":"Raid & Dungeon","how":"Defeat Soul-Scribe and clear the Eco-Dome Al'dani epilogue dungeon.","reward":null,"shield":7}],"rares":[{"key":"rare-chowdar","name":"“Chowdar”","npcId":232098,"layer":"Normal Rare","where":"Tazavesh (southeast patrol)","way":"/way #2472 72.5 81.9 Chowdar","how":"Normal layer. Patrols southeast of Tazavesh. Drops Toy: Chowdar's Favorite Ribbon.","achId":42761,"shield":2},{"key":"rare-sozer","name":"Arcana-Monger So'zer","npcId":241956,"layer":"Normal Rare · Warrant","where":"Tazavesh (west quarter)","way":"/way #2472 34.7 36.1 Arcana-Monger So'zer","how":"Summoned using the lure from weekly quest “Warrant: Arcana-Monger So'zer” (#89490).","achId":42761,"shield":3},{"key":"rare-grubber","name":"Grubber","npcId":238540,"layer":"Normal Rare · Warrant","where":"Tazavesh (east dirt patch)","way":"/way #2472 71.2 57.0 Grubber","how":"Summoned using the lure from weekly quest “Warrant: Grubber” (#87405).","achId":42761,"shield":3},{"key":"rare-hekatamos","name":"Heka'tamos","npcId":245998,"layer":"Normal Rare","where":"The Oasis (center)","way":"/way #2371 75.2 31.0 Heka'tamos","how":"Gather 4 elemental Oasis buffs, then click Brazier of Elemental Union. Drops Pet: Heka'Tarnos, Bringer of Discord.","achId":42761,"shield":2},{"key":"rare-malekta","name":"Malek'ta","npcId":245997,"layer":"Normal Rare","where":"Central K'aresh","way":"/way #2371 54.1 58.8 Malek'ta","how":"Gain the “Noticing You” buff on the sand swirl and jump repeatedly to spawn. Drops Pet: Palek'ti.","achId":42761,"shield":2},{"key":"rare-ixthar","name":"Ixthar the Unblinking","npcId":232128,"layer":"Phase Diving Rare","where":"Tempest Fields","way":"/way #2371 63.8 43.6 Ixthar the Unblinking","how":"Phase Diving rare elite. Counts toward Ixthar's Legacy (#42736) and Remnants of a Shattered World.","achId":42761,"shield":3},{"key":"rare-korgorath","name":"Korgorath the Ravager","npcId":232077,"layer":"Phase Diving Rare","where":"Tempest Fields","way":"/way #2371 65.6 44.2 Korgorath the Ravager","how":"Phase Diving rare patrolling the Tempest Fields near Ixthar.","achId":42761,"shield":3},{"key":"rare-maw-sands","name":"Maw of the Sands","npcId":231981,"layer":"Phase Diving Rare","where":"West of Eco-Dome: Primus","way":"/way #2371 54.5 54.5 Maw of the Sands","how":"Phase Diving rare elite devourer worm beneath the rock formation.","achId":42761,"shield":3},{"key":"rare-morgil","name":"Morgil the Netherspawn","npcId":232108,"layer":"Phase Diving Rare","where":"Serrated Peaks","way":"/way #2371 56.1 50.4 Morgil the Netherspawn","how":"Phase Diving rare patrolling Serrated Peaks. Drops Pet: Jimmy.","achId":42761,"shield":3},{"key":"rare-orith","name":"Orith the Dreadful","npcId":232127,"layer":"Phase Diving Rare","where":"Northern K'aresh (Shadow Point)","way":"/way #2371 52.8 20.8 Orith the Dreadful","how":"Phase Diving rare elite that circles aloft and lands at the waypoint.","achId":42761,"shield":3},{"key":"rare-prototype-mkv","name":"Prototype Mk-V","npcId":232182,"layer":"Phase Diving Rare","where":"Shadow Point Conduit","way":"/way #2371 45.8 24.3 Prototype Mk-V","how":"Phase Diving mechanical Broker suit near the Shadow Point Phase Conduit.","achId":42761,"shield":3},{"key":"rare-revenant","name":"Revenant of the Wasteland","npcId":232189,"layer":"Phase Diving Rare","where":"Ruins of Yaathron (southwest)","way":"/way #2371 50.5 64.8 Revenant of the Wasteland","how":"Phase Diving ascended Broker rare in southwest K'aresh.","achId":42761,"shield":3},{"key":"rare-sharyth","name":"Sha'ryth the Cursed","npcId":232006,"layer":"Phase Diving Rare","where":"Near Eco-Dome: Rhovan","way":"/way #2371 73.6 55.3 Sha'ryth the Cursed","how":"Phase Diving flying Feathermane that lands near the coordinates (tameable by Hunters).","achId":42761,"shield":3},{"key":"rare-shadowhowl","name":"Shadowhowl","npcId":232129,"layer":"Phase Diving Rare","where":"Serrated Peaks (near Archival Assault)","way":"/way #2371 54.1 49.2 Shadowhowl","how":"Phase Diving hound patrolling near the Archival Assault delve entrance.","achId":42761,"shield":3},{"key":"rare-stalker-wastes","name":"Stalker of the Wastes","npcId":232193,"layer":"Phase Diving Rare","where":"South of The Oasis","way":"/way #2371 76.8 42.1 Stalker of the Wastes","how":"Phase Diving warp stalker prowling the Merciless Wastes south of The Oasis.","achId":42761,"shield":3},{"key":"rare-sthaarbs","name":"Sthaarbs","npcId":234845,"layer":"Phase Diving Rare","where":"The Oasis (floating platforms)","way":"/way #2371 75.8 32.9 Sthaarbs portal","how":"Take the portal in The Oasis while Phase Diving; swap platforms on Repulsive Gaze. Drops Mount: Sthaarbs's Last Lunch.","achId":42761,"shield":3},{"key":"rare-nightreaver","name":"The Nightreaver","npcId":232111,"layer":"Phase Diving Rare","where":"Eco-Dome: Primus","way":"/way #2371 51.9 57.7 The Nightreaver","how":"Phase Diving rare circling Eco-Dome: Primus; waypoint marks lowest pull point. Drops Pet: Duskthief.","achId":42761,"shield":3},{"key":"rare-urmag","name":"Urmag","npcId":232195,"layer":"Phase Diving Rare","where":"Central-east K'aresh","way":"/way #2371 70.2 49.8 Urmag","how":"Phase Diving krolusk matriarch. Drops Mount: Pearlescent Krolusk.","achId":42761,"shield":3},{"key":"rare-xarran","name":"Xarran the Binder","npcId":232199,"layer":"Phase Diving Rare","where":"Lunnall River","way":"/way #2371 65.1 50.0 Xarran the Binder","how":"Phase Diving Ethereal rare near the Lunnall River.","achId":42761,"shield":3},{"key":"rare-miasmawrath","name":"Miasmawrath","npcId":234970,"layer":"Devourer Attack Boss","where":"Eco-Dome: Primus","way":"/way #2371 50.6 54.1 Miasmawrath","how":"Devourer Attack event boss. Weekly kill drops Devoured Energy-Pod (20 → Translocated Gorger mount).","achId":null,"shield":2},{"key":"rare-harvester","name":"The Harvester","npcId":235087,"layer":"Devourer Attack Boss","where":"The Atrium","way":"/way #2371 49.4 64.2 The Harvester","how":"Devourer Attack event boss. Weekly kill drops Devoured Energy-Pod (20 → Translocated Gorger mount).","achId":null,"shield":2},{"key":"rare-korgoth","name":"Korgoth the Hungerer","npcId":231229,"layer":"Devourer Attack Boss","where":"The Oasis","way":"/way #2371 71.8 28.2 Korgoth the Hungerer","how":"Devourer Attack event boss. Weekly kill drops Devoured Energy-Pod (20 → Translocated Gorger mount).","achId":null,"shield":2},{"key":"rare-wallbreaker","name":"The Wallbreaker","npcId":235104,"layer":"Devourer Attack Boss","where":"Tazavesh (southwest)","way":"/way #2472 27.6 70.4 The Wallbreaker","how":"Devourer Attack event boss. Weekly kill drops Devoured Energy-Pod (20 → Translocated Gorger mount).","achId":null,"shield":2}],"treasures":[{"key":"tr-85959","name":"Gift of the Brothers","layer":"Normal Treasure","where":"Merciless Wastes","way":"/way #2371 76.1 45.3 Gift of the Brothers","how":"Click the Flickering Lantern, find the 3 hidden spirit brothers (Sahra 75.5 39.8, Naji 68.3 45.3, M'alim 69.8 60.5), and return. Rewards The Brothers' Final Gift.","questId":85959,"achId":42741,"shield":2},{"key":"tr-86416","name":"Ancient Coffer","layer":"Normal Treasure","where":"Castigaar · Ruined Tower","way":"/way #2371 60.9 38.4 Ancient Coffer","how":"Loot the Battered Journal (66.6 44.8) and Submerged Bottle (76.2 31.2) to unlock. Rewards Pet: Mr. Long-Legs.","questId":86416,"achId":42741,"shield":2},{"key":"tr-85837","name":"Forlorn Wind Chime","layer":"Normal Treasure","where":"Near Eco-Dome: Rhovan","way":"/way #2371 69.7 52.3 Forlorn Wind Chime","how":"Hanging from a fallen tree branch near the center of K'aresh.","questId":85837,"achId":42741,"shield":2},{"key":"tr-86492","name":"Ixthar's Favorite Crystal","layer":"Normal Treasure","where":"Tempest Fields","way":"/way #2371 64.1 44.0 Ixthar's Favorite Crystal","how":"Large blue crystal in the center of Tempest Fields. Also counts toward Ixthar's Legacy (#42736).","questId":86492,"achId":42741,"shield":2},{"key":"tr-86301","name":"Wastelander Stash","layer":"Normal Treasure","where":"Castigaar (cave)","way":"/way #2371 60.5 42.1 Wastelander Stash","how":"Hidden inside a small cavern in Castigaar.","questId":86301,"achId":42741,"shield":2},{"key":"tr-86304","name":"Tumbled Package","layer":"Normal Treasure","where":"Floating rock north of Tazavesh","way":"/way #2371 65.3 63.6 Tumbled Package","how":"Resting on a floating island north of Tazavesh.","questId":86304,"achId":42741,"shield":2},{"key":"tr-86306","name":"Rashaal's Vase","layer":"Normal Treasure","where":"Lunnall River (cave at 68.8 47.9)","way":"/way #2371 70.2 47.7 Rashaal's Vase","how":"Enter the devourer cove at 68.8 47.9 in Lunnall River.","questId":86306,"achId":42741,"shield":2},{"key":"tr-86308","name":"Shattered Crystals","layer":"Normal Treasure","where":"South North Sufaad","way":"/way #2371 75.1 55.3 Shattered Crystals","how":"Atop a rocky ridge in southern North Sufaad.","questId":86308,"achId":42741,"shield":2},{"key":"tr-86322","name":"Skeletal Tail Bones","layer":"Normal Treasure","where":"Northeast of The Oasis","way":"/way #2371 77.8 27.9 Skeletal Tail Bones","how":"Wedged under a rock formation northeast of The Oasis. Rewards Pet: Ixthal the Observling.","questId":86322,"achId":42741,"shield":2},{"key":"tr-86323","name":"Crudely Stitched Sack","layer":"Normal Treasure","where":"Floating island north of Shan'dorah","way":"/way #2371 58.7 34.3 Crudely Stitched Sack","how":"On a small floating shard north of Shan'dorah. Rewards Tazavesh Lookout's Mace cosmetic.","questId":86323,"achId":42741,"shield":2},{"key":"tr-92348","name":"Abandoned Lockbox","layer":"Normal Treasure","where":"Naakroa (multiple spawns)","way":"/way #2371 59.8 53.7 Abandoned Lockbox","how":"Spawns at several spots around Naakroa. Rewards Blade of Lost Hope sword cosmetic.","questId":92348,"achId":42741,"shield":2},{"key":"tr-91352","name":"Lightly-Dented Luggage","layer":"Normal Treasure","where":"Hosaas' Rest","way":"/way #2371 55.7 64.1 Lightly-Dented Luggage","how":"Small suitcase tucked around Hosaas' Rest (multiple nearby spots).","questId":91352,"achId":42741,"shield":2},{"key":"tr-85840","name":"Sand-Worn Coffer","layer":"Normal Treasure","where":"Fracture of Laacuna","way":"/way #2371 54.5 24.4 Sand-Worn Coffer","how":"Atop a jutting rock spire at Fracture of Laacuna. Rewards Desperate Defender's Bladed Staff cosmetic.","questId":85840,"achId":42741,"shield":2},{"key":"tr-86467","name":"Mailroom Distribution","layer":"Normal Treasure","where":"Tazavesh · The P.O.S.T.","way":"/way #2472 47.8 62.7 Mailroom Distribution","how":"Click Mail Overflow unmounted and deliver packages inside The P.O.S.T. Rewards Toy: P.O.S.T. Master's Express Hearthstone.","questId":86467,"achId":42741,"shield":2},{"key":"tr-89378","name":"Ethereal Voidforged Container","layer":"Phase Diving Treasure","where":"Ruins of Yaathron","way":"/way #2371 52.0 68.4 Ethereal Voidforged Container","how":"Phase Diving + Reshii Wraps trait “What Lies Beyond” + K'aresh Trust Renown 11. Rewards Buckler of the Last Stand & Jump, Jump, and Away! (#42730).","questId":89378,"achId":42741,"shield":3},{"key":"tr-90511","name":"Light-Soaked Cleaver","layer":"Phase Diving Treasure","where":"Serrated Peaks","way":"/way #2371 52.5 46.8 Light-Soaked Cleaver","how":"Phase Diving + “What Lies Beyond”. Inside the tent weapon rack east of Serrated Peaks conduit. 1H Axe cosmetic.","questId":90511,"achId":42741,"shield":3},{"key":"tr-90514","name":"Efrat's Forgotten Bulwark","layer":"Phase Diving Treasure","where":"North Sufaad (under bridge)","way":"/way #2371 78.0 48.9 Efrat's Forgotten Bulwark","how":"Phase Diving + “What Lies Beyond”. Hidden underneath the North Sufaad bridge. Shield cosmetic.","questId":90514,"achId":42741,"shield":3},{"key":"tr-90522","name":"Tulwar of the Golden Guard","layer":"Phase Diving Treasure","where":"North of Ruins of Yaathron","way":"/way #2371 51.1 65.1 Tulwar of the Golden Guard","how":"Phase Diving + “What Lies Beyond”. Resting against an Ethereal caravan wagon. 2H Sword cosmetic.","questId":90522,"achId":42741,"shield":3},{"key":"tr-90515","name":"Petrified Branch of Janaa","layer":"Phase Diving Treasure","where":"Floating island south of North Sufaad","way":"/way #2371 78.3 61.5 Petrified Branch of Janaa","how":"Phase Diving + “What Lies Beyond”. Glide from 77.3 54.9 using Goblin Glider or Untethered Xy'bucha. Staff cosmetic.","questId":90515,"achId":42741,"shield":3},{"key":"tr-90527","name":"Shadowguard Crusher","layer":"Phase Diving Treasure","where":"Shadow Point: Torment","way":"/way #2371 49.2 18.1 Shadowguard Crusher","how":"Phase Diving + “What Lies Beyond”. Inside the Shadow Point: Torment building. 1H Mace cosmetic.","questId":90527,"achId":42741,"shield":3},{"key":"tr-90521","name":"Sufaadi Skiff Lantern","layer":"Phase Diving Treasure","where":"North Sufaad (Broker skiff)","way":"/way #2371 80.7 52.7 Sufaadi Skiff Lantern","how":"Phase Diving + “What Lies Beyond”. Hanging from a Broker ship in North Sufaad (glide from east rocks). Off-hand cosmetic.","questId":90521,"achId":42741,"shield":3},{"key":"tr-90532","name":"Korgorath's Talon","layer":"Phase Diving Treasure","where":"Tempest Fields","way":"/way #2371 64.4 42.7 Korgorath's Talon","how":"Phase Diving + “What Lies Beyond”. Dagger embedded in crystal near Ixthar's patrol. Dagger cosmetic.","questId":90532,"achId":42741,"shield":3},{"key":"tr-91055","name":"Warglaive of the Audacious Hunter","layer":"Phase Diving Treasure","where":"Voidscar Cavern (enter 56.8 24.1)","way":"/way #2371 58.4 22.6 Warglaive of the Audacious Hunter","how":"Phase Diving + “What Lies Beyond”. Deep inside Voidscar Cavern. Warglaive cosmetic.","questId":91055,"achId":42741,"shield":3},{"key":"tr-91057","name":"Phaseblade of the Void Marches","layer":"Phase Diving Treasure","where":"Overlook Zo'Shuul (lower ledge)","way":"/way #2371 50.8 35.3 Phaseblade of the Void Marches","how":"Phase Diving + “What Lies Beyond”. On the lower ledge of Overlook Zo'Shuul. 1H Sword cosmetic.","questId":91057,"achId":42741,"shield":3},{"key":"tr-91058","name":"Bladed Rifle of Unfettered Momentum","layer":"Phase Diving Treasure","where":"Floating island northeast of Tazavesh","way":"/way #2371 70.0 70.9 Bladed Rifle of Unfettered Momentum","how":"Phase Diving + “What Lies Beyond”. Glide from Tazavesh east port onto the floating island. Gun cosmetic.","questId":91058,"achId":42741,"shield":3},{"key":"tr-90512","name":"Spear of Fallen Memories","layer":"Phase Diving Treasure","where":"Tazavesh (west edge)","way":"/way #2472 23.7 46.8 Spear of Fallen Memories","how":"Phase Diving + “What Lies Beyond”. Glide down off the western edge of Tazavesh to the pillar. Polearm cosmetic.","questId":90512,"achId":42741,"shield":3},{"key":"tr-91056","name":"P.O.S.T. Master's Prototype Parcel and Postage Presser","layer":"Phase Diving Treasure","where":"Tazavesh · The P.O.S.T.","way":"/way #2472 47.5 70.0 P.O.S.T. Prototype Presser","how":"Phase Diving + “What Lies Beyond”. Enter Tazavesh Phase Conduit and head to the mailroom. Wand cosmetic.","questId":91056,"achId":42741,"shield":3}]};
         var TRK_KEY = "karesh-tracker-v1";
-        var trkState = { quests: {}, catchup: {}, bosses: {}, codex: {}, quiz: {} };
+        var TRK_BUCKETS = ["quests", "catchup", "bosses", "codex", "quiz", "mounts", "pets", "toys", "achievements", "rares", "treasures"];
+        function blankTrackerState() {
+          var s = {};
+          TRK_BUCKETS.forEach(function (k) { s[k] = {}; });
+          return s;
+        }
+        var trkState = blankTrackerState();
         try {
           var raw = window.localStorage && localStorage.getItem(TRK_KEY);
           if (raw) {
             var parsed = JSON.parse(raw);
             if (parsed && typeof parsed === "object") {
-              ["quests", "catchup", "bosses", "codex", "quiz"].forEach(function (k) {
+              TRK_BUCKETS.forEach(function (k) {
                 if (parsed[k] && typeof parsed[k] === "object") trkState[k] = parsed[k];
               });
             }
@@ -4267,6 +4318,38 @@
         } catch (e) {}
         function saveTracker() {
           try { if (window.localStorage) localStorage.setItem(TRK_KEY, JSON.stringify(trkState)); } catch (e) {}
+        }
+
+        function copyTextFeedback(text, btn, idleLabel) {
+          function done() {
+            btn.classList.add("copied");
+            btn.textContent = "Copied ✓";
+            clearTimeout(btn._copyT);
+            btn._copyT = setTimeout(function () {
+              btn.classList.remove("copied");
+              btn.textContent = idleLabel;
+            }, 1800);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () {
+              fallbackCopy(text);
+              done();
+            });
+          } else {
+            fallbackCopy(text);
+            done();
+          }
+        }
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
         }
 
         /* Verified chapter unlock checkpoints matching MAPPING.md / CHECKPOINTS */
@@ -4319,6 +4402,7 @@
           shield: 2
         });
 
+        var trkScope = "all"; /* all | story | collectibles */
         var trkCat = "all";
         var trkQuery = "";
         var trkHideDone = false;
@@ -4359,6 +4443,17 @@
         function isCodexDone(id) { return !!trkState.codex[id]; }
         function isQuizDone(qi) { return !!trkState.quiz[qi]; }
 
+        function isColSynced(item) {
+          var raw = window.__kareshSyncedRaw;
+          if (!raw) return false;
+          if (item.questId && raw.quests && raw.quests[String(item.questId)]) return true;
+          if (item.achId && raw.achievements && raw.achievements[String(item.achId)]) return true;
+          return false;
+        }
+        function isColDone(bucket, item) {
+          return isColSynced(item) || !!(trkState[bucket] && trkState[bucket][item.key]);
+        }
+
         function buildChapters() {
           var order = [];
           var map = {};
@@ -4374,29 +4469,50 @@
         var CHAPTERS = buildChapters();
 
         function computeStats() {
-          var qDone = 0;
-          QUEST_MAP.forEach(function (qm) { if (isQuestDone(qm.id)) qDone++; });
-          var cuDone = 0;
-          CATCHUP_ITEMS.forEach(function (it) { if (isCatchupDone(it)) cuDone++; });
-          var bDone = 0;
-          BOSS_ITEMS.forEach(function (it) { if (isBossDone(it)) bDone++; });
-          var cDone = 0;
-          ENTRIES.forEach(function (e) { if (isCodexDone(e.id)) cDone++; });
-          var zDone = 0;
-          QUIZ.forEach(function (_, qi) { if (isQuizDone(qi)) zDone++; });
-          var total = QUEST_MAP.length + CATCHUP_ITEMS.length + BOSS_ITEMS.length + ENTRIES.length + QUIZ.length;
-          var done = qDone + cuDone + bDone + cDone + zDone;
+          var qDone = 0; QUEST_MAP.forEach(function (qm) { if (isQuestDone(qm.id)) qDone++; });
+          var cuDone = 0; CATCHUP_ITEMS.forEach(function (it) { if (isCatchupDone(it)) cuDone++; });
+          var bDone = 0; BOSS_ITEMS.forEach(function (it) { if (isBossDone(it)) bDone++; });
+          var cDone = 0; ENTRIES.forEach(function (e) { if (isCodexDone(e.id)) cDone++; });
+          var zDone = 0; QUIZ.forEach(function (_, qi) { if (isQuizDone(qi)) zDone++; });
+
+          var mDone = 0; COLLECTIBLES.mounts.forEach(function (it) { if (isColDone("mounts", it)) mDone++; });
+          var pDone = 0; COLLECTIBLES.pets.forEach(function (it) { if (isColDone("pets", it)) pDone++; });
+          var tDone = 0; COLLECTIBLES.toys.forEach(function (it) { if (isColDone("toys", it)) tDone++; });
+          var aDone = 0; COLLECTIBLES.achievements.forEach(function (it) { if (isColDone("achievements", it)) aDone++; });
+          var rDone = 0; COLLECTIBLES.rares.forEach(function (it) { if (isColDone("rares", it)) rDone++; });
+          var trDone = 0; COLLECTIBLES.treasures.forEach(function (it) { if (isColDone("treasures", it)) trDone++; });
+
+          var storyCats = [
+            { id: "campaign", label: "Campaign", done: qDone, total: QUEST_MAP.length },
+            { id: "catchup", label: "Catch-Up", done: cuDone, total: CATCHUP_ITEMS.length },
+            { id: "bosses", label: "Bosses", done: bDone, total: BOSS_ITEMS.length },
+            { id: "codex", label: "Codex Read", done: cDone, total: ENTRIES.length },
+            { id: "quiz", label: "Quiz", done: zDone, total: QUIZ.length }
+          ];
+          var colCats = [
+            { id: "mounts", label: "Mounts", done: mDone, total: COLLECTIBLES.mounts.length, accent: true },
+            { id: "pets", label: "Battle Pets", done: pDone, total: COLLECTIBLES.pets.length, accent: true },
+            { id: "toys", label: "Toys", done: tDone, total: COLLECTIBLES.toys.length, accent: true },
+            { id: "achievements", label: "Achievements", done: aDone, total: COLLECTIBLES.achievements.length, accent: true },
+            { id: "rares", label: "Rares", done: rDone, total: COLLECTIBLES.rares.length, accent: true },
+            { id: "treasures", label: "Treasures", done: trDone, total: COLLECTIBLES.treasures.length, accent: true }
+          ];
+          var storyDone = qDone + cuDone + bDone + cDone + zDone;
+          var storyTotal = QUEST_MAP.length + CATCHUP_ITEMS.length + BOSS_ITEMS.length + ENTRIES.length + QUIZ.length;
+          var colDone = mDone + pDone + tDone + aDone + rDone + trDone;
+          var colTotal = COLLECTIBLES.mounts.length + COLLECTIBLES.pets.length + COLLECTIBLES.toys.length + COLLECTIBLES.achievements.length + COLLECTIBLES.rares.length + COLLECTIBLES.treasures.length;
+          var total = storyTotal + colTotal;
+          var done = storyDone + colDone;
           return {
             done: done,
             total: total,
             pct: total ? Math.round((done / total) * 100) : 0,
-            cats: [
-              { id: "campaign", label: "Campaign", done: qDone, total: QUEST_MAP.length },
-              { id: "catchup", label: "Catch-Up", done: cuDone, total: CATCHUP_ITEMS.length },
-              { id: "bosses", label: "Bosses", done: bDone, total: BOSS_ITEMS.length },
-              { id: "codex", label: "Codex Read", done: cDone, total: ENTRIES.length },
-              { id: "quiz", label: "Quiz", done: zDone, total: QUIZ.length }
-            ]
+            storyDone: storyDone,
+            storyTotal: storyTotal,
+            colDone: colDone,
+            colTotal: colTotal,
+            storyCats: storyCats,
+            colCats: colCats
           };
         }
 
@@ -4434,6 +4550,7 @@
           var pctEl = document.getElementById("trk-pct");
           var ratioEl = document.getElementById("trk-ratio");
           var navPct = document.getElementById("nav-tracker-pct");
+          var scopeEl = document.getElementById("trk-scope");
           var catsEl = document.getElementById("trk-cats");
           var groupsEl = document.getElementById("trk-groups");
           var emptyEl = document.getElementById("trk-empty");
@@ -4446,60 +4563,84 @@
           if (ratioEl) ratioEl.textContent = stats.done + " / " + stats.total;
           if (navPct) navPct.textContent = stats.pct + "%";
 
-          /* Category cards (act as ATT category filters) */
-          catsEl.innerHTML = "";
-          var allCatBtn = document.createElement("button");
-          allCatBtn.type = "button";
-          allCatBtn.className = "trk-cat-card";
-          allCatBtn.setAttribute("aria-pressed", trkCat === "all" ? "true" : "false");
-          allCatBtn.innerHTML = "";
-          var at = document.createElement("div");
-          at.className = "trk-cat-top";
-          var an = document.createElement("span");
-          an.className = "trk-cat-name";
-          an.textContent = "All Categories";
-          var anum = document.createElement("span");
-          anum.className = "trk-cat-num";
-          anum.textContent = stats.done + " / " + stats.total;
-          at.appendChild(an);
-          at.appendChild(anum);
-          var ab = document.createElement("div");
-          ab.className = "trk-bar-track";
-          var af = document.createElement("div");
-          af.className = "trk-bar-fill";
-          af.style.width = stats.pct + "%";
-          ab.appendChild(af);
-          allCatBtn.appendChild(at);
-          allCatBtn.appendChild(ab);
-          allCatBtn.addEventListener("click", function () { trkCat = "all"; renderTracker(); });
-          catsEl.appendChild(allCatBtn);
+          /* Scope pills: All · Story & Lore · Collectibles */
+          if (scopeEl) {
+            scopeEl.innerHTML = "";
+            [
+              { id: "all", label: "All (" + stats.done + "/" + stats.total + ")" },
+              { id: "story", label: "Story & Lore (" + stats.storyDone + "/" + stats.storyTotal + ")" },
+              { id: "collectibles", label: "Collectibles (" + stats.colDone + "/" + stats.colTotal + ")" }
+            ].forEach(function (sc) {
+              var sb = document.createElement("button");
+              sb.type = "button";
+              sb.className = "trk-scope-btn";
+              sb.textContent = sc.label;
+              sb.setAttribute("aria-pressed", (trkScope === sc.id && trkCat === "all") ? "true" : "false");
+              sb.addEventListener("click", function () {
+                trkScope = sc.id;
+                trkCat = "all";
+                renderTracker();
+              });
+              scopeEl.appendChild(sb);
+            });
+          }
 
-          stats.cats.forEach(function (c) {
-            var btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "trk-cat-card";
-            btn.setAttribute("aria-pressed", trkCat === c.id ? "true" : "false");
-            var top = document.createElement("div");
-            top.className = "trk-cat-top";
-            var nm = document.createElement("span");
-            nm.className = "trk-cat-name";
-            nm.textContent = c.label;
-            var num = document.createElement("span");
-            num.className = "trk-cat-num";
-            num.textContent = c.done + " / " + c.total;
-            top.appendChild(nm);
-            top.appendChild(num);
-            var bar = document.createElement("div");
-            bar.className = "trk-bar-track";
-            var fill = document.createElement("div");
-            fill.className = "trk-bar-fill";
-            fill.style.width = (c.total ? Math.round((c.done / c.total) * 100) : 0) + "%";
-            bar.appendChild(fill);
-            btn.appendChild(top);
-            btn.appendChild(bar);
-            btn.addEventListener("click", function () { trkCat = (trkCat === c.id ? "all" : c.id); renderTracker(); });
-            catsEl.appendChild(btn);
-          });
+          /* 2-Group Category Cards */
+          catsEl.innerHTML = "";
+          function appendCatSection(title, doneN, totalN, list) {
+            var sec = document.createElement("div");
+            sec.className = "trk-cat-section";
+            var kick = document.createElement("div");
+            kick.className = "trk-cat-kicker";
+            var ks1 = document.createElement("span");
+            ks1.textContent = title;
+            var ks2 = document.createElement("span");
+            ks2.textContent = doneN + " / " + totalN;
+            kick.appendChild(ks1);
+            kick.appendChild(ks2);
+            sec.appendChild(kick);
+
+            var grid = document.createElement("div");
+            grid.className = "trk-cats";
+            list.forEach(function (c) {
+              var btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "trk-cat-card" + (c.accent ? " col-accent" : "");
+              btn.setAttribute("aria-pressed", trkCat === c.id ? "true" : "false");
+              var top = document.createElement("div");
+              top.className = "trk-cat-top";
+              var nm = document.createElement("span");
+              nm.className = "trk-cat-name";
+              nm.textContent = c.label;
+              var num = document.createElement("span");
+              num.className = "trk-cat-num";
+              num.textContent = c.done + " / " + c.total;
+              top.appendChild(nm);
+              top.appendChild(num);
+              var bar = document.createElement("div");
+              bar.className = "trk-bar-track";
+              var fill = document.createElement("div");
+              fill.className = "trk-bar-fill";
+              fill.style.width = (c.total ? Math.round((c.done / c.total) * 100) : 0) + "%";
+              bar.appendChild(fill);
+              btn.appendChild(top);
+              btn.appendChild(bar);
+              btn.addEventListener("click", function () {
+                trkCat = (trkCat === c.id ? "all" : c.id);
+                renderTracker();
+              });
+              grid.appendChild(btn);
+            });
+            sec.appendChild(grid);
+            catsEl.appendChild(sec);
+          }
+
+          if (trkScope === "all" || trkScope === "story") {
+            appendCatSection("Story & Lore", stats.storyDone, stats.storyTotal, stats.storyCats);
+          }
+          if (trkScope === "all" || trkScope === "collectibles") {
+            appendCatSection("Patch 11.2 Collectibles", stats.colDone, stats.colTotal, stats.colCats);
+          }
 
           /* Up Next playable walkthrough spotlight */
           var nextQuest = findUpNextQuest();
@@ -4541,7 +4682,7 @@
             if (companionCp >= 0 && companionCp < CHECKPOINTS.length - 1) {
               unKicker.textContent = "Caught up to your Spoiler Shield";
               unTitle.textContent = "All unlocked quests at “" + CHECKPOINTS[companionCp].label + "” are checked off.";
-              unMeta.textContent = "Advance your checkpoint in Chronicle (or sync a fresh KareshSync.lua) to unlock the next chapter.";
+              unMeta.textContent = "Advance your checkpoint in Chronicle (or sync a fresh KareshSync.lua) to unlock the next chapter — or hunt K'aresh Collectibles below.";
               var goChron = document.createElement("button");
               goChron.type = "button";
               goChron.className = "btn-secondary";
@@ -4558,16 +4699,32 @@
               readBtn.textContent = "Read dossier →";
               readBtn.addEventListener("click", function () { openEntry(unread.id); });
               unActs.appendChild(readBtn);
+            } else if (stats.colDone < stats.colTotal) {
+              unKicker.textContent = "Story & Codex complete · Collectibles hunt in progress";
+              unTitle.textContent = (stats.colTotal - stats.colDone) + " K'aresh Collectibles remaining (" + stats.colDone + " / " + stats.colTotal + ")";
+              unMeta.textContent = "Filter to Collectibles above to hunt Mounts, Pets, Toys, Achievements, Rares, and Treasures with one-tap /way waypoints.";
+              var goCol = document.createElement("button");
+              goCol.type = "button";
+              goCol.className = "btn-primary";
+              goCol.textContent = "View Collectibles →";
+              goCol.addEventListener("click", function () { trkScope = "collectibles"; trkCat = "all"; renderTracker(); });
+              unActs.appendChild(goCol);
             } else {
-              unKicker.textContent = "100% K'aresh Chronicle & Codex";
-              unTitle.textContent = "Every tracked quest, boss, dossier, and quiz check is complete.";
-              unMeta.textContent = "You are completely ready for Midnight.";
+              unKicker.textContent = "100% K'aresh Completion";
+              unTitle.textContent = "Every tracked quest, boss, dossier, quiz, and Patch 11.2 collectible is complete.";
+              unMeta.textContent = "K'aresh is mastered from top to bottom.";
             }
           }
 
           /* Render Accordion Groups */
           groupsEl.innerHTML = "";
           var groupsRendered = 0;
+
+          function showCategory(catId, groupKind) {
+            if (trkCat !== "all") return trkCat === catId;
+            if (trkScope === "all") return true;
+            return trkScope === groupKind;
+          }
 
           function makeGroup(gid, title, doneCount, totalCount, defaultOpen, lockedMsg, bulkCfg, rows) {
             if (!lockedMsg && rows.length === 0) return;
@@ -4620,13 +4777,26 @@
                 var note = document.createElement("span");
                 note.className = "trk-group-note";
                 note.textContent = bulkCfg.note;
-                var bbtn = document.createElement("button");
-                bbtn.type = "button";
-                bbtn.className = "trk-bulk-btn";
-                bbtn.textContent = bulkCfg.label;
-                bbtn.addEventListener("click", bulkCfg.onClick);
+                var btnsWrap = document.createElement("div");
+                btnsWrap.className = "trk-group-btns";
+                if (bulkCfg.extraBtn) {
+                  var ebtn = document.createElement("button");
+                  ebtn.type = "button";
+                  ebtn.className = "trk-bulk-btn";
+                  ebtn.textContent = bulkCfg.extraBtn.label;
+                  ebtn.addEventListener("click", function () { bulkCfg.extraBtn.onClick(ebtn); });
+                  btnsWrap.appendChild(ebtn);
+                }
+                if (bulkCfg.label) {
+                  var bbtn = document.createElement("button");
+                  bbtn.type = "button";
+                  bbtn.className = "trk-bulk-btn";
+                  bbtn.textContent = bulkCfg.label;
+                  bbtn.addEventListener("click", bulkCfg.onClick);
+                  btnsWrap.appendChild(bbtn);
+                }
                 actRow.appendChild(note);
-                actRow.appendChild(bbtn);
+                actRow.appendChild(btnsWrap);
                 body.appendChild(actRow);
               }
               rows.forEach(function (r) { body.appendChild(r); });
@@ -4636,7 +4806,7 @@
           }
 
           /* 1. Campaign Chapters (95 quests) */
-          if (trkCat === "all" || trkCat === "campaign") {
+          if (showCategory("campaign", "story")) {
             CHAPTERS.forEach(function (ch) {
               var doneInChap = 0;
               var syncedInChap = 0;
@@ -4731,7 +4901,7 @@
           }
 
           /* 2. Story Catch-Up (8 steps) */
-          if (trkCat === "all" || trkCat === "catchup") {
+          if (showCategory("catchup", "story")) {
             var cuDone = 0;
             var cuRows = [];
             CATCHUP_ITEMS.forEach(function (it) {
@@ -4793,7 +4963,7 @@
           }
 
           /* 3. Bosses (12) */
-          if (trkCat === "all" || trkCat === "bosses") {
+          if (showCategory("bosses", "story")) {
             var bDone = 0;
             var bRows = [];
             BOSS_ITEMS.forEach(function (it) {
@@ -4853,7 +5023,7 @@
           }
 
           /* 4. Codex Dossiers Read (31) */
-          if (trkCat === "all" || trkCat === "codex") {
+          if (showCategory("codex", "story")) {
             var cDone = 0;
             var cRows = [];
             ENTRIES.forEach(function (e) {
@@ -4923,7 +5093,7 @@
           }
 
           /* 5. Lore Quiz Mastery (12) */
-          if (trkCat === "all" || trkCat === "quiz") {
+          if (showCategory("quiz", "story")) {
             var zDone = 0;
             var zRows = [];
             QUIZ.forEach(function (item, qi) {
@@ -4975,6 +5145,278 @@
               zRows.push(row);
             });
             makeGroup("cat-quiz", "Lore Quiz Mastery", zDone, QUIZ.length, trkCat === "quiz" || !!trkQuery, null, null, zRows);
+          }
+
+          /* ---------- Phase 2: Verified Patch 11.2 Collectibles Helper ---------- */
+          function renderCollectibleGroup(cfg) {
+            var list = cfg.items;
+            var bucket = cfg.bucket;
+            var doneN = 0;
+            var syncedN = 0;
+            var lockedCount = 0;
+            var minLockedGate = 99;
+            var missingWays = [];
+            var rows = [];
+
+            list.forEach(function (it) {
+              var done = isColDone(bucket, it);
+              var synced = isColSynced(it);
+              if (done) doneN++;
+              if (synced) syncedN++;
+              var need = it.shield || 0;
+              var locked = companionCp >= 0 && companionCp < need && !done;
+              if (locked) {
+                lockedCount++;
+                if (need < minLockedGate) minLockedGate = need;
+                return;
+              }
+              if (it.way && !done) missingWays.push(it.way);
+              if (trkHideDone && done) return;
+              if (trkQuery) {
+                var hay = [it.name, it.source, it.group, it.layer, it.where, it.how, it.reward, it.achId, it.questId, it.itemId, it.npcId].filter(Boolean).join(" ").toLowerCase();
+                if (hay.indexOf(trkQuery) === -1) return;
+              }
+
+              var row = document.createElement("div");
+              row.className = "trk-row" + (done ? " done" : "");
+              var cb = document.createElement("input");
+              cb.type = "checkbox";
+              cb.className = "trk-check";
+              cb.checked = done;
+              cb.disabled = synced;
+              cb.setAttribute("aria-label", "Mark " + it.name + " collected");
+              cb.addEventListener("change", function () {
+                if (cb.checked) trkState[bucket][it.key] = true;
+                else delete trkState[bucket][it.key];
+                saveTracker();
+                renderTracker();
+              });
+
+              var main = document.createElement("div");
+              main.className = "trk-row-main";
+              var top = document.createElement("div");
+              top.className = "trk-row-top";
+              var ttl = document.createElement("span");
+              ttl.className = "trk-row-title";
+              ttl.textContent = it.name;
+              top.appendChild(ttl);
+
+              if (it.achId && bucket === "achievements") {
+                var aid = document.createElement("span");
+                aid.className = "trk-id";
+                aid.textContent = "Ach #" + it.achId;
+                top.appendChild(aid);
+              } else if (it.questId) {
+                var qid = document.createElement("span");
+                qid.className = "trk-id";
+                qid.textContent = "Q #" + it.questId;
+                top.appendChild(qid);
+              } else if (it.itemId) {
+                var iid = document.createElement("span");
+                iid.className = "trk-id";
+                iid.textContent = "Item #" + it.itemId;
+                top.appendChild(iid);
+              } else if (it.npcId) {
+                var nid = document.createElement("span");
+                nid.className = "trk-id";
+                nid.textContent = "NPC #" + it.npcId;
+                top.appendChild(nid);
+              }
+
+              if (synced) {
+                var sb = document.createElement("span");
+                sb.className = "trk-badge synced";
+                sb.textContent = "✓ Synced";
+                top.appendChild(sb);
+              }
+              if (it.reward) {
+                var rb = document.createElement("span");
+                rb.className = "trk-badge reward";
+                rb.textContent = it.reward;
+                top.appendChild(rb);
+              }
+              if (it.layer && it.layer.indexOf("Phase Diving") !== -1) {
+                var pb = document.createElement("span");
+                pb.className = "trk-badge phase";
+                pb.textContent = "Phase Diving";
+                top.appendChild(pb);
+              }
+              main.appendChild(top);
+
+              var metaParts = [it.source || it.group || it.layer, it.where].filter(Boolean);
+              if (metaParts.length) {
+                var sub = document.createElement("div");
+                sub.className = "trk-row-sub";
+                sub.textContent = metaParts.join(" · ");
+                main.appendChild(sub);
+              }
+              if (it.how) {
+                var hw = document.createElement("div");
+                hw.className = "trk-row-how";
+                hw.textContent = it.how;
+                main.appendChild(hw);
+              }
+
+              row.appendChild(cb);
+              row.appendChild(main);
+
+              if (it.way) {
+                var wbtn = document.createElement("button");
+                wbtn.type = "button";
+                wbtn.className = "trk-way-btn";
+                wbtn.textContent = "/way";
+                wbtn.title = it.way;
+                wbtn.setAttribute("aria-label", "Copy TomTom waypoint for " + it.name);
+                wbtn.addEventListener("click", function () {
+                  copyTextFeedback(it.way, wbtn, "/way");
+                });
+                row.appendChild(wbtn);
+              }
+              rows.push(row);
+            });
+
+            if (lockedCount === list.length) {
+              if (trkQuery) return;
+              var cpLbl = CHECKPOINTS[minLockedGate] ? CHECKPOINTS[minLockedGate].label : "later in K'aresh";
+              makeGroup(cfg.gid, cfg.title, 0, list.length, false, "Spoiler-locked — unlocks at “" + cpLbl + ".”", null, []);
+              return;
+            }
+            if (lockedCount > 0 && !trkQuery) {
+              var cpNext = CHECKPOINTS[minLockedGate] ? CHECKPOINTS[minLockedGate].label : "later in K'aresh";
+              var lockBanner = document.createElement("div");
+              lockBanner.className = "trk-lock-row";
+              lockBanner.textContent = lockedCount + " more " + (lockedCount === 1 ? "item" : "items") + " spoiler-locked until “" + cpNext + ".”";
+              rows.push(lockBanner);
+            }
+
+            var unlockedList = list.filter(function (it) {
+              return !(companionCp >= 0 && companionCp < (it.shield || 0) && !isColDone(bucket, it));
+            });
+            var unlockedAllDone = unlockedList.length > 0 && unlockedList.every(function (it) { return isColDone(bucket, it); });
+            var noteTxt = syncedN > 0
+              ? (syncedN + " auto-synced from WoW export" + (cfg.noteSuffix ? " · " + cfg.noteSuffix : ""))
+              : (cfg.note || "Check off as you collect");
+            var bulk = {
+              note: noteTxt,
+              label: unlockedAllDone ? "Clear manual checks" : "Mark unlocked complete",
+              onClick: function () {
+                unlockedList.forEach(function (it) {
+                  if (unlockedAllDone) delete trkState[bucket][it.key];
+                  else trkState[bucket][it.key] = true;
+                });
+                saveTracker();
+                renderTracker();
+              }
+            };
+            if (missingWays.length > 0) {
+              var routeLabel = "Copy " + missingWays.length + " missing /way";
+              bulk.extraBtn = {
+                label: routeLabel,
+                onClick: function (btn) { copyTextFeedback(missingWays.join("\n"), btn, routeLabel); }
+              };
+            }
+            makeGroup(cfg.gid, cfg.title, doneN, list.length, cfg.defaultOpen || !!trkQuery, null, bulk, rows);
+          }
+
+          /* 6. Mounts (18) */
+          if (showCategory("mounts", "collectibles")) {
+            renderCollectibleGroup({
+              gid: "col-mounts",
+              title: "Mounts (Patch 11.2 · K'aresh & Manaforge Omega)",
+              bucket: "mounts",
+              items: COLLECTIBLES.mounts,
+              defaultOpen: trkCat === "mounts",
+              note: "9 quest & achievement mounts auto-sync from KareshSync.lua; vendor & drop mounts save locally"
+            });
+          }
+
+          /* 7. Battle Pets (23) */
+          if (showCategory("pets", "collectibles")) {
+            renderCollectibleGroup({
+              gid: "col-pets",
+              title: "Battle Pets (K'aresh · Oasis · Rares · Manaforge Vandals)",
+              bucket: "pets",
+              items: COLLECTIBLES.pets,
+              defaultOpen: trkCat === "pets",
+              note: "Treasure, achievement & renown-quest pets auto-sync from KareshSync.lua"
+            });
+          }
+
+          /* 8. Toys (11) */
+          if (showCategory("toys", "collectibles")) {
+            renderCollectibleGroup({
+              gid: "col-toys",
+              title: "Toys (Phase Diving · Treasures · Delves · Raid)",
+              bucket: "toys",
+              items: COLLECTIBLES.toys,
+              defaultOpen: trkCat === "toys",
+              note: "Includes all 5 Shad'anis Untethered Coin toys plus Mailroom Distribution & Dimensius drops"
+            });
+          }
+
+          /* 9. Achievements (30) */
+          if (showCategory("achievements", "collectibles")) {
+            renderCollectibleGroup({
+              gid: "col-achievements",
+              title: "Achievements (K'aresh · Phase Diving · Ecological Succession · Raid)",
+              bucket: "achievements",
+              items: COLLECTIBLES.achievements,
+              defaultOpen: trkCat === "achievements",
+              note: "All 30 achievements auto-sync directly from KareshSync.lua"
+            });
+          }
+
+          /* 10. Rares (23, split into Normal/Warrant, Phase Diving, Devourer Attacks) */
+          if (showCategory("rares", "collectibles")) {
+            var normalRares = COLLECTIBLES.rares.filter(function (r) { return r.layer.indexOf("Normal Rare") === 0; });
+            var phaseRares = COLLECTIBLES.rares.filter(function (r) { return r.layer === "Phase Diving Rare"; });
+            var devourerRares = COLLECTIBLES.rares.filter(function (r) { return r.layer === "Devourer Attack Boss"; });
+            renderCollectibleGroup({
+              gid: "col-rares-normal",
+              title: "K'aresh Rares · Normal & Warrants (Remnants of a Shattered World)",
+              bucket: "rares",
+              items: normalRares,
+              defaultOpen: trkCat === "rares",
+              note: "Auto-syncs if Remnants of a Shattered World (#42761) is earned"
+            });
+            renderCollectibleGroup({
+              gid: "col-rares-phase",
+              title: "K'aresh Rares · Phase Diving (Untethered Space)",
+              bucket: "rares",
+              items: phaseRares,
+              defaultOpen: trkCat === "rares",
+              note: "Requires Reshii Wraps Phase Diving · auto-syncs with #42761"
+            });
+            renderCollectibleGroup({
+              gid: "col-rares-devourer",
+              title: "Devourer Attack Bosses (Translocated Gorger Mount)",
+              bucket: "rares",
+              items: devourerRares,
+              defaultOpen: trkCat === "rares",
+              note: "Each boss drops 1 Devoured Energy-Pod per week Warband-wide (20 → mount)"
+            });
+          }
+
+          /* 11. Treasures (27, split into Normal & Phase Diving) */
+          if (showCategory("treasures", "collectibles")) {
+            var normalTreasures = COLLECTIBLES.treasures.filter(function (t) { return t.layer === "Normal Treasure"; });
+            var phaseTreasures = COLLECTIBLES.treasures.filter(function (t) { return t.layer === "Phase Diving Treasure"; });
+            renderCollectibleGroup({
+              gid: "col-treasures-normal",
+              title: "Treasures of K'aresh · Normal Layer (14)",
+              bucket: "treasures",
+              items: normalTreasures,
+              defaultOpen: trkCat === "treasures",
+              note: "Every treasure has a permanent one-time tracking quest ID that auto-syncs from KareshSync.lua"
+            });
+            renderCollectibleGroup({
+              gid: "col-treasures-phase",
+              title: "Treasures of K'aresh · Phase Diving (13)",
+              bucket: "treasures",
+              items: phaseTreasures,
+              defaultOpen: trkCat === "treasures",
+              note: "Requires Reshii Wraps “What Lies Beyond” · all 13 auto-sync individually from KareshSync.lua"
+            });
           }
 
           if (emptyEl) emptyEl.hidden = groupsRendered > 0;
@@ -5029,7 +5471,7 @@
             trkResetArmed = false;
             trkResetBtn.classList.remove("arm");
             trkResetBtn.textContent = "Reset manual checks";
-            trkState = { quests: {}, catchup: {}, bosses: {}, codex: {}, quiz: {} };
+            trkState = blankTrackerState();
             saveTracker();
             renderTracker();
           });
