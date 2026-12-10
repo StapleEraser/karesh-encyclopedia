@@ -920,6 +920,24 @@
       .trk-ring-caption { font-family: "Cinzel", serif; font-size: .72rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--gold); }
 
       .trk-hero-right { display: flex; flex-direction: column; gap: .7rem; min-width: 0; }
+      .trk-renown-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: stretch; }
+      .trk-renown-row[hidden] { display: none; }
+      .trk-renown-pill {
+        flex: 1 1 200px;
+        min-width: 0;
+        background: var(--bg-sink);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: .46rem .72rem;
+        display: flex;
+        flex-direction: column;
+        gap: .24rem;
+      }
+      .trk-renown-top { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
+      .trk-renown-name { font-family: "Cinzel", serif; font-size: .72rem; font-weight: 700; letter-spacing: .04em; color: var(--ink-soft); }
+      .trk-renown-lvl { font-size: .78rem; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .trk-renown-pill.vandals .trk-renown-lvl { color: var(--arcane); }
+      .trk-renown-pill.vandals .trk-bar-fill { background: var(--arcane); }
       .trk-scope-row { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
       .trk-scope-btn {
         font-family: "Cinzel", serif;
@@ -1437,6 +1455,7 @@
               </div>
               <div class="trk-hero-right">
                 <div class="trk-scope-row" id="trk-scope" role="group" aria-label="Filter tracker scope"></div>
+                <div class="trk-renown-row" id="trk-renown" aria-label="K'aresh Major Faction Renown" hidden></div>
                 <div class="trk-cat-groups" id="trk-cats" role="group" aria-label="Filter tracker by category"></div>
               </div>
             </div>
@@ -3943,7 +3962,76 @@
           });
           chronicleQuestSeq = questSeq;
           chronicleCompletedIds = completedCount > 0 ? completedMap : null;
-          window.__kareshSyncedRaw = { quests: quests, achievements: achievements, exportedAt: exportedAt };
+          var extractTopTbl = function (srcTxt, k) {
+            var re = new RegExp('(?:\\["' + k + '"\\]|\\b' + k + ')\\s*=\\s*\\{');
+            var m = re.exec(srcTxt);
+            if (!m) return null;
+            var open = m.index + m[0].length - 1;
+            var depth = 0, inStr = false, esc = false;
+            for (var i = open; i < srcTxt.length; i++) {
+              var ch = srcTxt.charAt(i);
+              if (inStr) {
+                if (esc) { esc = false; } else if (ch === '\\') { esc = true; } else if (ch === '"') { inStr = false; }
+                continue;
+              }
+              if (ch === '"') { inStr = true; }
+              else if (ch === '{') { depth++; }
+              else if (ch === '}') { depth--; if (depth === 0) return srcTxt.slice(open, i + 1); }
+            }
+            return null;
+          };
+          var parseNumTbl = function (tblTxt) {
+            var out = {}; if (!tblTxt) return out;
+            var re = /\[(\d+)\]\s*=\s*(\d+)/g, m;
+            while ((m = re.exec(tblTxt)) !== null) { out[m[1]] = parseInt(m[2], 10); }
+            return out;
+          };
+          var normCrit = function (s) {
+            return String(s || '').replace(/<[^>]*>/g, '').replace(/\\"/g, '').replace(/["“”]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+          };
+          var parseCritTbl = function (tblTxt) {
+            var out = {}; if (!tblTxt) return out;
+            var re = /\[(\d+)\]\s*=\s*\{/g, m;
+            while ((m = re.exec(tblTxt)) !== null) {
+              var aid = m[1];
+              var open = m.index + m[0].length - 1;
+              var depth = 0, inStr = false, esc = false, sub = '';
+              for (var i = open; i < tblTxt.length; i++) {
+                var ch = tblTxt.charAt(i);
+                if (inStr) { if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === '"') inStr = false; continue; }
+                if (ch === '"') inStr = true;
+                else if (ch === '{') depth++;
+                else if (ch === '}') { depth--; if (depth === 0) { sub = tblTxt.slice(open, i + 1); break; } }
+              }
+              var cmap = {};
+              var sre = /\["((?:\\.|[^"\\])*)"\]\s*=\s*true/g, sm;
+              while ((sm = sre.exec(sub)) !== null) { cmap[normCrit(sm[1])] = true; }
+              var nre = /\[(\d+)\]\s*=\s*true/g, nm;
+              while ((nm = nre.exec(sub)) !== null) { cmap[nm[1]] = true; }
+              out[aid] = cmap;
+            }
+            return out;
+          };
+          var v4RoutineTxt = extractTopTbl(text, 'routineQuests');
+          var v4MountsTxt = extractTopTbl(text, 'mounts');
+          var v4PetsTxt = extractTopTbl(text, 'pets');
+          var v4ToysTxt = extractTopTbl(text, 'toys');
+          var v4CosTxt = extractTopTbl(text, 'cosmetics');
+          var v4RenownTxt = extractTopTbl(text, 'renown');
+          var v4CritTxt = extractTopTbl(text, 'criteria');
+          window.__kareshSyncedRaw = {
+            version: extractNumber(text, 'exportVersion') || 3,
+            quests: quests,
+            routineQuests: v4RoutineTxt ? parsePairs(v4RoutineTxt) : null,
+            achievements: achievements,
+            criteria: v4CritTxt ? parseCritTbl(v4CritTxt) : {},
+            mounts: v4MountsTxt ? parsePairs(v4MountsTxt) : {},
+            pets: v4PetsTxt ? parsePairs(v4PetsTxt) : {},
+            toys: v4ToysTxt ? parsePairs(v4ToysTxt) : {},
+            cosmetics: v4CosTxt ? parsePairs(v4CosTxt) : {},
+            renown: v4RenownTxt ? parseNumTbl(v4RenownTxt) : {},
+            exportedAt: exportedAt
+          };
 
           chronicleSyncInfo = characterRaw ? { character: character, realm: realm } : null;
           setCompanion(idx);
@@ -4657,25 +4745,41 @@
         function isCodexDone(id) { return !!trkState.codex[id]; }
         function isQuizDone(qi) { return !!trkState.quiz[qi]; }
 
-        function isColSynced(item) {
+        function normCritKey(s) {
+          return String(s || "").replace(/<[^>]*>/g, "").replace(/["“”]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+        }
+        function isColSynced(bucket, item) {
           var raw = window.__kareshSyncedRaw;
           if (!raw) return false;
           if (item.questId && raw.quests && raw.quests[String(item.questId)]) return true;
           if (item.achId && raw.achievements && raw.achievements[String(item.achId)]) return true;
+          if (item.itemId) {
+            var iid = String(item.itemId);
+            if (bucket === "mounts" && raw.mounts && raw.mounts[iid]) return true;
+            if (bucket === "pets" && raw.pets && raw.pets[iid]) return true;
+            if (bucket === "toys" && raw.toys && raw.toys[iid]) return true;
+            if (bucket === "cosmetics" && raw.cosmetics && raw.cosmetics[iid]) return true;
+          }
+          if ((bucket === "rares" || bucket === "prowlers") && item.achId && raw.criteria) {
+            var cmap = raw.criteria[String(item.achId)];
+            if (cmap && cmap[normCritKey(item.name)]) return true;
+          }
           return false;
         }
         function isColDone(bucket, item) {
-          return isColSynced(item) || !!(trkState[bucket] && trkState[bucket][item.key]);
+          return isColSynced(bucket, item) || !!(trkState[bucket] && trkState[bucket][item.key]);
         }
 
         function isRoutineSynced(item, cadence, win) {
           var raw = window.__kareshSyncedRaw;
-          if (!raw || !raw.quests || !item.questIds || !item.questIds.length) return false;
+          if (!raw || !item.questIds || !item.questIds.length) return false;
+          var qMap = raw.routineQuests || raw.quests;
+          if (!qMap) return false;
           var expMs = raw.exportedAt ? (raw.exportedAt * 1000) : 0;
           var cutoff = cadence === "daily" ? win.lastDailyMs : win.lastWeeklyMs;
           if (expMs > 0 && expMs < cutoff) return false;
           for (var i = 0; i < item.questIds.length; i++) {
-            if (raw.quests[String(item.questIds[i])]) return true;
+            if (qMap[String(item.questIds[i])]) return true;
           }
           return false;
         }
@@ -5020,6 +5124,52 @@
               });
               scopeEl.appendChild(sb);
             });
+          }
+
+          /* Major Faction Renown strip (shown when synced with KareshSync v4 renown data) */
+          var renownEl = document.getElementById("trk-renown");
+          if (renownEl) {
+            var rawR = window.__kareshSyncedRaw && window.__kareshSyncedRaw.renown;
+            var trustLvl = rawR ? (rawR["2658"] || 0) : 0;
+            var vandalLvl = rawR ? (rawR["2736"] || 0) : 0;
+            var showVandal = vandalLvl > 0 || companionCp < 0 || companionCp >= 5;
+            if (rawR && (trustLvl > 0 || vandalLvl > 0)) {
+              renownEl.innerHTML = "";
+              renownEl.hidden = false;
+              var factions = [
+                { id: "trust", name: "The K'aresh Trust", lvl: trustLvl, max: 20, cls: "" }
+              ];
+              if (showVandal) {
+                factions.push({ id: "vandals", name: "Manaforge Vandals", lvl: vandalLvl, max: 15, cls: " vandals" });
+              }
+              factions.forEach(function (f) {
+                var pill = document.createElement("div");
+                pill.className = "trk-renown-pill" + f.cls;
+                pill.id = "trk-renown-" + f.id;
+                var top = document.createElement("div");
+                top.className = "trk-renown-top";
+                var nm = document.createElement("span");
+                nm.className = "trk-renown-name";
+                nm.textContent = f.name;
+                var lv = document.createElement("span");
+                lv.className = "trk-renown-lvl";
+                lv.textContent = "Renown " + f.lvl + " / " + f.max;
+                top.appendChild(nm);
+                top.appendChild(lv);
+                var bar = document.createElement("div");
+                bar.className = "trk-bar-track";
+                var fill = document.createElement("div");
+                fill.className = "trk-bar-fill";
+                fill.style.width = Math.min(100, Math.round((f.lvl / f.max) * 100)) + "%";
+                bar.appendChild(fill);
+                pill.appendChild(top);
+                pill.appendChild(bar);
+                renownEl.appendChild(pill);
+              });
+            } else {
+              renownEl.innerHTML = "";
+              renownEl.hidden = true;
+            }
           }
 
           /* Category Cards */
@@ -5613,7 +5763,7 @@
 
             list.forEach(function (it) {
               var done = isColDone(bucket, it);
-              var synced = isColSynced(it);
+              var synced = isColSynced(bucket, it);
               if (done) doneN++;
               if (synced) syncedN++;
               var need = it.shield || 0;
@@ -5779,7 +5929,7 @@
               bucket: "mounts",
               items: COLLECTIBLES.mounts,
               defaultOpen: trkCat === "mounts",
-              note: "9 quest & achievement mounts auto-sync from KareshSync.lua; vendor & drop mounts save locally"
+              note: "All 18 mounts auto-sync from KareshSync v4 (Mount Journal); v3 syncs 9 quest/achievement mounts"
             });
           }
 
@@ -5791,7 +5941,7 @@
               bucket: "pets",
               items: COLLECTIBLES.pets,
               defaultOpen: trkCat === "pets",
-              note: "Treasure, achievement & renown-quest pets auto-sync from KareshSync.lua"
+              note: "All 23 pets auto-sync from KareshSync v4 (Pet Journal); v3 syncs treasure, achievement & renown-quest pets"
             });
           }
 
@@ -5803,7 +5953,7 @@
               bucket: "toys",
               items: COLLECTIBLES.toys,
               defaultOpen: trkCat === "toys",
-              note: "Includes all 5 Shad'anis Untethered Coin toys plus Mailroom Distribution & Dimensius drops"
+              note: "All 11 toys auto-sync from KareshSync v4 (Toy Box) — includes all 5 Shad'anis toys & Dimensius drops"
             });
           }
 
@@ -5815,7 +5965,7 @@
               bucket: "cosmetics",
               items: COLLECTIBLES.cosmetics,
               defaultOpen: trkCat === "cosmetics",
-              note: "Includes all 6 Shad'anis ensembles, K'aresh Trust renown cosmetics, and Reshii / Moonlighter rewards (4 auto-sync)"
+              note: "All 16 cosmetics & ensembles auto-sync from KareshSync v4 (Appearances); v3 syncs 4 quest/achievement rewards"
             });
           }
 
@@ -5827,7 +5977,7 @@
               bucket: "achievements",
               items: COLLECTIBLES.achievements,
               defaultOpen: trkCat === "achievements",
-              note: "All 30 achievements auto-sync directly from KareshSync.lua"
+              note: "All 30 achievements auto-sync directly from KareshSync v4"
             });
           }
 
@@ -5842,7 +5992,7 @@
               bucket: "rares",
               items: normalRares,
               defaultOpen: trkCat === "rares",
-              note: "Auto-syncs if Remnants of a Shattered World (#42761) is earned"
+              note: "Each rare auto-syncs individually via #42761 criteria in KareshSync v4 (or on full achievement in v3)"
             });
             renderCollectibleGroup({
               gid: "col-rares-phase",
@@ -5850,7 +6000,7 @@
               bucket: "rares",
               items: phaseRares,
               defaultOpen: trkCat === "rares",
-              note: "Requires Reshii Wraps Phase Diving · auto-syncs with #42761"
+              note: "Requires Reshii Wraps Phase Diving · each rare auto-syncs individually via #42761 criteria in KareshSync v4"
             });
             renderCollectibleGroup({
               gid: "col-rares-devourer",
@@ -5900,7 +6050,7 @@
               bucket: "prowlers",
               items: COLLECTIBLES.prowlers,
               defaultOpen: trkCat === "exploration",
-              note: "Target each purrkin and /pet · auto-syncs with Dangerous Prowlers of K'aresh (#42729)"
+              note: "Target each purrkin and /pet · each purrkin auto-syncs individually via #42729 criteria in KareshSync v4"
             });
             renderCollectibleGroup({
               gid: "col-glyphs",
@@ -5908,7 +6058,7 @@
               bucket: "glyphs",
               items: COLLECTIBLES.glyphs,
               defaultOpen: trkCat === "exploration",
-              note: "Every glyph has its own Blizzard achievement ID (#42712–#42719) and auto-syncs individually"
+              note: "Every glyph has its own Blizzard achievement ID (#42712–#42719) and auto-syncs individually from KareshSync v4"
             });
           }
 
