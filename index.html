@@ -1401,6 +1401,52 @@
       .col-sheet-guide p { margin: 0; font-family: var(--font-prose); font-size: 1.02rem; line-height: 1.68; color: var(--ink-soft); }
       .col-sheet-ids { display: flex; flex-wrap: wrap; gap: .42rem; margin-top: .35rem; }
 
+      /* Smart Sub-Zone Farming Route Planner */
+      .trk-route-filters { display: flex; flex-wrap: wrap; gap: .42rem; margin-top: .8rem; align-items: center; }
+      .trk-route-fbtn {
+        font-size: .78rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+        background: var(--bg-sink);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: .32rem .78rem;
+        min-height: 2.2rem;
+        cursor: pointer;
+        transition: border-color .14s ease, color .14s ease, background .14s ease;
+      }
+      .trk-route-fbtn:hover { border-color: var(--line-strong); color: var(--ink); }
+      .trk-route-fbtn[aria-pressed="true"] {
+        background: var(--arcane-soft);
+        border-color: color-mix(in srgb, var(--arcane) 55%, transparent);
+        color: var(--arcane);
+      }
+      .trk-stop-num {
+        flex: none;
+        min-width: 1.75rem;
+        height: 1.55rem;
+        padding: 0 .35rem;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: .72rem;
+        font-weight: 700;
+        color: var(--arcane);
+        background: var(--arcane-soft);
+        border: 1px solid color-mix(in srgb, var(--arcane) 32%, transparent);
+      }
+      .trk-coord-pill {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: .72rem;
+        color: var(--ink-faint);
+        background: var(--bg-raise);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: .08rem .4rem;
+      }
+
       @media (max-width: 959px) {
         .trk-hero { grid-template-columns: 1fr; padding: 1.05rem; gap: .95rem; }
         .trk-cats, .trk-cats.col-grid, .trk-cats.reset-grid { grid-template-columns: 1fr 1fr; }
@@ -1412,7 +1458,7 @@
         .trk-row-actions { width: 100%; justify-content: flex-end; margin-left: 0; padding-top: .35rem; border-top: 1px dashed var(--line); }
         .trk-row-chev { display: none; }
         .col-sheet-grid { grid-template-columns: 1fr; }
-        .trk-open-btn, .trk-bulk-btn, .trk-way-btn, .trk-wh-link, .trk-scope-btn, .trk-region-btn { min-height: 2.75rem; }
+        .trk-open-btn, .trk-bulk-btn, .trk-way-btn, .trk-wh-link, .trk-scope-btn, .trk-region-btn, .trk-route-fbtn { min-height: 2.75rem; }
       }
       @media (max-width: 340px) {
         .trk-cats, .trk-cats.col-grid, .trk-cats.reset-grid { grid-template-columns: 1fr; }
@@ -4658,6 +4704,26 @@
           });
           total += renderGsGroup(frag, g.type, btns);
         });
+        if (typeof window.__kareshSearchTracker === "function") {
+          var trkHits = window.__kareshSearchTracker(q);
+          if (trkHits) {
+            if (trkHits.collectibles && trkHits.collectibles.length) {
+              total += renderGsGroup(frag, "Collectibles", trkHits.collectibles.map(function (h) {
+                return makeResult(h.title, h.snippet, null, function () { closeSearchPopover(); h.open(); }, q);
+              }));
+            }
+            if (trkHits.routines && trkHits.routines.length) {
+              total += renderGsGroup(frag, "Weekly & Daily Routines", trkHits.routines.map(function (h) {
+                return makeResult(h.title, h.snippet, null, function () { closeSearchPopover(); h.open(); }, q);
+              }));
+            }
+            if (trkHits.quests && trkHits.quests.length) {
+              total += renderGsGroup(frag, "Campaign Quests", trkHits.quests.map(function (h) {
+                return makeResult(h.title, h.snippet, null, function () { closeSearchPopover(); h.open(); }, q);
+              }));
+            }
+          }
+        }
         gsResults.appendChild(frag);
         if (total === 0) {
           gsStatus.textContent = "Nothing matches “" + gsInput.value.trim() + ".” Try a shorter spelling." + (companionCp >= 0 ? " (Spoiler shield is on.)" : "");
@@ -4848,13 +4914,84 @@
           shield: 2
         });
 
-        var trkScope = "all"; /* all | story | collectibles | weekly */
+        var trkScope = "all"; /* all | story | collectibles | weekly | route */
         var trkCat = "all";
+        var trkRouteFilter = "all"; /* all | normal | phase | weekly | collectibles */
         var trkQuery = "";
         var trkHideDone = false;
         var trkOpenGroups = {};
         var trkResetArmed = false;
         var trkResetTimer = null;
+        var openColSheetRef = null;
+
+        window.whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false };
+        (function () {
+          var s = document.createElement("script");
+          s.src = "https://wow.zamimg.com/js/tooltips.js";
+          s.async = true;
+          document.head.appendChild(s);
+        })();
+        function refreshWhTooltips() {
+          if (window.$WowheadPower && typeof window.$WowheadPower.refreshLinks === "function") {
+            try { window.$WowheadPower.refreshLinks(); } catch (e) {}
+          }
+        }
+
+        function parseWayCoords(wayStr) {
+          if (!wayStr) return null;
+          var m = /\/way\s+(?:#(\d+)\s+)?([\d.]+)\s+([\d.]+)/.exec(wayStr);
+          if (!m) return null;
+          return { mapId: m[1] || "2371", x: parseFloat(m[2]), y: parseFloat(m[3]) };
+        }
+        var ROUTE_ZONES = [
+          { id: "tazavesh", title: "Tazavesh, the Veiled Market (#2472)", sub: "City vendors, Renown Quartermaster Om'sirik, Warrants & The P.O.S.T.", startX: 48, startY: 50 },
+          { id: "phase", title: "Overlook Zo'Shuul & Phase Diving (Untethered Space)", sub: "Enter Phase Diving once to sweep Shad'anis, Phase Rares, Treasures & Lore Books", startX: 50, startY: 36 },
+          { id: "oasis", title: "The Oasis & Eco-Domes (#2371)", sub: "Ecological Succession, Wriggling Pinnacle Cache pets, Oasis rares & Eco-Domes", startX: 75, startY: 34 },
+          { id: "wastes", title: "K'aresh Wastes & Outlying Shards (#2371)", sub: "Normal rares, Devourer Attack bosses, Normal treasures, Lore Objects, Purrkins & Glyphs", startX: 50, startY: 50 },
+          { id: "manaforge", title: "Manaforge Omega & Shadow Point (#2371)", sub: "Manaforge Vandals camp, Shadow Point bosses & World Boss Reshanor", startX: 42, startY: 22 }
+        ];
+        function isPhaseItem(it) {
+          var s = [it.layer, it.source, it.cadence, it.where, it.how].filter(Boolean).join(" ").toLowerCase();
+          return s.indexOf("phase diving") !== -1 || s.indexOf("untethered") !== -1 || s.indexOf("shad'anis") !== -1 || s.indexOf("zo'shuul") !== -1 || it.key === "wk-more-than-phase";
+        }
+        function classifyRouteZone(it, coords) {
+          if (coords && coords.mapId === "2472") return "tazavesh";
+          if (isPhaseItem(it)) return "phase";
+          var txt = [it.where, it.source, it.name, it.how].filter(Boolean).join(" ").toLowerCase();
+          if (txt.indexOf("oasis") !== -1 || txt.indexOf("eco-dome") !== -1 || txt.indexOf("ecological") !== -1 || txt.indexOf("al'dani") !== -1) return "oasis";
+          if (txt.indexOf("shadow point") !== -1 || txt.indexOf("manaforge") !== -1 || txt.indexOf("vandals") !== -1 || txt.indexOf("reshanor") !== -1) return "manaforge";
+          return "wastes";
+        }
+        function orderNearestNeighbor(stops, startX, startY) {
+          var remaining = stops.slice();
+          var ordered = [];
+          var cx = startX, cy = startY;
+          while (remaining.length) {
+            var bestIdx = 0;
+            var bestDist = Infinity;
+            for (var i = 0; i < remaining.length; i++) {
+              var c = remaining[i].coords;
+              var dx = c.x - cx, dy = c.y - cy;
+              var d = dx * dx + dy * dy;
+              if (d < bestDist) { bestDist = d; bestIdx = i; }
+            }
+            var chosen = remaining.splice(bestIdx, 1)[0];
+            ordered.push(chosen);
+            cx = chosen.coords.x;
+            cy = chosen.coords.y;
+          }
+          return ordered;
+        }
+        function dedupWays(stops) {
+          var out = [];
+          var seen = {};
+          stops.forEach(function (st) {
+            if (!st.item.way || seen[st.item.way]) return;
+            seen[st.item.way] = true;
+            out.push(st.item.way);
+          });
+          return out;
+        }
 
         var RESET_KEY = "karesh-reset-v1";
         var UNTETHERED_COIN_ITEMS = [
@@ -5360,14 +5497,15 @@
           }
           trkDirty = false;
 
-          /* Scope pills: All · Story & Lore · Collectibles · Weekly Reset */
+          /* Scope pills: All · Story & Lore · Collectibles · Weekly Reset · Route Planner */
           if (scopeEl) {
             scopeEl.innerHTML = "";
             [
               { id: "all", label: "All (" + stats.done + "/" + stats.total + ")" },
               { id: "story", label: "Story & Lore (" + stats.storyDone + "/" + stats.storyTotal + ")" },
               { id: "collectibles", label: "Collectibles (" + stats.colDone + "/" + stats.colTotal + ")" },
-              { id: "weekly", label: "Weekly Reset (" + wkStats.weeklyDone + "/" + wkStats.weeklyTotal + ")" }
+              { id: "weekly", label: "Weekly Reset (" + wkStats.weeklyDone + "/" + wkStats.weeklyTotal + ")" },
+              { id: "route", label: "Route Planner" }
             ].forEach(function (sc) {
               var sb = document.createElement("button");
               sb.type = "button";
@@ -5481,7 +5619,7 @@
 
           if (trkScope === "weekly") {
             appendCatSection("Weekly & Daily Reset Routines", wkStats.weeklyDone + wkStats.dayDone, wkStats.weeklyTotal + wkStats.dayTotal, wkStats.resetCats, "reset-grid");
-          } else {
+          } else if (trkScope !== "route") {
             if (trkScope === "all" || trkScope === "story") {
               appendCatSection("Story & Lore", stats.storyDone, stats.storyTotal, stats.storyCats, "");
             }
@@ -5490,12 +5628,15 @@
             }
           }
 
-          /* Weekly Reset Dashboard Banner vs Up Next Spotlight */
+          /* Weekly Reset Dashboard Banner vs Route Planner Banner vs Up Next Spotlight */
           if (bannerEl && upnextEl) {
             if (trkScope === "weekly") {
               bannerEl.hidden = false;
               upnextEl.hidden = true;
               renderResetBanner(bannerEl, resetWin, wkStats);
+            } else if (trkScope === "route") {
+              bannerEl.hidden = false;
+              upnextEl.hidden = true;
             } else {
               bannerEl.hidden = true;
               upnextEl.hidden = false;
@@ -5609,9 +5750,11 @@
             var cnt = document.createElement("span");
             cnt.className = "trk-group-count";
             var pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
-            cnt.textContent = lockedMsg ? ("Locked · " + totalCount + " items") : (doneCount + " / " + totalCount + " (" + pct + "%)");
+            cnt.textContent = lockedMsg
+              ? ("Locked · " + totalCount + " items")
+              : (bulkCfg && bulkCfg.countLabel ? bulkCfg.countLabel : (doneCount + " / " + totalCount + " (" + pct + "%)"));
             meta.appendChild(cnt);
-            if (!lockedMsg) {
+            if (!lockedMsg && !(bulkCfg && bulkCfg.countLabel)) {
               var gbar = document.createElement("span");
               gbar.className = "trk-group-bar";
               var gfill = document.createElement("span");
@@ -6335,7 +6478,9 @@
             if (colScrim) colScrim.classList.add("open");
             document.body.classList.add("sheet-open");
             if (colSheetClose) colSheetClose.focus();
+            refreshWhTooltips();
           }
+          openColSheetRef = openCollectibleSheet;
 
           /* ---------- Phase 2: Verified Patch 11.2 Collectibles Helper ---------- */
           function renderCollectibleGroup(cfg) {
@@ -6984,8 +7129,334 @@
             }
           }
 
+          /* 14. Smart Sub-Zone Farming Route Planner (trkScope === "route") */
+          if (trkScope === "route") {
+            var allStops = [];
+            var colBuckets = [
+              { bucket: "mounts", label: "Mount" },
+              { bucket: "pets", label: "Battle Pet" },
+              { bucket: "toys", label: "Toy" },
+              { bucket: "cosmetics", label: "Cosmetic" },
+              { bucket: "rares", label: "Rare" },
+              { bucket: "treasures", label: "Treasure" },
+              { bucket: "loreObjects", label: "Lore Object" },
+              { bucket: "prowlers", label: "Purrkin" },
+              { bucket: "glyphs", label: "Glyph" },
+              { bucket: "achievements", label: "Achievement" }
+            ];
+            var includeCol = trkRouteFilter !== "weekly";
+            var includeRout = trkRouteFilter !== "collectibles";
+
+            if (includeCol) {
+              colBuckets.forEach(function (b) {
+                (COLLECTIBLES[b.bucket] || []).forEach(function (it) {
+                  if (!it.way) return;
+                  var done = isColDone(b.bucket, it);
+                  if (done) return;
+                  if (companionCp >= 0 && companionCp < (it.shield || 0)) return;
+                  var coords = parseWayCoords(it.way);
+                  if (!coords) return;
+                  var phase = isPhaseItem(it);
+                  if (trkRouteFilter === "phase" && !phase) return;
+                  if (trkRouteFilter === "normal" && phase) return;
+                  if (trkQuery) {
+                    if (!it._hay) it._hay = [it.name, it.source, it.group, it.layer, it.where, it.how, it.reward, it.way].filter(Boolean).join(" ").toLowerCase();
+                    if (it._hay.indexOf(trkQuery) === -1) return;
+                  }
+                  allStops.push({
+                    kind: "col",
+                    bucket: b.bucket,
+                    iconKey: b.bucket,
+                    item: it,
+                    coords: coords,
+                    zone: classifyRouteZone(it, coords),
+                    phase: phase
+                  });
+                });
+              });
+            }
+            if (includeRout && COLLECTIBLES.routines) {
+              [
+                { list: COLLECTIBLES.routines.weekly, cadence: "weekly", iconKey: "weekly", store: resetState.weekly },
+                { list: COLLECTIBLES.routines.devourer, cadence: "weekly", iconKey: "devourer", store: resetState.weekly },
+                { list: COLLECTIBLES.routines.dailyRares, cadence: "daily", iconKey: "daily", store: resetState.daily }
+              ].forEach(function (rg) {
+                (rg.list || []).forEach(function (it) {
+                  if (!it.way) return;
+                  if (isRoutineDone(it, rg.cadence, resetWin)) return;
+                  if (companionCp >= 0 && companionCp < (it.shield || 0)) return;
+                  var coords = parseWayCoords(it.way);
+                  if (!coords) return;
+                  var phase = isPhaseItem(it);
+                  if (trkRouteFilter === "phase" && !phase) return;
+                  if (trkRouteFilter === "normal" && phase) return;
+                  if (trkQuery) {
+                    var hay = [it.name, it.cadence, it.where, it.how, it.reward, it.way].filter(Boolean).join(" ").toLowerCase();
+                    if (hay.indexOf(trkQuery) === -1) return;
+                  }
+                  allStops.push({
+                    kind: "routine",
+                    bucket: "",
+                    cadence: rg.cadence,
+                    iconKey: rg.iconKey,
+                    store: rg.store,
+                    item: it,
+                    coords: coords,
+                    zone: classifyRouteZone(it, coords),
+                    phase: phase
+                  });
+                });
+              });
+            }
+
+            var zoneBuckets = {};
+            ROUTE_ZONES.forEach(function (z) { zoneBuckets[z.id] = []; });
+            allStops.forEach(function (st) {
+              if (!zoneBuckets[st.zone]) zoneBuckets.wastes.push(st);
+              else zoneBuckets[st.zone].push(st);
+            });
+
+            var orderedAll = [];
+            var activeZonePlans = [];
+            ROUTE_ZONES.forEach(function (z) {
+              var zStops = zoneBuckets[z.id];
+              if (!zStops.length) return;
+              var sorted = orderNearestNeighbor(zStops, z.startX, z.startY);
+              orderedAll = orderedAll.concat(sorted);
+              activeZonePlans.push({ zone: z, stops: sorted, ways: dedupWays(sorted) });
+            });
+            var allUniqueWays = dedupWays(orderedAll);
+
+            /* Render Route Planner Control Banner inside #trk-reset-banner */
+            if (bannerEl) {
+              bannerEl.innerHTML = "";
+              var rTop = document.createElement("div");
+              rTop.className = "trk-reset-top";
+              var rHead = document.createElement("div");
+              var rKick = document.createElement("span");
+              rKick.className = "trk-upnext-kicker";
+              rKick.textContent = "Smart Sub-Zone Farming Route Planner · Nearest-Neighbor TomTom Order";
+              var rTitle = document.createElement("h3");
+              rTitle.className = "trk-reset-title";
+              rTitle.textContent = allStops.length > 0
+                ? (allStops.length + " missing stops across " + activeZonePlans.length + " K'aresh " + (activeZonePlans.length === 1 ? "zone" : "zones"))
+                : "All matching K'aresh waypoints are complete!";
+              rHead.appendChild(rKick);
+              rHead.appendChild(rTitle);
+
+              var rCtrls = document.createElement("div");
+              rCtrls.className = "trk-reset-controls";
+              if (allUniqueWays.length > 0) {
+                var copyAllBtn = document.createElement("button");
+                copyAllBtn.type = "button";
+                copyAllBtn.className = "btn-primary";
+                copyAllBtn.id = "trk-route-copy-all";
+                var allLbl = "Copy All " + allUniqueWays.length + " /way";
+                copyAllBtn.textContent = allLbl;
+                copyAllBtn.addEventListener("click", function () {
+                  copyTextFeedback(allUniqueWays.join("\n"), copyAllBtn, allLbl);
+                });
+                rCtrls.appendChild(copyAllBtn);
+              }
+              rTop.appendChild(rHead);
+              rTop.appendChild(rCtrls);
+              bannerEl.appendChild(rTop);
+
+              var fBar = document.createElement("div");
+              fBar.className = "trk-route-filters";
+              [
+                { id: "all", label: "All Missing" },
+                { id: "normal", label: "Normal Layer" },
+                { id: "phase", label: "Phase Diving Only" },
+                { id: "weekly", label: "Weekly & Daily Only" },
+                { id: "collectibles", label: "Collectibles Only" }
+              ].forEach(function (f) {
+                var fb = document.createElement("button");
+                fb.type = "button";
+                fb.className = "trk-route-fbtn";
+                fb.textContent = f.label;
+                fb.setAttribute("aria-pressed", trkRouteFilter === f.id ? "true" : "false");
+                fb.addEventListener("click", function () {
+                  trkRouteFilter = f.id;
+                  renderTracker();
+                });
+                fBar.appendChild(fb);
+              });
+              bannerEl.appendChild(fBar);
+            }
+
+            /* Render Geographically Ordered Zone Accordions */
+            activeZonePlans.forEach(function (zp, zIdx) {
+              var z = zp.zone;
+              var routeBtnLbl = "Copy " + zp.ways.length + " /way Route";
+              var bulk = {
+                countLabel: zp.stops.length + (zp.stops.length === 1 ? " stop" : " stops") + " · " + zp.ways.length + " /way",
+                note: z.sub + " · Ordered geographically to minimize travel",
+                extraBtn: zp.ways.length > 0 ? {
+                  label: routeBtnLbl,
+                  onClick: function (btn) { copyTextFeedback(zp.ways.join("\n"), btn, routeBtnLbl); }
+                } : null
+              };
+              makeGroup("route-" + z.id, z.title, 0, zp.stops.length, zIdx < 2 || !!trkQuery, null, bulk, function () {
+                var rows = [];
+                zp.stops.forEach(function (st, sIdx) {
+                  var it = st.item;
+                  var meta = BUCKET_META[st.iconKey] || BUCKET_META.mounts;
+                  var isRout = st.kind === "routine";
+                  var openDetail = function () {
+                    openCollectibleSheet({
+                      item: it,
+                      bucket: st.bucket,
+                      iconKey: st.iconKey,
+                      isRoutine: isRout,
+                      isDone: function () { return isRout ? isRoutineDone(it, st.cadence, resetWin) : isColDone(st.bucket, it); },
+                      isSynced: function () { return isRout ? isRoutineSynced(it, st.cadence, resetWin) : isColSynced(st.bucket, it); },
+                      toggle: function () {
+                        if (isRout) {
+                          if (isRoutineSynced(it, st.cadence, resetWin)) return;
+                          if (st.store[it.key]) delete st.store[it.key];
+                          else st.store[it.key] = true;
+                          saveResetState();
+                        } else {
+                          if (isColSynced(st.bucket, it)) return;
+                          if (trkState[st.bucket][it.key]) delete trkState[st.bucket][it.key];
+                          else trkState[st.bucket][it.key] = true;
+                          saveTracker();
+                        }
+                        renderTracker();
+                      }
+                    });
+                  };
+
+                  var row = document.createElement("div");
+                  row.className = "trk-row clickable";
+                  row.setAttribute("role", "button");
+                  row.tabIndex = 0;
+                  row.setAttribute("aria-label", "Stop " + (sIdx + 1) + ": " + it.name + " — click for details");
+                  row.addEventListener("click", function (ev) {
+                    if (ev.target.closest("input, button, a")) return;
+                    openDetail();
+                  });
+                  row.addEventListener("keydown", function (ev) {
+                    if ((ev.key === "Enter" || ev.key === " ") && !ev.target.closest("input, button, a")) {
+                      ev.preventDefault();
+                      openDetail();
+                    }
+                  });
+
+                  var cb = document.createElement("input");
+                  cb.type = "checkbox";
+                  cb.className = "trk-check";
+                  cb.checked = false;
+                  cb.setAttribute("aria-label", "Mark " + it.name + " done");
+                  cb.addEventListener("change", function () {
+                    if (isRout) {
+                      st.store[it.key] = true;
+                      saveResetState();
+                    } else {
+                      trkState[st.bucket][it.key] = true;
+                      saveTracker();
+                    }
+                    renderTracker();
+                  });
+
+                  var step = document.createElement("span");
+                  step.className = "trk-stop-num";
+                  step.textContent = "#" + (sIdx + 1);
+
+                  var ico = document.createElement("span");
+                  ico.className = "trk-icon" + (meta.tone ? (" " + meta.tone) : "");
+                  ico.setAttribute("aria-hidden", "true");
+                  ico.appendChild(cloneSvg(meta.svg));
+
+                  var main = document.createElement("div");
+                  main.className = "trk-row-main";
+                  var top = document.createElement("div");
+                  top.className = "trk-row-top";
+                  var ttl = document.createElement("span");
+                  ttl.className = "trk-row-title";
+                  ttl.textContent = it.name;
+                  top.appendChild(ttl);
+                  var cpill = document.createElement("span");
+                  cpill.className = "trk-coord-pill";
+                  cpill.textContent = st.coords.x.toFixed(1) + ", " + st.coords.y.toFixed(1);
+                  top.appendChild(cpill);
+                  if (it.reward) {
+                    var rb = document.createElement("span");
+                    rb.className = "trk-badge reward";
+                    rb.textContent = it.reward;
+                    top.appendChild(rb);
+                  }
+                  main.appendChild(top);
+
+                  var mp = document.createElement("div");
+                  mp.className = "trk-meta-pills";
+                  var srcLbl = meta.label + (isRout ? " · Reset" : "");
+                  var sc = document.createElement("span");
+                  sc.className = "trk-src-chip " + (isRout ? "s-event" : (getSourceTone(it.source || it.layer) || "s-quest"));
+                  sc.textContent = srcLbl;
+                  mp.appendChild(sc);
+                  if (it.where) {
+                    var lc = document.createElement("span");
+                    lc.className = "trk-loc-chip";
+                    lc.appendChild(cloneSvg(PIN_SVG));
+                    lc.appendChild(document.createTextNode(it.where));
+                    mp.appendChild(lc);
+                  }
+                  main.appendChild(mp);
+
+                  row.appendChild(cb);
+                  row.appendChild(step);
+                  row.appendChild(ico);
+                  row.appendChild(main);
+
+                  var acts = document.createElement("div");
+                  acts.className = "trk-row-actions";
+                  var wbtn = document.createElement("button");
+                  wbtn.type = "button";
+                  wbtn.className = "trk-way-btn";
+                  wbtn.appendChild(cloneSvg(PIN_SVG));
+                  var ws = document.createElement("span");
+                  ws.textContent = "/way";
+                  wbtn.appendChild(ws);
+                  wbtn.title = it.way;
+                  wbtn.addEventListener("click", function (ev) {
+                    ev.stopPropagation();
+                    copyTextFeedback(it.way, wbtn, "/way");
+                  });
+                  acts.appendChild(wbtn);
+
+                  var whs = getWowheadLinks(it, st.bucket);
+                  if (whs.length) {
+                    var wha = document.createElement("a");
+                    wha.className = "trk-wh-link";
+                    wha.href = whs[0].url;
+                    wha.target = "_blank";
+                    wha.rel = "noopener noreferrer";
+                    var whsLbl = document.createElement("span");
+                    whsLbl.textContent = "Wowhead";
+                    wha.appendChild(whsLbl);
+                    wha.appendChild(cloneSvg(EXT_SVG));
+                    wha.addEventListener("click", function (ev) { ev.stopPropagation(); });
+                    acts.appendChild(wha);
+                  }
+                  var chev = document.createElement("span");
+                  chev.className = "trk-row-chev";
+                  chev.setAttribute("aria-hidden", "true");
+                  chev.textContent = "›";
+                  acts.appendChild(chev);
+                  row.appendChild(acts);
+
+                  rows.push(row);
+                });
+                return rows;
+              });
+            });
+          }
+
           groupsEl.appendChild(groupsFrag);
           if (emptyEl) emptyEl.hidden = groupsRendered > 0;
+          refreshWhTooltips();
         }
 
         window.__kareshRenderTracker = function () { renderTracker(true); };
@@ -6994,6 +7465,131 @@
           trkScope = sc || "all";
           trkCat = "all";
           renderTracker(true);
+        };
+
+        /* Universal Global Search (/) hook across Collectibles, Weekly/Daily Routines & Campaign Quests */
+        window.__kareshSearchTracker = function (q) {
+          if (!q || q.length < 2) return null;
+          var colHits = [];
+          var routHits = [];
+          var questHits = [];
+          var resetWin = getResetWindow(resetState.region, Date.now());
+
+          var colBuckets = [
+            { bucket: "mounts", label: "Mount" },
+            { bucket: "pets", label: "Battle Pet" },
+            { bucket: "toys", label: "Toy" },
+            { bucket: "cosmetics", label: "Cosmetic" },
+            { bucket: "achievements", label: "Achievement" },
+            { bucket: "rares", label: "Rare" },
+            { bucket: "treasures", label: "Treasure" },
+            { bucket: "loreObjects", label: "Lore Object" },
+            { bucket: "prowlers", label: "Purrkin" },
+            { bucket: "glyphs", label: "Skyriding Glyph" }
+          ];
+          colBuckets.forEach(function (b) {
+            (COLLECTIBLES[b.bucket] || []).forEach(function (it) {
+              var done = isColDone(b.bucket, it);
+              if (companionCp >= 0 && companionCp < (it.shield || 0) && !done) return;
+              if (!it._hay) {
+                it._hay = [it.name, it.source, it.group, it.layer, it.where, it.how, it.reward, it.achId, it.questId, it.itemId, it.npcId].filter(Boolean).join(" ").toLowerCase();
+              }
+              if (it._hay.indexOf(q) === -1) return;
+              colHits.push({
+                exact: it.name.toLowerCase().indexOf(q) !== -1 ? 0 : 1,
+                title: it.name + " · " + b.label + (done ? " ✓" : ""),
+                snippet: [it.source || it.layer || it.group, it.where, it.how].filter(Boolean).join(" — "),
+                open: function () {
+                  setView("tracker");
+                  if (!openColSheetRef) renderTracker(true);
+                  if (openColSheetRef) {
+                    openColSheetRef({
+                      item: it,
+                      bucket: b.bucket,
+                      iconKey: b.bucket,
+                      isDone: function () { return isColDone(b.bucket, it); },
+                      isSynced: function () { return isColSynced(b.bucket, it); },
+                      toggle: function () {
+                        if (isColSynced(b.bucket, it)) return;
+                        if (trkState[b.bucket][it.key]) delete trkState[b.bucket][it.key];
+                        else trkState[b.bucket][it.key] = true;
+                        saveTracker();
+                        renderTracker(true);
+                      }
+                    });
+                  }
+                }
+              });
+            });
+          });
+          colHits.sort(function (a, b) { return a.exact - b.exact; });
+
+          if (COLLECTIBLES.routines) {
+            [
+              { list: COLLECTIBLES.routines.weekly, cadence: "weekly", iconKey: "weekly", store: resetState.weekly },
+              { list: COLLECTIBLES.routines.devourer, cadence: "weekly", iconKey: "devourer", store: resetState.weekly },
+              { list: COLLECTIBLES.routines.dailyRares, cadence: "daily", iconKey: "daily", store: resetState.daily }
+            ].forEach(function (rg) {
+              (rg.list || []).forEach(function (it) {
+                var done = isRoutineDone(it, rg.cadence, resetWin);
+                if (companionCp >= 0 && companionCp < (it.shield || 0) && !done) return;
+                var hay = [it.name, it.cadence, it.where, it.how, it.reward].filter(Boolean).join(" ").toLowerCase();
+                if (hay.indexOf(q) === -1) return;
+                routHits.push({
+                  title: it.name + " · " + (rg.cadence === "daily" ? "Daily" : "Weekly") + (done ? " ✓" : ""),
+                  snippet: [it.cadence, it.where, it.reward || it.how].filter(Boolean).join(" — "),
+                  open: function () {
+                    trkScope = "weekly";
+                    trkCat = "all";
+                    setView("tracker");
+                    renderTracker(true);
+                    if (openColSheetRef) {
+                      openColSheetRef({
+                        item: it,
+                        bucket: "",
+                        iconKey: rg.iconKey,
+                        isRoutine: true,
+                        isDone: function () { return isRoutineDone(it, rg.cadence, resetWin); },
+                        isSynced: function () { return isRoutineSynced(it, rg.cadence, resetWin); },
+                        toggle: function () {
+                          if (isRoutineSynced(it, rg.cadence, resetWin)) return;
+                          if (rg.store[it.key]) delete rg.store[it.key];
+                          else rg.store[it.key] = true;
+                          saveResetState();
+                          renderTracker(true);
+                        }
+                      });
+                    }
+                  }
+                });
+              });
+            });
+          }
+
+          CHAPTERS.forEach(function (ch) {
+            var chapLocked = companionCp >= 0 && companionCp < ch.gate;
+            ch.quests.forEach(function (qm) {
+              if (chapLocked && !isQuestSynced(qm.id)) return;
+              if (!qm._hay) qm._hay = (qm.name + " " + qm.chapter + " " + (qm.giver || "") + " " + (qm.loc || "") + " " + qm.id).toLowerCase();
+              if (qm._hay.indexOf(q) === -1) return;
+              var done = isQuestDone(qm.id);
+              questHits.push({
+                exact: qm.name.toLowerCase().indexOf(q) !== -1 ? 0 : 1,
+                title: qm.name + " (#" + qm.id + ")" + (done ? " ✓" : ""),
+                snippet: [qm.chapter, qm.giver ? ("Giver: " + qm.giver) : "", qm.loc].filter(Boolean).join(" · "),
+                open: function () {
+                  trkScope = "story";
+                  trkCat = "campaign";
+                  trkOpenGroups["ch-" + ch.name] = true;
+                  setView("tracker");
+                  renderTracker(true);
+                }
+              });
+            });
+          });
+          questHits.sort(function (a, b) { return a.exact - b.exact; });
+
+          return { collectibles: colHits, routines: routHits, quests: questHits };
         };
         window.__kareshMarkCodexRead = function (id) {
           if (!id || trkState.codex[id]) return;
