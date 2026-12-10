@@ -1447,6 +1447,161 @@
         padding: .08rem .4rem;
       }
 
+      /* Multi-Character Switcher & Interactive Alt Roster Matrix */
+      .trk-char-wrap { margin-top: .85rem; padding-top: .8rem; border-top: 1px solid var(--line); }
+      .trk-char-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+      .trk-char-label { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); margin-right: .2rem; }
+      .trk-char-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: .42rem;
+        background: var(--bg-sink);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: .3rem .72rem;
+        min-height: 2.2rem;
+        color: var(--ink-soft);
+        font-size: .8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: border-color .14s ease, background .14s ease, color .14s ease;
+      }
+      .trk-char-pill:hover { border-color: var(--line-strong); color: var(--ink); }
+      .trk-char-pill[aria-pressed="true"] {
+        background: var(--bg-raise);
+        border-color: var(--char-clr, var(--gold));
+        color: var(--ink);
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--char-clr, var(--gold)) 35%, transparent);
+      }
+      .trk-char-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; background: var(--char-clr, var(--gold)); box-shadow: 0 0 0 1px rgba(0, 0, 0, .28); }
+      .trk-char-stat { font-size: .71rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink-faint); }
+      .trk-char-pill[aria-pressed="true"] .trk-char-stat { color: var(--ink-soft); }
+      .trk-char-del {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.15rem;
+        height: 1.15rem;
+        margin-left: .08rem;
+        border-radius: 50%;
+        font-size: .78rem;
+        line-height: 1;
+        color: var(--ink-faint);
+        transition: background .14s ease, color .14s ease;
+      }
+      .trk-char-del:hover { background: var(--danger-soft); color: var(--danger); }
+      .trk-char-add-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: .3rem;
+        background: transparent;
+        border: 1px dashed var(--line-strong);
+        border-radius: 999px;
+        padding: .3rem .74rem;
+        min-height: 2.2rem;
+        color: var(--arcane);
+        font-size: .78rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: border-color .14s ease, background .14s ease;
+      }
+      .trk-char-add-btn:hover { border-color: var(--arcane); background: var(--arcane-soft); }
+      .trk-alt-form {
+        margin-top: .65rem;
+        padding: .75rem .85rem;
+        background: var(--bg-sink);
+        border: 1px solid var(--line-strong);
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: .6rem;
+      }
+      .trk-alt-form-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+      .trk-alt-form input[type="text"] {
+        flex: 1 1 180px;
+        height: 2.35rem;
+        padding: .35rem .7rem;
+        border-radius: 9px;
+        border: 1px solid var(--line-strong);
+        background: var(--bg-raise);
+        color: var(--ink);
+        font-size: .88rem;
+      }
+      .trk-cls-grid { display: flex; flex-wrap: wrap; gap: .32rem; }
+      .trk-cls-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: .32rem;
+        padding: .22rem .55rem;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--bg-raise);
+        color: var(--ink-soft);
+        font-size: .72rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .trk-cls-chip[aria-pressed="true"] { border-color: var(--char-clr, var(--gold)); color: var(--ink); background: color-mix(in srgb, var(--char-clr, var(--gold)) 18%, var(--bg-raise)); }
+
+      .trk-matrix-wrap {
+        margin-top: .85rem;
+        background: var(--bg-sink);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .trk-matrix-wrap > summary {
+        list-style: none;
+        cursor: pointer;
+        padding: .62rem .85rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .6rem;
+        font-size: .82rem;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .trk-matrix-wrap > summary::-webkit-details-marker { display: none; }
+      .trk-matrix-wrap > summary:hover { background: var(--bg-raise-hover); }
+      .trk-matrix-body { padding: .6rem .85rem .85rem; border-top: 1px solid var(--line); }
+      .trk-matrix-tabs { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .6rem; }
+      .trk-matrix-note { font-size: .76rem; color: var(--ink-faint); }
+      .trk-matrix-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .trk-matrix-tbl { width: 100%; border-collapse: collapse; font-size: .78rem; }
+      .trk-matrix-tbl th, .trk-matrix-tbl td { border-bottom: 1px solid var(--line); padding: .42rem .48rem; text-align: center; white-space: nowrap; }
+      .trk-matrix-tbl th { font-size: .7rem; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; letter-spacing: .04em; background: var(--bg-raise); }
+      .trk-matrix-tbl th:first-child, .trk-matrix-tbl td:first-child { text-align: left; position: sticky; left: 0; background: var(--bg-sink); z-index: 1; padding-right: .85rem; }
+      .trk-matrix-tbl th:first-child { background: var(--bg-raise); }
+      .trk-matrix-charbtn {
+        display: inline-flex;
+        align-items: center;
+        gap: .38rem;
+        background: transparent;
+        border: 0;
+        padding: .15rem 0;
+        color: var(--ink);
+        font-size: .8rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .trk-matrix-charbtn:hover { color: var(--gold); }
+      .trk-mcell {
+        min-width: 2.15rem;
+        height: 1.95rem;
+        border-radius: 7px;
+        border: 1px solid var(--line);
+        background: var(--bg-raise);
+        color: var(--ink-faint);
+        font-size: .78rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: border-color .14s ease, background .14s ease, color .14s ease;
+      }
+      .trk-mcell:hover:not(:disabled) { border-color: var(--gold); color: var(--ink); }
+      .trk-mcell.done { background: var(--good-soft); border-color: color-mix(in srgb, var(--good) 42%, transparent); color: var(--good); }
+      .trk-mcell.synced { cursor: default; opacity: .92; }
+
       @media (max-width: 959px) {
         .trk-hero { grid-template-columns: 1fr; padding: 1.05rem; gap: .95rem; }
         .trk-cats, .trk-cats.col-grid, .trk-cats.reset-grid { grid-template-columns: 1fr 1fr; }
@@ -4268,6 +4423,43 @@
             }
             return out;
           };
+          var parseCharsTbl = function (tblTxt) {
+            var out = {}; if (!tblTxt) return out;
+            var re = /\["((?:\\.|[^"\\])*)"\]\s*=\s*\{/g, m;
+            while ((m = re.exec(tblTxt)) !== null) {
+              var ckey = m[1].replace(/\\"/g, '"');
+              var open = m.index + m[0].length - 1;
+              var depth = 0, inStr = false, esc = false, sub = '';
+              for (var i = open; i < tblTxt.length; i++) {
+                var ch = tblTxt.charAt(i);
+                if (inStr) { if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === '"') inStr = false; continue; }
+                if (ch === '"') inStr = true;
+                else if (ch === '{') depth++;
+                else if (ch === '}') { depth--; if (depth === 0) { sub = tblTxt.slice(open, i + 1); re.lastIndex = i + 1; break; } }
+              }
+              if (!sub) continue;
+              var strField = function (k) {
+                var fm = new RegExp('(?:\\["' + k + '"\\]|\\b' + k + ')\\s*=\\s*"((?:\\\\.|[^"\\\\])*)"').exec(sub);
+                return fm ? fm[1].replace(/\\"/g, '"') : '';
+              };
+              var numField = function (k) {
+                var fm = new RegExp('(?:\\["' + k + '"\\]|\\b' + k + ')\\s*=\\s*(\\d+)').exec(sub);
+                return fm ? parseInt(fm[1], 10) : 0;
+              };
+              var rqTxt = extractTopTbl(sub, 'routineQuests');
+              var nm = strField('name') || ckey.split('-')[0];
+              var rl = strField('realm') || (ckey.indexOf('-') !== -1 ? ckey.slice(ckey.indexOf('-') + 1) : '');
+              out[ckey] = {
+                key: ckey,
+                name: nm,
+                realm: rl,
+                classFile: strField('classFile') || '',
+                exportedAt: numField('exportedAt') || exportedAt || 0,
+                routineQuests: rqTxt ? parsePairs(rqTxt) : {}
+              };
+            }
+            return out;
+          };
           var v4RoutineTxt = extractTopTbl(text, 'routineQuests');
           var v4MountsTxt = extractTopTbl(text, 'mounts');
           var v4PetsTxt = extractTopTbl(text, 'pets');
@@ -4275,10 +4467,34 @@
           var v4CosTxt = extractTopTbl(text, 'cosmetics');
           var v4RenownTxt = extractTopTbl(text, 'renown');
           var v4CritTxt = extractTopTbl(text, 'criteria');
+          var v5CharsTxt = extractTopTbl(text, 'characters');
+          var v5Chars = v5CharsTxt ? parseCharsTbl(v5CharsTxt) : {};
+          var topCharM = /(?:\["character"\]|\bcharacter)\s*=\s*"((?:\\.|[^"\\])*)"/.exec(text);
+          var topRealmM = /(?:\["realm"\]|\brealm)\s*=\s*"((?:\\.|[^"\\])*)"/.exec(text);
+          var topClsM = /(?:\["classFile"\]|\bclassFile)\s*=\s*"((?:\\.|[^"\\])*)"/.exec(text);
+          var topChar = topCharM ? topCharM[1].replace(/\\"/g, '"') : '';
+          var topRealm = topRealmM ? topRealmM[1].replace(/\\"/g, '"') : '';
+          var topCls = topClsM ? topClsM[1].replace(/\\"/g, '"') : '';
+          var topRoutine = v4RoutineTxt ? parsePairs(v4RoutineTxt) : null;
+          if (Object.keys(v5Chars).length === 0 && topChar) {
+            var synthKey = topChar + (topRealm ? ('-' + topRealm) : '');
+            v5Chars[synthKey] = {
+              key: synthKey,
+              name: topChar,
+              realm: topRealm,
+              classFile: topCls,
+              exportedAt: exportedAt || 0,
+              routineQuests: topRoutine || quests
+            };
+          }
           window.__kareshSyncedRaw = {
             version: extractNumber(text, 'exportVersion') || 3,
+            character: topChar,
+            realm: topRealm,
+            classFile: topCls,
+            characters: v5Chars,
             quests: quests,
-            routineQuests: v4RoutineTxt ? parsePairs(v4RoutineTxt) : null,
+            routineQuests: topRoutine,
             achievements: achievements,
             criteria: v4CritTxt ? parseCritTbl(v4CritTxt) : {},
             mounts: v4MountsTxt ? parsePairs(v4MountsTxt) : {},
@@ -5048,9 +5264,43 @@
           return Math.max(1, mins) + "m";
         }
 
+        var WOW_CLASSES = [
+          { id: "PALADIN", label: "Paladin", color: "#F48CBA" },
+          { id: "WARRIOR", label: "Warrior", color: "#C69B6D" },
+          { id: "DEATHKNIGHT", label: "Death Knight", color: "#C41E3A" },
+          { id: "MAGE", label: "Mage", color: "#3FC7EB" },
+          { id: "WARLOCK", label: "Warlock", color: "#8788EE" },
+          { id: "PRIEST", label: "Priest", color: "#E8E8E8" },
+          { id: "HUNTER", label: "Hunter", color: "#AAD372" },
+          { id: "DRUID", label: "Druid", color: "#FF7C0A" },
+          { id: "ROGUE", label: "Rogue", color: "#FFF468" },
+          { id: "SHAMAN", label: "Shaman", color: "#0070DD" },
+          { id: "MONK", label: "Monk", color: "#00FF98" },
+          { id: "DEMONHUNTER", label: "Demon Hunter", color: "#A330C9" },
+          { id: "EVOKER", label: "Evoker", color: "#33937F" }
+        ];
+        function getClassColor(cls) {
+          for (var i = 0; i < WOW_CLASSES.length; i++) {
+            if (WOW_CLASSES[i].id === cls) return WOW_CLASSES[i].color;
+          }
+          return "#e5bc67";
+        }
+        function isWarbandRoutine(item) {
+          return !!(item && item.key && (item.key.indexOf("dev-") === 0 || item.key.indexOf("wk-dev-") === 0));
+        }
+
         function loadResetState() {
           var defWin = getResetWindow("US", Date.now());
-          var base = { region: "US", weekId: defWin.weekId, weekly: {}, dayId: defWin.dayId, daily: {} };
+          var base = {
+            region: "US",
+            weekId: defWin.weekId,
+            dayId: defWin.dayId,
+            activeChar: "default",
+            warbandWeekly: {},
+            chars: {
+              default: { id: "default", name: "Main", realm: "", classFile: "PALADIN", manual: true, weekly: {}, daily: {} }
+            }
+          };
           try {
             var raw = localStorage.getItem(RESET_KEY);
             if (!raw) return base;
@@ -5059,12 +5309,43 @@
             base.region = p.region === "EU" ? "EU" : "US";
             base.weekId = typeof p.weekId === "string" ? p.weekId : base.weekId;
             base.dayId = typeof p.dayId === "string" ? p.dayId : base.dayId;
-            base.weekly = (p.weekly && typeof p.weekly === "object") ? p.weekly : {};
-            base.daily = (p.daily && typeof p.daily === "object") ? p.daily : {};
+            if (p.chars && typeof p.chars === "object" && Object.keys(p.chars).length > 0) {
+              base.warbandWeekly = (p.warbandWeekly && typeof p.warbandWeekly === "object") ? p.warbandWeekly : {};
+              base.chars = {};
+              Object.keys(p.chars).forEach(function (cid) {
+                var c = p.chars[cid];
+                if (!c || typeof c !== "object") return;
+                base.chars[cid] = {
+                  id: cid,
+                  name: c.name || "Alt",
+                  realm: c.realm || "",
+                  classFile: c.classFile || "PALADIN",
+                  manual: c.manual !== false,
+                  synced: !!c.synced,
+                  weekly: (c.weekly && typeof c.weekly === "object") ? c.weekly : {},
+                  daily: (c.daily && typeof c.daily === "object") ? c.daily : {}
+                };
+              });
+              base.activeChar = (p.activeChar && base.chars[p.activeChar]) ? p.activeChar : Object.keys(base.chars)[0];
+            } else {
+              /* Seamless migration from single-character karesh-reset-v1 */
+              var oldW = (p.weekly && typeof p.weekly === "object") ? p.weekly : {};
+              var oldD = (p.daily && typeof p.daily === "object") ? p.daily : {};
+              Object.keys(oldW).forEach(function (k) {
+                if (k.indexOf("dev-") === 0 || k.indexOf("wk-dev-") === 0) base.warbandWeekly[k] = true;
+                else base.chars.default.weekly[k] = true;
+              });
+              base.chars.default.daily = oldD;
+            }
           } catch (e) {}
           return base;
         }
         var resetState = loadResetState();
+        var altFormOpen = false;
+        var altDraftClass = "MAGE";
+        var altMatrixOpen = false;
+        var altMatrixTab = "weekly"; /* weekly | daily */
+
         function saveResetState() {
           try { localStorage.setItem(RESET_KEY, JSON.stringify(resetState)); } catch (e) {}
         }
@@ -5072,15 +5353,77 @@
           var changed = false;
           if (resetState.weekId !== win.weekId) {
             resetState.weekId = win.weekId;
-            resetState.weekly = {};
+            resetState.warbandWeekly = {};
+            Object.keys(resetState.chars).forEach(function (cid) { resetState.chars[cid].weekly = {}; });
             changed = true;
           }
           if (resetState.dayId !== win.dayId) {
             resetState.dayId = win.dayId;
-            resetState.daily = {};
+            Object.keys(resetState.chars).forEach(function (cid) { resetState.chars[cid].daily = {}; });
             changed = true;
           }
           if (changed) saveResetState();
+        }
+
+        function syncRosterFromExport() {
+          var raw = window.__kareshSyncedRaw;
+          if (!raw || !raw.characters) return;
+          var keys = Object.keys(raw.characters);
+          if (!keys.length) return;
+          var newestKey = null;
+          var newestTs = -1;
+          var changed = false;
+          keys.forEach(function (ck) {
+            var sc = raw.characters[ck];
+            if (!sc || !sc.name) return;
+            var existing = resetState.chars[ck];
+            if (!existing) {
+              resetState.chars[ck] = {
+                id: ck,
+                name: sc.name,
+                realm: sc.realm || "",
+                classFile: sc.classFile || "PALADIN",
+                manual: false,
+                synced: true,
+                weekly: {},
+                daily: {}
+              };
+              changed = true;
+            } else {
+              if (sc.classFile && existing.classFile !== sc.classFile) { existing.classFile = sc.classFile; changed = true; }
+              if (sc.realm && !existing.realm) { existing.realm = sc.realm; changed = true; }
+              if (!existing.synced) { existing.synced = true; changed = true; }
+            }
+            var ts = sc.exportedAt || 0;
+            if (ts >= newestTs) { newestTs = ts; newestKey = ck; }
+          });
+          /* If user still has untouched placeholder "default" Main, switch cleanly to most recently synced character */
+          var def = resetState.chars.default;
+          if (def && Object.keys(def.weekly).length === 0 && Object.keys(def.daily).length === 0 && newestKey) {
+            delete resetState.chars.default;
+            if (resetState.activeChar === "default") resetState.activeChar = newestKey;
+            changed = true;
+          }
+          if (!resetState.chars[resetState.activeChar] && newestKey) {
+            resetState.activeChar = newestKey;
+            changed = true;
+          }
+          if (changed) saveResetState();
+        }
+        function getActiveCharId() {
+          if (!resetState.chars[resetState.activeChar]) {
+            var ks = Object.keys(resetState.chars);
+            if (!ks.length) {
+              resetState.chars.default = { id: "default", name: "Main", realm: "", classFile: "PALADIN", manual: true, weekly: {}, daily: {} };
+              resetState.activeChar = "default";
+            } else {
+              resetState.activeChar = ks[0];
+            }
+          }
+          return resetState.activeChar;
+        }
+        function getRosterList() {
+          return Object.keys(resetState.chars).map(function (k) { return resetState.chars[k]; });
         }
 
         function isQuestSynced(qid) {
@@ -5141,29 +5484,88 @@
           return isColSynced(bucket, item) || !!(trkState[bucket] && trkState[bucket][item.key]);
         }
 
-        function isRoutineSynced(item, cadence, win) {
+        function isRoutineSyncedForChar(item, cadence, win, charId) {
           var raw = window.__kareshSyncedRaw;
           if (!raw || !item.questIds || !item.questIds.length) return false;
-          var qMap = raw.routineQuests || raw.quests;
-          if (!qMap) return false;
-          var expMs = raw.exportedAt ? (raw.exportedAt * 1000) : 0;
           var cutoff = cadence === "daily" ? win.lastDailyMs : win.lastWeeklyMs;
-          if (expMs > 0 && expMs < cutoff) return false;
-          for (var i = 0; i < item.questIds.length; i++) {
-            if (qMap[String(item.questIds[i])]) return true;
+          if (isWarbandRoutine(item)) {
+            /* Warband Devourer Energy-Pods: check any fresh character in export, plus top-level routineQuests */
+            if (raw.characters) {
+              var ckeys = Object.keys(raw.characters);
+              for (var ci = 0; ci < ckeys.length; ci++) {
+                var sc = raw.characters[ckeys[ci]];
+                var scExp = sc.exportedAt ? (sc.exportedAt * 1000) : 0;
+                if (scExp > 0 && scExp < cutoff) continue;
+                var scQ = sc.routineQuests || {};
+                for (var qi = 0; qi < item.questIds.length; qi++) {
+                  if (scQ[String(item.questIds[qi])]) return true;
+                }
+              }
+            }
+            var topMap = raw.routineQuests || raw.quests;
+            var topExp = raw.exportedAt ? (raw.exportedAt * 1000) : 0;
+            if (topMap && !(topExp > 0 && topExp < cutoff)) {
+              for (var ti = 0; ti < item.questIds.length; ti++) {
+                if (topMap[String(item.questIds[ti])]) return true;
+              }
+            }
+            return false;
+          }
+          /* Per-character Weekly Core & Daily Rares */
+          var cid = charId || getActiveCharId();
+          var charObj = raw.characters && raw.characters[cid];
+          if (charObj) {
+            var cExp = charObj.exportedAt ? (charObj.exportedAt * 1000) : 0;
+            if (cExp > 0 && cExp < cutoff) return false;
+            var cMap = charObj.routineQuests || {};
+            for (var j = 0; j < item.questIds.length; j++) {
+              if (cMap[String(item.questIds[j])]) return true;
+            }
+            return false;
+          }
+          /* Fallback when a v3/v4 export has no character name */
+          if (!raw.characters || Object.keys(raw.characters).length === 0) {
+            var qMap = raw.routineQuests || raw.quests;
+            if (!qMap) return false;
+            var expMs = raw.exportedAt ? (raw.exportedAt * 1000) : 0;
+            if (expMs > 0 && expMs < cutoff) return false;
+            for (var k = 0; k < item.questIds.length; k++) {
+              if (qMap[String(item.questIds[k])]) return true;
+            }
           }
           return false;
         }
-        function isRoutineDone(item, cadence, win) {
-          var map = cadence === "daily" ? resetState.daily : resetState.weekly;
-          return isRoutineSynced(item, cadence, win) || !!map[item.key];
+        function isRoutineDoneForChar(item, cadence, win, charId) {
+          if (isRoutineSyncedForChar(item, cadence, win, charId)) return true;
+          if (isWarbandRoutine(item)) return !!(resetState.warbandWeekly && resetState.warbandWeekly[item.key]);
+          var cid = charId || getActiveCharId();
+          var ch = resetState.chars[cid];
+          if (!ch) return false;
+          var map = cadence === "daily" ? ch.daily : ch.weekly;
+          return !!(map && map[item.key]);
         }
+        function setRoutineManualForChar(item, cadence, charId, val) {
+          if (isWarbandRoutine(item)) {
+            if (val) resetState.warbandWeekly[item.key] = true;
+            else delete resetState.warbandWeekly[item.key];
+            return;
+          }
+          var cid = charId || getActiveCharId();
+          var ch = resetState.chars[cid];
+          if (!ch) return;
+          var map = cadence === "daily" ? ch.daily : ch.weekly;
+          if (val) map[item.key] = true;
+          else delete map[item.key];
+        }
+        function isRoutineSynced(item, cadence, win) { return isRoutineSyncedForChar(item, cadence, win, getActiveCharId()); }
+        function isRoutineDone(item, cadence, win) { return isRoutineDoneForChar(item, cadence, win, getActiveCharId()); }
 
-        function computeRoutineStats(win) {
+        function computeRoutineStats(win, charId) {
+          var cid = charId || getActiveCharId();
           var routines = COLLECTIBLES.routines || { weekly: [], devourer: [], dailyRares: [] };
-          var wkDone = 0; routines.weekly.forEach(function (it) { if (isRoutineDone(it, "weekly", win)) wkDone++; });
-          var devDone = 0; routines.devourer.forEach(function (it) { if (isRoutineDone(it, "weekly", win)) devDone++; });
-          var dayDone = 0; routines.dailyRares.forEach(function (it) { if (isRoutineDone(it, "daily", win)) dayDone++; });
+          var wkDone = 0; routines.weekly.forEach(function (it) { if (isRoutineDoneForChar(it, "weekly", win, cid)) wkDone++; });
+          var devDone = 0; routines.devourer.forEach(function (it) { if (isRoutineDoneForChar(it, "weekly", win, cid)) devDone++; });
+          var dayDone = 0; routines.dailyRares.forEach(function (it) { if (isRoutineDoneForChar(it, "daily", win, cid)) dayDone++; });
           return {
             wkDone: wkDone,
             wkTotal: routines.weekly.length,
@@ -5307,9 +5709,311 @@
           return sp;
         }
 
+        function renderCharSwitcher(parentEl, win) {
+          var roster = getRosterList();
+          var activeId = getActiveCharId();
+          var wrap = document.createElement("div");
+          wrap.className = "trk-char-wrap";
+          wrap.id = "trk-char-wrap";
+
+          var bar = document.createElement("div");
+          bar.className = "trk-char-bar";
+          bar.setAttribute("role", "group");
+          bar.setAttribute("aria-label", "Active character for weekly & daily lockouts");
+
+          var lbl = document.createElement("span");
+          lbl.className = "trk-char-label";
+          lbl.textContent = "Character";
+          bar.appendChild(lbl);
+
+          roster.forEach(function (ch) {
+            var st = computeRoutineStats(win, ch.id);
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "trk-char-pill";
+            btn.setAttribute("data-char-id", ch.id);
+            btn.setAttribute("aria-pressed", ch.id === activeId ? "true" : "false");
+            btn.style.setProperty("--char-clr", getClassColor(ch.classFile));
+
+            var dot = document.createElement("span");
+            dot.className = "trk-char-dot";
+            dot.setAttribute("aria-hidden", "true");
+            btn.appendChild(dot);
+
+            var nm = document.createElement("span");
+            nm.textContent = ch.name;
+            btn.appendChild(nm);
+
+            var stat = document.createElement("span");
+            stat.className = "trk-char-stat";
+            stat.textContent = st.wkDone + "/" + st.wkTotal + " wk · " + st.dayDone + "/" + st.dayTotal + " day";
+            btn.appendChild(stat);
+
+            if (ch.manual && roster.length > 1) {
+              var del = document.createElement("span");
+              del.className = "trk-char-del";
+              del.setAttribute("role", "button");
+              del.setAttribute("aria-label", "Remove " + ch.name);
+              del.title = "Remove " + ch.name;
+              del.textContent = "×";
+              del.addEventListener("click", function (ev) {
+                ev.stopPropagation();
+                delete resetState.chars[ch.id];
+                if (resetState.activeChar === ch.id) {
+                  resetState.activeChar = Object.keys(resetState.chars)[0] || "default";
+                }
+                saveResetState();
+                renderTracker();
+              });
+              btn.appendChild(del);
+            }
+
+            btn.addEventListener("click", function () {
+              if (resetState.activeChar === ch.id) return;
+              resetState.activeChar = ch.id;
+              saveResetState();
+              renderTracker();
+            });
+            bar.appendChild(btn);
+          });
+
+          var addBtn = document.createElement("button");
+          addBtn.type = "button";
+          addBtn.className = "trk-char-add-btn";
+          addBtn.id = "trk-add-alt-btn";
+          addBtn.textContent = altFormOpen ? "Cancel" : "+ Add Alt";
+          addBtn.addEventListener("click", function () {
+            altFormOpen = !altFormOpen;
+            renderTracker();
+          });
+          bar.appendChild(addBtn);
+          wrap.appendChild(bar);
+
+          if (altFormOpen) {
+            var form = document.createElement("form");
+            form.className = "trk-alt-form";
+            form.id = "trk-alt-form";
+            var row1 = document.createElement("div");
+            row1.className = "trk-alt-form-row";
+            var inp = document.createElement("input");
+            inp.type = "text";
+            inp.id = "trk-alt-name";
+            inp.maxLength = 32;
+            inp.placeholder = "Alt name (e.g. Lyra, Valen…)";
+            inp.setAttribute("aria-label", "Alt character name");
+            var subBtn = document.createElement("button");
+            subBtn.type = "submit";
+            subBtn.className = "btn-primary";
+            subBtn.textContent = "Add Character";
+            row1.appendChild(inp);
+            row1.appendChild(subBtn);
+            form.appendChild(row1);
+
+            var clsGrid = document.createElement("div");
+            clsGrid.className = "trk-cls-grid";
+            clsGrid.setAttribute("role", "group");
+            clsGrid.setAttribute("aria-label", "WoW Class");
+            WOW_CLASSES.forEach(function (wc) {
+              var cb = document.createElement("button");
+              cb.type = "button";
+              cb.className = "trk-cls-chip";
+              cb.style.setProperty("--char-clr", wc.color);
+              cb.setAttribute("aria-pressed", altDraftClass === wc.id ? "true" : "false");
+              cb.setAttribute("data-cls", wc.id);
+              var cd = document.createElement("span");
+              cd.className = "trk-char-dot";
+              cd.setAttribute("aria-hidden", "true");
+              cb.appendChild(cd);
+              cb.appendChild(document.createTextNode(wc.label));
+              cb.addEventListener("click", function () {
+                altDraftClass = wc.id;
+                clsGrid.querySelectorAll(".trk-cls-chip").forEach(function (x) {
+                  x.setAttribute("aria-pressed", x.getAttribute("data-cls") === wc.id ? "true" : "false");
+                });
+              });
+              clsGrid.appendChild(cb);
+            });
+            form.appendChild(clsGrid);
+
+            form.addEventListener("submit", function (ev) {
+              ev.preventDefault();
+              var nm = inp.value.trim();
+              if (!nm) { inp.focus(); return; }
+              var id = "alt-" + nm.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + String(Date.now()).slice(-4);
+              resetState.chars[id] = {
+                id: id,
+                name: nm,
+                realm: "",
+                classFile: altDraftClass,
+                manual: true,
+                weekly: {},
+                daily: {}
+              };
+              resetState.activeChar = id;
+              altFormOpen = false;
+              saveResetState();
+              renderTracker();
+            });
+            wrap.appendChild(form);
+            setTimeout(function () { try { inp.focus(); } catch (e) {} }, 20);
+          }
+
+          parentEl.appendChild(wrap);
+        }
+
+        function shortRoutineLabel(it) {
+          var map = {
+            "wk-more-than-phase": "Phase Diving",
+            "wk-ecological-succession": "Oasis Cache",
+            "wk-warrant": "Warrant",
+            "wk-reshanor": "Reshanor",
+            "wk-special-assignment": "Spec. Assign.",
+            "wk-manaforge-omega": "Manaforge"
+          };
+          if (map[it.key]) return map[it.key];
+          return String(it.name || "").replace(/^"|"$/g, "").split(",")[0].split(" ")[0];
+        }
+
+        function renderAltMatrix(parentEl, win) {
+          var roster = getRosterList();
+          var activeId = getActiveCharId();
+          var routines = COLLECTIBLES.routines || { weekly: [], devourer: [], dailyRares: [] };
+          var rawList = altMatrixTab === "daily" ? routines.dailyRares : routines.weekly;
+          var cadence = altMatrixTab === "daily" ? "daily" : "weekly";
+          /* Honor Spoiler Shield in matrix columns */
+          var cols = rawList.filter(function (it) {
+            var sh = it.shield || 0;
+            if (companionCp < 0 || companionCp >= sh) return true;
+            for (var i = 0; i < roster.length; i++) {
+              if (isRoutineDoneForChar(it, cadence, win, roster[i].id)) return true;
+            }
+            return false;
+          });
+
+          var det = document.createElement("details");
+          det.className = "trk-matrix-wrap";
+          det.id = "trk-alt-matrix";
+          det.open = altMatrixOpen;
+          det.addEventListener("toggle", function () { altMatrixOpen = det.open; });
+
+          var sum = document.createElement("summary");
+          var sl = document.createElement("span");
+          sl.textContent = "▸ Alt Roster Matrix (" + roster.length + (roster.length === 1 ? " character" : " characters") + ") — click any cell to toggle";
+          var sr = document.createElement("span");
+          sr.className = "trk-matrix-note";
+          sr.textContent = "Devourer Energy-Pods are Warband-wide";
+          sum.appendChild(sl);
+          sum.appendChild(sr);
+          det.appendChild(sum);
+
+          var body = document.createElement("div");
+          body.className = "trk-matrix-body";
+
+          var tabsRow = document.createElement("div");
+          tabsRow.className = "trk-matrix-tabs";
+          var tabBtns = document.createElement("div");
+          tabBtns.className = "trk-region-switch";
+          [
+            { id: "weekly", label: "Weekly Core (" + routines.weekly.length + ")" },
+            { id: "daily", label: "Daily Rares (" + routines.dailyRares.length + ")" }
+          ].forEach(function (t) {
+            var tb = document.createElement("button");
+            tb.type = "button";
+            tb.className = "trk-region-btn";
+            tb.textContent = t.label;
+            tb.setAttribute("aria-pressed", altMatrixTab === t.id ? "true" : "false");
+            tb.addEventListener("click", function () {
+              altMatrixTab = t.id;
+              altMatrixOpen = true;
+              renderTracker();
+            });
+            tabBtns.appendChild(tb);
+          });
+          tabsRow.appendChild(tabBtns);
+          body.appendChild(tabsRow);
+
+          if (!cols.length) {
+            var lockNote = document.createElement("div");
+            lockNote.className = "trk-matrix-note";
+            lockNote.textContent = "Columns are hidden by your Spoiler Shield checkpoint.";
+            body.appendChild(lockNote);
+          } else {
+            var scroller = document.createElement("div");
+            scroller.className = "trk-matrix-scroll";
+            var tbl = document.createElement("table");
+            tbl.className = "trk-matrix-tbl";
+
+            var thead = document.createElement("thead");
+            var htr = document.createElement("tr");
+            var h0 = document.createElement("th");
+            h0.textContent = "Character";
+            htr.appendChild(h0);
+            cols.forEach(function (col) {
+              var th = document.createElement("th");
+              th.textContent = shortRoutineLabel(col);
+              th.title = col.name;
+              htr.appendChild(th);
+            });
+            thead.appendChild(htr);
+            tbl.appendChild(thead);
+
+            var tbody = document.createElement("tbody");
+            roster.forEach(function (ch) {
+              var tr = document.createElement("tr");
+              var td0 = document.createElement("td");
+              var cbtn = document.createElement("button");
+              cbtn.type = "button";
+              cbtn.className = "trk-matrix-charbtn";
+              cbtn.style.setProperty("--char-clr", getClassColor(ch.classFile));
+              var dot = document.createElement("span");
+              dot.className = "trk-char-dot";
+              dot.setAttribute("aria-hidden", "true");
+              cbtn.appendChild(dot);
+              cbtn.appendChild(document.createTextNode(ch.name + (ch.id === activeId ? " ★" : "")));
+              cbtn.addEventListener("click", function () {
+                resetState.activeChar = ch.id;
+                saveResetState();
+                renderTracker();
+              });
+              td0.appendChild(cbtn);
+              tr.appendChild(td0);
+
+              cols.forEach(function (col) {
+                var td = document.createElement("td");
+                var synced = isRoutineSyncedForChar(col, cadence, win, ch.id);
+                var done = isRoutineDoneForChar(col, cadence, win, ch.id);
+                var cell = document.createElement("button");
+                cell.type = "button";
+                cell.className = "trk-mcell" + (done ? " done" : "") + (synced ? " synced" : "");
+                cell.disabled = synced;
+                cell.textContent = synced ? "✓" : (done ? "✓" : "·");
+                cell.title = ch.name + " · " + col.name + (synced ? " (Auto-synced from WoW)" : (done ? " (Done — click to uncheck)" : " (Click to mark done)"));
+                cell.setAttribute("aria-label", ch.name + " " + col.name + (done ? " complete" : " incomplete"));
+                cell.addEventListener("click", function () {
+                  if (synced) return;
+                  setRoutineManualForChar(col, cadence, ch.id, !done);
+                  saveResetState();
+                  altMatrixOpen = true;
+                  renderTracker();
+                });
+                td.appendChild(cell);
+                tr.appendChild(td);
+              });
+              tbody.appendChild(tr);
+            });
+            tbl.appendChild(tbody);
+            scroller.appendChild(tbl);
+            body.appendChild(scroller);
+          }
+
+          det.appendChild(body);
+          parentEl.appendChild(det);
+        }
+
         function renderResetBanner(bannerEl, win, wkStats) {
           var nowMs = Date.now();
           var coins = computeUntetheredCoins();
+          var activeChar = resetState.chars[getActiveCharId()];
           bannerEl.innerHTML = "";
 
           var head = document.createElement("div");
@@ -5322,7 +6026,7 @@
           kick.textContent = "Patch 11.2 Reset Dashboard · " + (win.region === "EU" ? "EU (Wed 04:00 UTC)" : "US (Tue 15:00 UTC)");
           var h3 = document.createElement("h3");
           h3.className = "trk-reset-title";
-          h3.textContent = "K'aresh Weekly & Daily Farming";
+          h3.textContent = "K'aresh Weekly & Daily Farming" + (activeChar && getRosterList().length > 1 ? (" · " + activeChar.name) : "");
           tw.appendChild(kick);
           tw.appendChild(h3);
 
@@ -5359,8 +6063,9 @@
           clearBtn.className = "trk-bulk-btn";
           clearBtn.textContent = "Clear week & day";
           clearBtn.addEventListener("click", function () {
-            resetState.weekly = {};
-            resetState.daily = {};
+            var ch = resetState.chars[getActiveCharId()];
+            if (ch) { ch.weekly = {}; ch.daily = {}; }
+            resetState.warbandWeekly = {};
             saveResetState();
             renderTracker();
           });
@@ -5384,7 +6089,7 @@
           wkVal.textContent = "in " + formatCountdown(win.nextWeeklyMs - nowMs);
           var wkSub = document.createElement("span");
           wkSub.className = "trk-reset-stat-sub";
-          wkSub.textContent = "Core (" + wkStats.wkDone + "/" + wkStats.wkTotal + ") · Devourer pods (" + wkStats.devDone + "/" + wkStats.devTotal + ") · auto-clears on reset";
+          wkSub.textContent = "Core (" + wkStats.wkDone + "/" + wkStats.wkTotal + ") · Warband pods (" + wkStats.devDone + "/" + wkStats.devTotal + ")";
           wkCard.appendChild(wkLbl);
           wkCard.appendChild(wkVal);
           wkCard.appendChild(wkSub);
@@ -5436,15 +6141,19 @@
 
           bannerEl.appendChild(grid);
 
+          renderCharSwitcher(bannerEl, win);
+          renderAltMatrix(bannerEl, win);
+
           var raw = window.__kareshSyncedRaw;
           if (raw) {
             var note = document.createElement("div");
             var expMs = raw.exportedAt ? (raw.exportedAt * 1000) : 0;
             var isFreshWeek = !expMs || expMs >= win.lastWeeklyMs;
+            var syncedCharsN = raw.characters ? Object.keys(raw.characters).length : 0;
             note.className = "trk-reset-sync-note " + (isFreshWeek ? "fresh" : "stale");
             note.id = "trk-reset-sync-note";
             note.textContent = isFreshWeek
-              ? "✓ Loaded KareshSync.lua is from this reset week — completed weekly chores auto-sync automatically."
+              ? ("✓ Loaded KareshSync.lua is from this reset week" + (syncedCharsN > 1 ? (" (" + syncedCharsN + " characters synced)") : "") + " — completed weekly chores auto-sync automatically.")
               : "Loaded KareshSync.lua predates this week's reset — run /kareshsync in-game for live weekly auto-sync.";
             bannerEl.appendChild(note);
           }
@@ -5477,6 +6186,7 @@
 
           var resetWin = getResetWindow(resetState.region, Date.now());
           ensureResetRollover(resetWin);
+          syncRosterFromExport();
           var wkStats = computeRoutineStats(resetWin);
 
           var stats = computeStats();
@@ -6874,7 +7584,7 @@
               var cadence = cfg.cadence;
               var iconKey = cfg.iconKey || (cadence === "daily" ? "daily" : "weekly");
               var rMeta = BUCKET_META[iconKey] || BUCKET_META.weekly;
-              var storeMap = cadence === "daily" ? resetState.daily : resetState.weekly;
+              var activeCharId = getActiveCharId();
               var doneN = 0;
               var syncedN = 0;
               var lockedCount = 0;
@@ -6883,8 +7593,8 @@
               var rows = [];
 
               list.forEach(function (it) {
-                var synced = isRoutineSynced(it, cadence, resetWin);
-                var done = isRoutineDone(it, cadence, resetWin);
+                var synced = isRoutineSyncedForChar(it, cadence, resetWin, activeCharId);
+                var done = isRoutineDoneForChar(it, cadence, resetWin, activeCharId);
                 if (done) doneN++;
                 if (synced) syncedN++;
 
@@ -6907,12 +7617,13 @@
                     bucket: "",
                     iconKey: iconKey,
                     isRoutine: true,
-                    isDone: function () { return isRoutineDone(it, cadence, resetWin); },
-                    isSynced: function () { return isRoutineSynced(it, cadence, resetWin); },
+                    isDone: function () { return isRoutineDoneForChar(it, cadence, resetWin, getActiveCharId()); },
+                    isSynced: function () { return isRoutineSyncedForChar(it, cadence, resetWin, getActiveCharId()); },
                     toggle: function () {
-                      if (isRoutineSynced(it, cadence, resetWin)) return;
-                      if (storeMap[it.key]) delete storeMap[it.key];
-                      else storeMap[it.key] = true;
+                      var cid = getActiveCharId();
+                      if (isRoutineSyncedForChar(it, cadence, resetWin, cid)) return;
+                      var cur = isRoutineDoneForChar(it, cadence, resetWin, cid);
+                      setRoutineManualForChar(it, cadence, cid, !cur);
                       saveResetState();
                       renderTracker();
                     }
@@ -6942,8 +7653,7 @@
                 cb.disabled = synced;
                 cb.setAttribute("aria-label", "Mark " + it.name + " complete");
                 cb.addEventListener("change", function () {
-                  if (cb.checked) storeMap[it.key] = true;
-                  else delete storeMap[it.key];
+                  setRoutineManualForChar(it, cadence, activeCharId, cb.checked);
                   saveResetState();
                   renderTracker();
                 });
@@ -7069,9 +7779,9 @@
               }
 
               var unlockedList = list.filter(function (it) {
-                return !(companionCp >= 0 && companionCp < (it.shield || 0) && !isRoutineDone(it, cadence, resetWin));
+                return !(companionCp >= 0 && companionCp < (it.shield || 0) && !isRoutineDoneForChar(it, cadence, resetWin, activeCharId));
               });
-              var unlockedAllDone = unlockedList.length > 0 && unlockedList.every(function (it) { return isRoutineDone(it, cadence, resetWin); });
+              var unlockedAllDone = unlockedList.length > 0 && unlockedList.every(function (it) { return isRoutineDoneForChar(it, cadence, resetWin, activeCharId); });
               var noteTxt = syncedN > 0
                 ? (syncedN + " auto-synced from current-reset WoW export" + (cfg.noteSuffix ? " · " + cfg.noteSuffix : ""))
                 : cfg.note;
@@ -7080,8 +7790,7 @@
                 label: unlockedAllDone ? "Clear manual checks" : "Mark unlocked complete",
                 onClick: function () {
                   unlockedList.forEach(function (it) {
-                    if (unlockedAllDone) delete storeMap[it.key];
-                    else storeMap[it.key] = true;
+                    setRoutineManualForChar(it, cadence, activeCharId, !unlockedAllDone);
                   });
                   saveResetState();
                   renderTracker();
@@ -7177,9 +7886,9 @@
             }
             if (includeRout && COLLECTIBLES.routines) {
               [
-                { list: COLLECTIBLES.routines.weekly, cadence: "weekly", iconKey: "weekly", store: resetState.weekly },
-                { list: COLLECTIBLES.routines.devourer, cadence: "weekly", iconKey: "devourer", store: resetState.weekly },
-                { list: COLLECTIBLES.routines.dailyRares, cadence: "daily", iconKey: "daily", store: resetState.daily }
+                { list: COLLECTIBLES.routines.weekly, cadence: "weekly", iconKey: "weekly" },
+                { list: COLLECTIBLES.routines.devourer, cadence: "weekly", iconKey: "devourer" },
+                { list: COLLECTIBLES.routines.dailyRares, cadence: "daily", iconKey: "daily" }
               ].forEach(function (rg) {
                 (rg.list || []).forEach(function (it) {
                   if (!it.way) return;
@@ -7199,7 +7908,6 @@
                     bucket: "",
                     cadence: rg.cadence,
                     iconKey: rg.iconKey,
-                    store: rg.store,
                     item: it,
                     coords: coords,
                     zone: classifyRouteZone(it, coords),
@@ -7283,6 +7991,7 @@
                 fBar.appendChild(fb);
               });
               bannerEl.appendChild(fBar);
+              renderCharSwitcher(bannerEl, resetWin);
             }
 
             /* Render Geographically Ordered Zone Accordions */
@@ -7313,9 +8022,10 @@
                       isSynced: function () { return isRout ? isRoutineSynced(it, st.cadence, resetWin) : isColSynced(st.bucket, it); },
                       toggle: function () {
                         if (isRout) {
-                          if (isRoutineSynced(it, st.cadence, resetWin)) return;
-                          if (st.store[it.key]) delete st.store[it.key];
-                          else st.store[it.key] = true;
+                          var cid = getActiveCharId();
+                          if (isRoutineSyncedForChar(it, st.cadence, resetWin, cid)) return;
+                          var cur = isRoutineDoneForChar(it, st.cadence, resetWin, cid);
+                          setRoutineManualForChar(it, st.cadence, cid, !cur);
                           saveResetState();
                         } else {
                           if (isColSynced(st.bucket, it)) return;
@@ -7351,7 +8061,7 @@
                   cb.setAttribute("aria-label", "Mark " + it.name + " done");
                   cb.addEventListener("change", function () {
                     if (isRout) {
-                      st.store[it.key] = true;
+                      setRoutineManualForChar(it, st.cadence, getActiveCharId(), true);
                       saveResetState();
                     } else {
                       trkState[st.bucket][it.key] = true;
@@ -7526,9 +8236,9 @@
 
           if (COLLECTIBLES.routines) {
             [
-              { list: COLLECTIBLES.routines.weekly, cadence: "weekly", iconKey: "weekly", store: resetState.weekly },
-              { list: COLLECTIBLES.routines.devourer, cadence: "weekly", iconKey: "devourer", store: resetState.weekly },
-              { list: COLLECTIBLES.routines.dailyRares, cadence: "daily", iconKey: "daily", store: resetState.daily }
+              { list: COLLECTIBLES.routines.weekly, cadence: "weekly", iconKey: "weekly" },
+              { list: COLLECTIBLES.routines.devourer, cadence: "weekly", iconKey: "devourer" },
+              { list: COLLECTIBLES.routines.dailyRares, cadence: "daily", iconKey: "daily" }
             ].forEach(function (rg) {
               (rg.list || []).forEach(function (it) {
                 var done = isRoutineDone(it, rg.cadence, resetWin);
@@ -7552,9 +8262,10 @@
                         isDone: function () { return isRoutineDone(it, rg.cadence, resetWin); },
                         isSynced: function () { return isRoutineSynced(it, rg.cadence, resetWin); },
                         toggle: function () {
-                          if (isRoutineSynced(it, rg.cadence, resetWin)) return;
-                          if (rg.store[it.key]) delete rg.store[it.key];
-                          else rg.store[it.key] = true;
+                          var cid = getActiveCharId();
+                          if (isRoutineSyncedForChar(it, rg.cadence, resetWin, cid)) return;
+                          var cur = isRoutineDoneForChar(it, rg.cadence, resetWin, cid);
+                          setRoutineManualForChar(it, rg.cadence, cid, !cur);
                           saveResetState();
                           renderTracker(true);
                         }
