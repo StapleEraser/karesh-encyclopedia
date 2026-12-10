@@ -1274,28 +1274,48 @@
 
       .trk-row {
         display: flex;
-        align-items: flex-start;
-        gap: .7rem;
-        padding: .62rem .78rem;
-        border-radius: 10px;
+        align-items: center;
+        gap: .75rem;
+        padding: .72rem .88rem;
+        border-radius: 12px;
         background: var(--bg-sink);
         border: 1px solid var(--line);
-        transition: border-color .14s ease, opacity .14s ease, background .14s ease;
+        transition: border-color .15s ease, opacity .15s ease, background .15s ease, transform .15s ease;
       }
-      .trk-row:hover { border-color: var(--line-strong); }
+      .trk-row.clickable { cursor: pointer; }
+      .trk-row:hover { border-color: var(--line-strong); background: var(--bg-raise-hover); }
+      .trk-row.clickable:hover { border-color: color-mix(in srgb, var(--gold) 42%, var(--line-strong)); }
       .trk-row.done { opacity: .72; border-color: color-mix(in srgb, var(--good) 28%, var(--line)); }
       .trk-row.is-next { border-color: color-mix(in srgb, var(--gold) 55%, transparent); background: linear-gradient(90deg, var(--gold-soft), var(--bg-sink) 65%); }
       .trk-check {
         flex: none;
         width: 1.25rem;
         height: 1.25rem;
-        margin-top: .18rem;
         accent-color: var(--gold);
         cursor: pointer;
       }
+      .trk-icon {
+        flex: none;
+        width: 2.3rem;
+        height: 2.3rem;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--gold-soft);
+        color: var(--gold);
+        border: 1px solid color-mix(in srgb, var(--gold) 24%, transparent);
+        transition: background .15s ease, color .15s ease, border-color .15s ease;
+      }
+      .trk-icon svg { width: 1.15rem; height: 1.15rem; }
+      .trk-icon.t-teal { background: var(--arcane-soft); color: var(--arcane); border-color: color-mix(in srgb, var(--arcane) 26%, transparent); }
+      .trk-icon.t-rose { background: var(--danger-soft); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 26%, transparent); }
+      .trk-icon.t-amber { background: var(--sand-soft); color: var(--sand); border-color: color-mix(in srgb, var(--sand) 26%, transparent); }
+      .trk-row.done .trk-icon { background: var(--good-soft); color: var(--good); border-color: color-mix(in srgb, var(--good) 32%, transparent); }
       .trk-row-main { flex: 1 1 auto; min-width: 0; }
       .trk-row-top { display: flex; flex-wrap: wrap; align-items: center; gap: .32rem .48rem; }
-      .trk-row-title { font-weight: 600; font-size: .94rem; color: var(--ink); line-height: 1.35; overflow-wrap: break-word; }
+      .trk-row-title { font-weight: 600; font-size: .96rem; color: var(--ink); line-height: 1.32; overflow-wrap: break-word; }
+      .trk-row.clickable:hover .trk-row-title { color: var(--gold); }
       .trk-row.done .trk-row-title { text-decoration: line-through; text-decoration-color: var(--ink-faint); color: var(--ink-soft); }
       .trk-id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .72rem; color: var(--ink-faint); background: var(--bg-raise); border: 1px solid var(--line); border-radius: 6px; padding: .06rem .38rem; }
       .trk-badge { font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: .1rem .54rem; border: 1px solid transparent; }
@@ -1303,13 +1323,84 @@
       .trk-badge.next { background: var(--gold-soft); color: var(--gold); border-color: color-mix(in srgb, var(--gold) 36%, transparent); }
       .trk-badge.reward { background: var(--arcane-soft); color: var(--arcane); border-color: color-mix(in srgb, var(--arcane) 28%, transparent); text-transform: none; letter-spacing: .01em; font-weight: 600; }
       .trk-badge.phase { background: var(--sand-soft); color: var(--sand); border-color: color-mix(in srgb, var(--sand) 30%, transparent); }
+      .trk-meta-pills { margin-top: .28rem; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .45rem; font-size: .78rem; }
+      .trk-src-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: .25rem;
+        font-size: .73rem;
+        font-weight: 600;
+        padding: .08rem .52rem;
+        border-radius: 6px;
+        background: var(--bg-raise);
+        color: var(--ink-soft);
+        border: 1px solid var(--line);
+      }
+      .trk-src-chip.s-quest { background: var(--gold-soft); color: var(--gold); border-color: color-mix(in srgb, var(--gold) 26%, transparent); }
+      .trk-src-chip.s-vendor { background: var(--arcane-soft); color: var(--arcane); border-color: color-mix(in srgb, var(--arcane) 26%, transparent); }
+      .trk-src-chip.s-drop { background: var(--danger-soft); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 26%, transparent); }
+      .trk-src-chip.s-event { background: var(--sand-soft); color: var(--sand); border-color: color-mix(in srgb, var(--sand) 26%, transparent); }
+      .trk-src-chip.s-ach { background: var(--good-soft); color: var(--good); border-color: color-mix(in srgb, var(--good) 26%, transparent); }
+      .trk-loc-chip { display: inline-flex; align-items: center; gap: .25rem; color: var(--ink-faint); font-size: .79rem; }
+      .trk-loc-chip svg { width: .82rem; height: .82rem; flex: none; opacity: .75; }
       .trk-row-sub { margin-top: .22rem; font-size: .82rem; color: var(--ink-faint); display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .45rem; line-height: 1.45; }
-      .trk-row-how { margin-top: .24rem; font-size: .83rem; color: var(--ink-soft); line-height: 1.48; }
-      .trk-open-btn, .trk-way-btn { font-size: .78rem; font-weight: 600; color: var(--arcane); background: var(--arcane-soft); border: 1px solid color-mix(in srgb, var(--arcane) 28%, transparent); border-radius: 999px; padding: .26rem .75rem; min-height: 2.2rem; cursor: pointer; flex: none; white-space: nowrap; transition: border-color .14s ease, background .14s ease, color .14s ease; }
+      .trk-row-how { margin-top: .26rem; font-size: .84rem; color: var(--ink-soft); line-height: 1.46; }
+      .trk-row-actions { display: flex; align-items: center; gap: .38rem; flex: none; margin-left: .25rem; }
+      .trk-open-btn, .trk-way-btn, .trk-wh-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .28rem;
+        font-size: .76rem;
+        font-weight: 600;
+        border-radius: 999px;
+        padding: .28rem .72rem;
+        min-height: 2.2rem;
+        cursor: pointer;
+        flex: none;
+        white-space: nowrap;
+        text-decoration: none;
+        transition: border-color .14s ease, background .14s ease, color .14s ease;
+      }
+      .trk-open-btn, .trk-way-btn { color: var(--arcane); background: var(--arcane-soft); border: 1px solid color-mix(in srgb, var(--arcane) 28%, transparent); }
       .trk-open-btn:hover, .trk-way-btn:hover { border-color: var(--arcane); color: var(--ink); }
       .trk-way-btn { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .74rem; }
+      .trk-way-btn svg, .trk-wh-link svg { width: .82rem; height: .82rem; flex: none; }
       .trk-way-btn.copied { color: var(--good); border-color: color-mix(in srgb, var(--good) 50%, transparent); background: var(--good-soft); }
+      .trk-wh-link { color: var(--ink-soft); background: var(--bg-raise); border: 1px solid var(--line); }
+      .trk-wh-link:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+      .trk-row-chev { color: var(--ink-faint); font-size: 1rem; line-height: 1; padding-left: .12rem; transition: transform .14s ease, color .14s ease; }
+      .trk-row.clickable:hover .trk-row-chev { color: var(--gold); transform: translateX(2px); }
       .trk-lock-row { display: flex; align-items: center; gap: .55rem; padding: .7rem .85rem; border: 1px dashed color-mix(in srgb, var(--danger) 50%, transparent); border-radius: 10px; background: var(--danger-soft); color: var(--danger); font-size: .86rem; font-weight: 600; }
+
+      /* Collectible Detail Drawer (#col-sheet) */
+      .col-sheet-head { display: flex; align-items: flex-start; gap: .85rem; margin-bottom: .9rem; padding-right: 2.6rem; }
+      .col-sheet-head .trk-icon { width: 2.85rem; height: 2.85rem; border-radius: 12px; }
+      .col-sheet-head .trk-icon svg { width: 1.45rem; height: 1.45rem; }
+      .col-sheet-badges { display: flex; flex-wrap: wrap; align-items: center; gap: .38rem; margin-bottom: .28rem; }
+      .col-sheet-title { margin: 0; font-size: clamp(1.3rem, 2.6vw, 1.65rem); line-height: 1.2; color: var(--ink); }
+      .col-sheet-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin: 1rem 0 1.15rem; }
+      .col-sheet-actions .btn-primary, .col-sheet-actions .btn-secondary { display: inline-flex; align-items: center; gap: .42rem; min-height: 2.5rem; padding: .5rem .95rem; text-decoration: none; white-space: nowrap; }
+      .col-sheet-actions svg { width: .92rem; height: .92rem; flex: none; }
+      .col-sheet-way-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .65rem;
+        background: var(--bg-sink);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: .62rem .85rem;
+        margin-bottom: 1rem;
+      }
+      .col-sheet-way-box code { background: transparent; border: 0; padding: 0; color: var(--arcane); font-size: .84rem; word-break: break-all; }
+      .col-sheet-grid { display: grid; gap: .75rem; grid-template-columns: 1fr 1fr; margin-bottom: 1rem; }
+      .col-sheet-cell { background: var(--bg-sink); border: 1px solid var(--line); border-radius: 10px; padding: .7rem .85rem; }
+      .col-sheet-cell-label { display: block; font-size: .68rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: .22rem; }
+      .col-sheet-cell-val { font-size: .88rem; color: var(--ink); font-weight: 500; line-height: 1.4; }
+      .col-sheet-guide { background: var(--bg-sink); border: 1px solid var(--line); border-radius: 10px; padding: .85rem 1rem; margin-bottom: 1rem; }
+      .col-sheet-guide p { margin: 0; font-family: var(--font-prose); font-size: 1.02rem; line-height: 1.68; color: var(--ink-soft); }
+      .col-sheet-ids { display: flex; flex-wrap: wrap; gap: .42rem; margin-top: .35rem; }
 
       @media (max-width: 959px) {
         .trk-hero { grid-template-columns: 1fr; padding: 1.05rem; gap: .95rem; }
@@ -1318,7 +1409,11 @@
         .trk-reset-stats { grid-template-columns: 1fr; }
         .trk-toolbar input[type="search"] { font-size: 1.0625rem; }
         .trk-check { width: 1.45rem; height: 1.45rem; }
-        .trk-open-btn, .trk-bulk-btn, .trk-way-btn, .trk-scope-btn, .trk-region-btn { min-height: 2.75rem; }
+        .trk-row { flex-wrap: wrap; align-items: flex-start; }
+        .trk-row-actions { width: 100%; justify-content: flex-end; margin-left: 0; padding-top: .35rem; border-top: 1px dashed var(--line); }
+        .trk-row-chev { display: none; }
+        .col-sheet-grid { grid-template-columns: 1fr; }
+        .trk-open-btn, .trk-bulk-btn, .trk-way-btn, .trk-wh-link, .trk-scope-btn, .trk-region-btn { min-height: 2.75rem; }
       }
       @media (max-width: 340px) {
         .trk-cats, .trk-cats.col-grid, .trk-cats.reset-grid { grid-template-columns: 1fr; }
@@ -1979,6 +2074,12 @@
       <p id="sheet-src"></p>
       <h4>Connected to</h4>
       <div class="conn-list" id="sheet-conn"></div>
+    </div>
+
+    <div class="scrim" id="col-scrim"></div>
+    <div class="sheet" id="col-sheet" role="dialog" aria-modal="true" aria-labelledby="col-sheet-title">
+      <button type="button" class="sheet-close" id="col-sheet-close" aria-label="Close collectible details">×</button>
+      <div id="col-sheet-body"></div>
     </div>
 
     <script>
@@ -4643,12 +4744,16 @@
 
         function copyTextFeedback(text, btn, idleLabel) {
           function done() {
+            if (!btn._origHtml && !btn.classList.contains("copied")) {
+              btn._origHtml = btn.innerHTML;
+            }
             btn.classList.add("copied");
             btn.textContent = "Copied ✓";
             clearTimeout(btn._copyT);
             btn._copyT = setTimeout(function () {
               btn.classList.remove("copied");
-              btn.textContent = idleLabel;
+              if (btn._origHtml) btn.innerHTML = btn._origHtml;
+              else btn.textContent = idleLabel;
             }, 1800);
           }
           if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -5597,6 +5702,19 @@
                 }
                 row.appendChild(cb);
                 row.appendChild(main);
+                if (qm.id) {
+                  var qActs = document.createElement("div");
+                  qActs.className = "trk-row-actions";
+                  var qWh = document.createElement("a");
+                  qWh.className = "trk-wh-link";
+                  qWh.href = "https://www.wowhead.com/quest=" + qm.id;
+                  qWh.target = "_blank";
+                  qWh.rel = "noopener noreferrer";
+                  qWh.title = "Open Quest #" + qm.id + " (" + qm.name + ") on Wowhead";
+                  qWh.innerHTML = '<span>Wowhead</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+                  qActs.appendChild(qWh);
+                  row.appendChild(qActs);
+                }
                 rows.push(row);
               });
               var allDone = doneInChap === ch.quests.length;
@@ -5863,10 +5981,300 @@
             makeGroup("cat-quiz", "Lore Quiz Mastery", zDone, QUIZ.length, trkCat === "quiz" || !!trkQuery, null, null, zRows);
           }
 
+          /* ---------- Rich Collectible Icons, Wowhead Links & Detail Drawer ---------- */
+          var PIN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+          var EXT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+          var BUCKET_META = {
+            mounts: { label: "Mount", tone: "", svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c4-1 7-4 9-9 2 3 5 4 9 3-2 4-5 7-10 8-3 .5-6 0-8-2z"/><path d="M12 8c0-2 1.5-4 4-5-1 2.5-1 4.5 0 6"/></svg>' },
+            pets: { label: "Battle Pet", tone: "t-teal", svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="9.5" r="2"/><circle cx="16.5" cy="9.5" r="2"/><circle cx="12" cy="6.5" r="2"/><path d="M7 16.5c0-2.8 2.2-5 5-5s5 2.2 5 5c0 1.7-1.4 2.5-3 2.5h-4c-1.6 0-3-.8-3-2.5z"/></svg>' },
+            toys: { label: "Toy", tone: "t-amber", svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.2L19.5 10l-4.2 3.4 1.3 5.4L12 16l-4.6 2.8 1.3-5.4L4.5 10l5.3-1.8z"/></svg>' },
+            cosmetics: { label: "Cosmetic / Ensemble", tone: "t-rose", svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l3 6-9 12L3 9l3-6z"/><path d="M3 9h18M9 3l-1 6 4 12 4-12-1-6"/></svg>' },
+            achievements: { label: "Achievement", tone: "", svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v5a6 6 0 0 1-12 0V4z"/><path d="M6 6H3v2a3 3 0 0 0 3 3M18 6h3v2a3 3 0 0 1-3 3"/><path d="M12 15v5M8 20h8"/></svg>' },
+            rares: { label: "K'aresh Rare", tone: "t-teal", svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9 12 2"/></svg>' },
+            treasures: { label: "Treasure", tone: "", svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 12h18M8 8V6a4 4 0 0 1 8 0v2"/><circle cx="12" cy="15" r="1"/></svg>' },
+            loreObjects: { label: "Lore Object", tone: "", svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' },
+            prowlers: { label: "Purrkin (/pet)", tone: "t-amber", svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10V4l4 3h6l4-3v6a7 7 0 0 1-14 0z"/><circle cx="9.5" cy="12" r="1"/><circle cx="14.5" cy="12" r="1"/><path d="M10.5 15.2c.8.6 2.2.6 3 0"/></svg>' },
+            glyphs: { label: "Skyriding Glyph", tone: "t-teal", svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C12 4 7 9 4 20c5-1 9-3 12-6 2.5-2.5 4-6 4-10z"/><path d="M4 20l9-9"/></svg>' },
+            weekly: { label: "Weekly Routine", tone: "", svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>' },
+            devourer: { label: "Devourer Pod Boss", tone: "t-rose", svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/></svg>' },
+            daily: { label: "Daily Rare Farm", tone: "t-teal", svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9 12 2"/></svg>' }
+          };
+
+          function getSourceTone(txt) {
+            var s = String(txt || "").toLowerCase();
+            if (!s) return "";
+            if (s.indexOf("vendor") !== -1 || s.indexOf("renown") !== -1 || s.indexOf("coin") !== -1) return "s-vendor";
+            if (s.indexOf("quest") !== -1 || s.indexOf("treasure") !== -1 || s.indexOf("lore") !== -1) return "s-quest";
+            if (s.indexOf("drop") !== -1 || s.indexOf("rare") !== -1 || s.indexOf("raid") !== -1 || s.indexOf("boss") !== -1 || s.indexOf("mythic") !== -1) return "s-drop";
+            if (s.indexOf("ach") !== -1 || s.indexOf("meta") !== -1 || s.indexOf("glyph") !== -1) return "s-ach";
+            if (s.indexOf("event") !== -1 || s.indexOf("phase") !== -1 || s.indexOf("oasis") !== -1 || s.indexOf("delve") !== -1 || s.indexOf("weekly") !== -1 || s.indexOf("daily") !== -1) return "s-event";
+            return "";
+          }
+
+          function getWowheadLinks(it, bucket) {
+            var links = [];
+            var base = "https://www.wowhead.com/";
+            if (it.itemId) links.push({ label: "Item #" + it.itemId, url: base + "item=" + it.itemId, primary: true });
+            if (it.achId && (bucket === "achievements" || bucket === "glyphs")) {
+              links.unshift({ label: "Achievement #" + it.achId, url: base + "achievement=" + it.achId, primary: true });
+            } else if (it.achId) {
+              links.push({ label: "Achievement #" + it.achId, url: base + "achievement=" + it.achId });
+            }
+            if (it.npcId) links.push({ label: "NPC #" + it.npcId, url: base + "npc=" + it.npcId, primary: !it.itemId });
+            if (it.questId) links.push({ label: "Quest #" + it.questId, url: base + "quest=" + it.questId, primary: !it.itemId && !it.npcId });
+            if (it.questIds && it.questIds.length) {
+              it.questIds.slice(0, 3).forEach(function (qid, idx) {
+                links.push({ label: "Quest #" + qid, url: base + "quest=" + qid, primary: idx === 0 && !it.itemId });
+              });
+            }
+            return links;
+          }
+
+          function findRelatedCodex(it) {
+            var txt = [it.name, it.source, it.group, it.layer, it.cadence, it.where, it.how, it.reward].filter(Boolean).join(" ").toLowerCase();
+            var pairs = [
+              ["tazavesh", "tazavesh"],
+              ["ve'nari", "venari"],
+              ["k'aresh trust", "venari"],
+              ["reshii", "reshii"],
+              ["phase diving", "untethered"],
+              ["untethered", "untethered"],
+              ["shad'anis", "untethered"],
+              ["manaforge", "manaforge"],
+              ["dimensius", "dimensius"],
+              ["eco-dome", "ecodomes"],
+              ["oasis", "ecodomes"],
+              ["soul-scribe", "soulscribe"],
+              ["shadowguard", "shadowguard"],
+              ["salhadaar", "salhadaar"],
+              ["xal'atath", "xalatath"],
+              ["alleria", "alleria"],
+              ["locus-walker", "locus"]
+            ];
+            var found = [];
+            var seen = {};
+            pairs.forEach(function (pair) {
+              var cid = pair[1];
+              if (seen[cid] || !byId[cid] || entryGated(cid)) return;
+              if (txt.indexOf(pair[0]) !== -1) {
+                seen[cid] = true;
+                found.push(cid);
+              }
+            });
+            if (found.length === 0 && byId["karesh"] && !entryGated("karesh")) found.push("karesh");
+            return found.slice(0, 4);
+          }
+
+          var colScrim = document.getElementById("col-scrim");
+          var colSheet = document.getElementById("col-sheet");
+          var colSheetBody = document.getElementById("col-sheet-body");
+          var colSheetClose = document.getElementById("col-sheet-close");
+          var colLastFocus = null;
+          function closeColSheet() {
+            if (!colSheet || !colSheet.classList.contains("open")) return;
+            colSheet.classList.remove("open");
+            if (colScrim) colScrim.classList.remove("open");
+            document.body.classList.remove("sheet-open");
+            if (colLastFocus && typeof colLastFocus.focus === "function") {
+              try { colLastFocus.focus(); } catch (e) {}
+            }
+          }
+          if (colScrim && !colScrim.__bound) {
+            colScrim.__bound = true;
+            colScrim.addEventListener("click", closeColSheet);
+          }
+          if (colSheetClose && !colSheetClose.__bound) {
+            colSheetClose.__bound = true;
+            colSheetClose.addEventListener("click", closeColSheet);
+          }
+          if (!window.__kareshColEscBound) {
+            window.__kareshColEscBound = true;
+            document.addEventListener("keydown", function (ev) {
+              if (ev.key === "Escape") closeColSheet();
+            });
+          }
+
+          function openCollectibleSheet(opts) {
+            if (!colSheet || !colSheetBody) return;
+            var it = opts.item;
+            var meta = BUCKET_META[opts.iconKey] || BUCKET_META.mounts;
+            var done = opts.isDone();
+            var synced = opts.isSynced();
+            var isRout = !!opts.isRoutine;
+            var whLinks = getWowheadLinks(it, opts.bucket || "");
+            var primaryWh = whLinks.length ? whLinks[0] : null;
+            colLastFocus = document.activeElement;
+
+            colSheetBody.innerHTML = "";
+
+            /* Header */
+            var head = document.createElement("div");
+            head.className = "col-sheet-head";
+            var ico = document.createElement("span");
+            ico.className = "trk-icon" + (meta.tone ? (" " + meta.tone) : "");
+            ico.setAttribute("aria-hidden", "true");
+            ico.innerHTML = meta.svg;
+            var hMain = document.createElement("div");
+            hMain.style.minWidth = "0";
+            var badges = document.createElement("div");
+            badges.className = "col-sheet-badges";
+            var catTag = document.createElement("span");
+            catTag.className = "trk-src-chip " + (isRout ? "s-event" : "s-quest");
+            catTag.textContent = meta.label;
+            badges.appendChild(catTag);
+            var stBadge = document.createElement("span");
+            stBadge.className = "trk-badge " + (synced ? "synced" : (done ? "synced" : "next"));
+            stBadge.textContent = synced
+              ? "✓ Synced from WoW"
+              : (done ? (isRout ? "✓ Done this reset" : "✓ Collected") : (isRout ? "Open this reset" : "Not collected yet"));
+            badges.appendChild(stBadge);
+            if (it.reward) {
+              var rw = document.createElement("span");
+              rw.className = "trk-badge reward";
+              rw.textContent = it.reward;
+              badges.appendChild(rw);
+            }
+            var title = document.createElement("h3");
+            title.className = "col-sheet-title";
+            title.id = "col-sheet-title";
+            title.textContent = it.name;
+            hMain.appendChild(badges);
+            hMain.appendChild(title);
+            head.appendChild(ico);
+            head.appendChild(hMain);
+            colSheetBody.appendChild(head);
+
+            /* Action bar */
+            var acts = document.createElement("div");
+            acts.className = "col-sheet-actions";
+            var togBtn = document.createElement("button");
+            togBtn.type = "button";
+            togBtn.className = done ? "btn-secondary" : "btn-primary";
+            togBtn.disabled = synced;
+            togBtn.textContent = synced
+              ? "Auto-synced from WoW ✓"
+              : (done ? (isRout ? "Mark not done" : "Mark not collected") : (isRout ? "Mark done ✓" : "Mark collected ✓"));
+            togBtn.addEventListener("click", function () {
+              opts.toggle();
+              openCollectibleSheet(opts);
+            });
+            acts.appendChild(togBtn);
+
+            if (primaryWh) {
+              var whBtn = document.createElement("a");
+              whBtn.className = "btn-secondary";
+              whBtn.href = primaryWh.url;
+              whBtn.target = "_blank";
+              whBtn.rel = "noopener noreferrer";
+              whBtn.innerHTML = "View on Wowhead " + EXT_SVG;
+              acts.appendChild(whBtn);
+            }
+            colSheetBody.appendChild(acts);
+
+            /* TomTom /way copy box */
+            if (it.way) {
+              var wBox = document.createElement("div");
+              wBox.className = "col-sheet-way-box";
+              var wCode = document.createElement("code");
+              wCode.textContent = it.way;
+              var wCopy = document.createElement("button");
+              wCopy.type = "button";
+              wCopy.className = "trk-way-btn";
+              wCopy.innerHTML = PIN_SVG + "<span>Copy /way</span>";
+              wCopy.addEventListener("click", function () { copyTextFeedback(it.way, wCopy, "Copy /way"); });
+              wBox.appendChild(wCode);
+              wBox.appendChild(wCopy);
+              colSheetBody.appendChild(wBox);
+            }
+
+            /* Source + Location grid */
+            var srcVal = it.source || it.group || it.layer || it.cadence || "";
+            if (srcVal || it.where) {
+              var g2 = document.createElement("div");
+              g2.className = "col-sheet-grid";
+              if (srcVal) {
+                var c1 = document.createElement("div");
+                c1.className = "col-sheet-cell";
+                c1.innerHTML = '<span class="col-sheet-cell-label">' + (isRout ? "Cadence" : "Source") + '</span><span class="col-sheet-cell-val"></span>';
+                c1.querySelector(".col-sheet-cell-val").textContent = srcVal;
+                g2.appendChild(c1);
+              }
+              if (it.where) {
+                var c2 = document.createElement("div");
+                c2.className = "col-sheet-cell";
+                c2.innerHTML = '<span class="col-sheet-cell-label">Location</span><span class="col-sheet-cell-val"></span>';
+                c2.querySelector(".col-sheet-cell-val").textContent = it.where;
+                g2.appendChild(c2);
+              }
+              colSheetBody.appendChild(g2);
+            }
+
+            /* How to earn it */
+            if (it.how) {
+              var gh = document.createElement("h4");
+              gh.textContent = isRout ? "How to complete" : "How to earn it";
+              colSheetBody.appendChild(gh);
+              var gbox = document.createElement("div");
+              gbox.className = "col-sheet-guide";
+              var gp = document.createElement("p");
+              gp.textContent = it.how;
+              gbox.appendChild(gp);
+              colSheetBody.appendChild(gbox);
+            }
+
+            /* Verified WoW IDs */
+            if (whLinks.length) {
+              var ih = document.createElement("h4");
+              ih.textContent = "Verified WoW Database Links";
+              colSheetBody.appendChild(ih);
+              var idWrap = document.createElement("div");
+              idWrap.className = "col-sheet-ids";
+              whLinks.forEach(function (lk) {
+                var a = document.createElement("a");
+                a.className = "trk-wh-link";
+                a.href = lk.url;
+                a.target = "_blank";
+                a.rel = "noopener noreferrer";
+                a.innerHTML = lk.label + " " + EXT_SVG;
+                idWrap.appendChild(a);
+              });
+              colSheetBody.appendChild(idWrap);
+            }
+
+            /* Related K'aresh Lore Codex entries */
+            var relIds = findRelatedCodex(it);
+            if (relIds.length) {
+              var rh = document.createElement("h4");
+              rh.textContent = "Related K'aresh Lore";
+              colSheetBody.appendChild(rh);
+              var rWrap = document.createElement("div");
+              rWrap.className = "conn-list";
+              relIds.forEach(function (cid) {
+                var ce = byId[cid];
+                if (!ce) return;
+                var rb = document.createElement("button");
+                rb.type = "button";
+                rb.textContent = ce.name + " →";
+                rb.addEventListener("click", function () {
+                  closeColSheet();
+                  openEntry(cid);
+                });
+                rWrap.appendChild(rb);
+              });
+              colSheetBody.appendChild(rWrap);
+            }
+
+            colSheet.classList.add("open");
+            if (colScrim) colScrim.classList.add("open");
+            document.body.classList.add("sheet-open");
+            if (colSheetClose) colSheetClose.focus();
+          }
+
           /* ---------- Phase 2: Verified Patch 11.2 Collectibles Helper ---------- */
           function renderCollectibleGroup(cfg) {
             var list = cfg.items;
             var bucket = cfg.bucket;
+            var bMeta = BUCKET_META[bucket] || BUCKET_META.mounts;
             var doneN = 0;
             var syncedN = 0;
             var lockedCount = 0;
@@ -5893,8 +6301,39 @@
                 if (hay.indexOf(trkQuery) === -1) return;
               }
 
+              var openDetail = function () {
+                openCollectibleSheet({
+                  item: it,
+                  bucket: bucket,
+                  iconKey: bucket,
+                  isDone: function () { return isColDone(bucket, it); },
+                  isSynced: function () { return isColSynced(bucket, it); },
+                  toggle: function () {
+                    if (isColSynced(bucket, it)) return;
+                    if (trkState[bucket][it.key]) delete trkState[bucket][it.key];
+                    else trkState[bucket][it.key] = true;
+                    saveTracker();
+                    renderTracker();
+                  }
+                });
+              };
+
               var row = document.createElement("div");
-              row.className = "trk-row" + (done ? " done" : "");
+              row.className = "trk-row clickable" + (done ? " done" : "");
+              row.setAttribute("role", "button");
+              row.tabIndex = 0;
+              row.setAttribute("aria-label", it.name + " — click for details, Wowhead link, and related lore");
+              row.addEventListener("click", function (ev) {
+                if (ev.target.closest("input, button, a")) return;
+                openDetail();
+              });
+              row.addEventListener("keydown", function (ev) {
+                if ((ev.key === "Enter" || ev.key === " ") && !ev.target.closest("input, button, a")) {
+                  ev.preventDefault();
+                  openDetail();
+                }
+              });
+
               var cb = document.createElement("input");
               cb.type = "checkbox";
               cb.className = "trk-check";
@@ -5908,6 +6347,11 @@
                 renderTracker();
               });
 
+              var ico = document.createElement("span");
+              ico.className = "trk-icon" + (bMeta.tone ? (" " + bMeta.tone) : "");
+              ico.setAttribute("aria-hidden", "true");
+              ico.innerHTML = bMeta.svg;
+
               var main = document.createElement("div");
               main.className = "trk-row-main";
               var top = document.createElement("div");
@@ -5916,28 +6360,6 @@
               ttl.className = "trk-row-title";
               ttl.textContent = it.name;
               top.appendChild(ttl);
-
-              if (it.achId && (bucket === "achievements" || bucket === "glyphs")) {
-                var aid = document.createElement("span");
-                aid.className = "trk-id";
-                aid.textContent = "Ach #" + it.achId;
-                top.appendChild(aid);
-              } else if (it.questId) {
-                var qid = document.createElement("span");
-                qid.className = "trk-id";
-                qid.textContent = "Q #" + it.questId;
-                top.appendChild(qid);
-              } else if (it.itemId) {
-                var iid = document.createElement("span");
-                iid.className = "trk-id";
-                iid.textContent = "Item #" + it.itemId;
-                top.appendChild(iid);
-              } else if (it.npcId) {
-                var nid = document.createElement("span");
-                nid.className = "trk-id";
-                nid.textContent = "NPC #" + it.npcId;
-                top.appendChild(nid);
-              }
 
               if (synced) {
                 var sb = document.createElement("span");
@@ -5959,12 +6381,25 @@
               }
               main.appendChild(top);
 
-              var metaParts = [it.source || it.group || it.layer, it.where].filter(Boolean);
-              if (metaParts.length) {
-                var sub = document.createElement("div");
-                sub.className = "trk-row-sub";
-                sub.textContent = metaParts.join(" · ");
-                main.appendChild(sub);
+              var srcLabel = it.source || it.group || it.layer || "";
+              if (srcLabel || it.where) {
+                var mp = document.createElement("div");
+                mp.className = "trk-meta-pills";
+                if (srcLabel) {
+                  var sc = document.createElement("span");
+                  var st = getSourceTone(srcLabel);
+                  sc.className = "trk-src-chip" + (st ? (" " + st) : "");
+                  sc.textContent = srcLabel;
+                  mp.appendChild(sc);
+                }
+                if (it.where) {
+                  var lc = document.createElement("span");
+                  lc.className = "trk-loc-chip";
+                  lc.innerHTML = PIN_SVG;
+                  lc.appendChild(document.createTextNode(it.where));
+                  mp.appendChild(lc);
+                }
+                main.appendChild(mp);
               }
               if (it.how) {
                 var hw = document.createElement("div");
@@ -5974,20 +6409,43 @@
               }
 
               row.appendChild(cb);
+              row.appendChild(ico);
               row.appendChild(main);
 
+              var acts = document.createElement("div");
+              acts.className = "trk-row-actions";
               if (it.way) {
                 var wbtn = document.createElement("button");
                 wbtn.type = "button";
                 wbtn.className = "trk-way-btn";
-                wbtn.textContent = "/way";
+                wbtn.innerHTML = PIN_SVG + "<span>/way</span>";
                 wbtn.title = it.way;
                 wbtn.setAttribute("aria-label", "Copy TomTom waypoint for " + it.name);
-                wbtn.addEventListener("click", function () {
+                wbtn.addEventListener("click", function (ev) {
+                  ev.stopPropagation();
                   copyTextFeedback(it.way, wbtn, "/way");
                 });
-                row.appendChild(wbtn);
+                acts.appendChild(wbtn);
               }
+              var whs = getWowheadLinks(it, bucket);
+              if (whs.length) {
+                var wha = document.createElement("a");
+                wha.className = "trk-wh-link";
+                wha.href = whs[0].url;
+                wha.target = "_blank";
+                wha.rel = "noopener noreferrer";
+                wha.title = "Open " + it.name + " on Wowhead (" + whs[0].label + ")";
+                wha.innerHTML = "<span>Wowhead</span>" + EXT_SVG;
+                wha.addEventListener("click", function (ev) { ev.stopPropagation(); });
+                acts.appendChild(wha);
+              }
+              var chev = document.createElement("span");
+              chev.className = "trk-row-chev";
+              chev.setAttribute("aria-hidden", "true");
+              chev.textContent = "›";
+              acts.appendChild(chev);
+              row.appendChild(acts);
+
               rows.push(row);
             });
 
@@ -6180,6 +6638,8 @@
             function renderRoutineGroup(cfg) {
               var list = cfg.items || [];
               var cadence = cfg.cadence;
+              var iconKey = cfg.iconKey || (cadence === "daily" ? "daily" : "weekly");
+              var rMeta = BUCKET_META[iconKey] || BUCKET_META.weekly;
               var storeMap = cadence === "daily" ? resetState.daily : resetState.weekly;
               var doneN = 0;
               var syncedN = 0;
@@ -6207,8 +6667,39 @@
                 var hay = [it.name, it.cadence, it.where, it.how, it.reward, it.way, qidText].filter(Boolean).join(" ").toLowerCase();
                 if (trkQuery && hay.indexOf(trkQuery) === -1) return;
 
+                var openDetail = function () {
+                  openCollectibleSheet({
+                    item: it,
+                    bucket: "",
+                    iconKey: iconKey,
+                    isRoutine: true,
+                    isDone: function () { return isRoutineDone(it, cadence, resetWin); },
+                    isSynced: function () { return isRoutineSynced(it, cadence, resetWin); },
+                    toggle: function () {
+                      if (isRoutineSynced(it, cadence, resetWin)) return;
+                      if (storeMap[it.key]) delete storeMap[it.key];
+                      else storeMap[it.key] = true;
+                      saveResetState();
+                      renderTracker();
+                    }
+                  });
+                };
+
                 var row = document.createElement("div");
-                row.className = "trk-row" + (done ? " done" : "");
+                row.className = "trk-row clickable" + (done ? " done" : "");
+                row.setAttribute("role", "button");
+                row.tabIndex = 0;
+                row.setAttribute("aria-label", it.name + " — click for details, Wowhead link, and related lore");
+                row.addEventListener("click", function (ev) {
+                  if (ev.target.closest("input, button, a")) return;
+                  openDetail();
+                });
+                row.addEventListener("keydown", function (ev) {
+                  if ((ev.key === "Enter" || ev.key === " ") && !ev.target.closest("input, button, a")) {
+                    ev.preventDefault();
+                    openDetail();
+                  }
+                });
 
                 var cb = document.createElement("input");
                 cb.type = "checkbox";
@@ -6223,6 +6714,11 @@
                   renderTracker();
                 });
 
+                var ico = document.createElement("span");
+                ico.className = "trk-icon" + (rMeta.tone ? (" " + rMeta.tone) : "");
+                ico.setAttribute("aria-hidden", "true");
+                ico.innerHTML = rMeta.svg;
+
                 var main = document.createElement("div");
                 main.className = "trk-row-main";
                 var top = document.createElement("div");
@@ -6235,16 +6731,8 @@
                 if (synced) {
                   var sb = document.createElement("span");
                   sb.className = "trk-badge synced";
-                  sb.textContent = "✓ SYNCED";
+                  sb.textContent = "✓ Synced";
                   top.appendChild(sb);
-                }
-                if (it.questIds && it.questIds.length) {
-                  var qid = document.createElement("span");
-                  qid.className = "trk-id";
-                  qid.textContent = it.questIds.length === 1
-                    ? ("Quest #" + it.questIds[0])
-                    : ("Quest #" + it.questIds[0] + " +" + (it.questIds.length - 1));
-                  top.appendChild(qid);
                 }
                 if (it.cadence && (it.cadence.indexOf("Phase Diving") !== -1 || it.key === "wk-more-than-phase")) {
                   var pb = document.createElement("span");
@@ -6258,13 +6746,27 @@
                   rb.textContent = it.reward;
                   top.appendChild(rb);
                 }
-
-                var sub = document.createElement("div");
-                sub.className = "trk-row-sub";
-                sub.textContent = [it.cadence, it.where].filter(Boolean).join(" · ");
-
                 main.appendChild(top);
-                main.appendChild(sub);
+
+                if (it.cadence || it.where) {
+                  var mp = document.createElement("div");
+                  mp.className = "trk-meta-pills";
+                  if (it.cadence) {
+                    var sc = document.createElement("span");
+                    var st = getSourceTone(it.cadence);
+                    sc.className = "trk-src-chip" + (st ? (" " + st) : " s-event");
+                    sc.textContent = it.cadence;
+                    mp.appendChild(sc);
+                  }
+                  if (it.where) {
+                    var lc = document.createElement("span");
+                    lc.className = "trk-loc-chip";
+                    lc.innerHTML = PIN_SVG;
+                    lc.appendChild(document.createTextNode(it.where));
+                    mp.appendChild(lc);
+                  }
+                  main.appendChild(mp);
+                }
                 if (it.how) {
                   var how = document.createElement("div");
                   how.className = "trk-row-how";
@@ -6273,17 +6775,43 @@
                 }
 
                 row.appendChild(cb);
+                row.appendChild(ico);
                 row.appendChild(main);
 
+                var acts = document.createElement("div");
+                acts.className = "trk-row-actions";
                 if (it.way) {
                   var wbtn = document.createElement("button");
                   wbtn.type = "button";
                   wbtn.className = "trk-way-btn";
-                  wbtn.textContent = "Copy /way";
+                  wbtn.innerHTML = PIN_SVG + "<span>/way</span>";
                   wbtn.title = it.way;
-                  wbtn.addEventListener("click", function () { copyTextFeedback(it.way, wbtn, "Copy /way"); });
-                  row.appendChild(wbtn);
+                  wbtn.setAttribute("aria-label", "Copy TomTom waypoint for " + it.name);
+                  wbtn.addEventListener("click", function (ev) {
+                    ev.stopPropagation();
+                    copyTextFeedback(it.way, wbtn, "/way");
+                  });
+                  acts.appendChild(wbtn);
                 }
+                var whs = getWowheadLinks(it, "");
+                if (whs.length) {
+                  var wha = document.createElement("a");
+                  wha.className = "trk-wh-link";
+                  wha.href = whs[0].url;
+                  wha.target = "_blank";
+                  wha.rel = "noopener noreferrer";
+                  wha.title = "Open " + it.name + " on Wowhead (" + whs[0].label + ")";
+                  wha.innerHTML = "<span>Wowhead</span>" + EXT_SVG;
+                  wha.addEventListener("click", function (ev) { ev.stopPropagation(); });
+                  acts.appendChild(wha);
+                }
+                var chev = document.createElement("span");
+                chev.className = "trk-row-chev";
+                chev.setAttribute("aria-hidden", "true");
+                chev.textContent = "›";
+                acts.appendChild(chev);
+                row.appendChild(acts);
+
                 rows.push(row);
               });
 
@@ -6334,6 +6862,7 @@
                 gid: "wk-core",
                 title: "Weekly Core Chores (6 · Resets " + (resetWin.region === "EU" ? "Wed 04:00 UTC" : "Tue 15:00 UTC") + ")",
                 cadence: "weekly",
+                iconKey: "weekly",
                 items: COLLECTIBLES.routines.weekly,
                 note: "5 of 6 auto-sync from a current-week KareshSync.lua export; auto-clears on weekly reset"
               });
@@ -6343,6 +6872,7 @@
                 gid: "wk-devourer",
                 title: "Weekly Devourer Attacks · 4 Energy-Pods (Translocated Gorger)",
                 cadence: "weekly",
+                iconKey: "devourer",
                 items: COLLECTIBLES.routines.devourer,
                 note: "1 Devoured Energy-Pod per boss per week Warband-wide (20 → Translocated Gorger mount)"
               });
@@ -6352,6 +6882,7 @@
                 gid: "wk-daily-rares",
                 title: "Daily Rare Drop Farm · 7 Collectible Rares (Resets Daily)",
                 cadence: "daily",
+                iconKey: "daily",
                 items: COLLECTIBLES.routines.dailyRares,
                 note: "Mounts, pets & toy drop lockouts — auto-clears daily on server reset"
               });
