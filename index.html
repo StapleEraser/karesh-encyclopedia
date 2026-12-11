@@ -572,6 +572,139 @@
       }
       .trk-lore-pill:hover { color: var(--gold); text-decoration: underline; }
 
+      /* Interactive Web of Grudges SVG Relationship Graph */
+      .grudge-graph-card {
+        background: var(--bg-raise);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--surface-sheen), var(--shadow-sm);
+        padding: 1rem 1.15rem 1.1rem;
+        margin-bottom: 1.15rem;
+      }
+      .gg-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem .9rem; margin-bottom: .7rem; }
+      .gg-kicker { font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); display: block; }
+      .gg-title { margin: .1rem 0 0; font-family: var(--font-display); font-size: 1.04rem; font-weight: 600; color: var(--ink); }
+      .gg-legend { display: flex; flex-wrap: wrap; gap: .55rem .85rem; align-items: center; font-size: .74rem; color: var(--ink-soft); }
+      .gg-leg-item { display: inline-flex; align-items: center; gap: .32rem; }
+      .gg-leg-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+      .gg-stage {
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--arcane) 9%, var(--bg-sink)), var(--bg-sink) 78%);
+        overflow: hidden;
+      }
+      [data-theme="light"] .gg-stage {
+        background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--gold) 12%, var(--bg-sink)), var(--bg-sink) 80%);
+      }
+      .gg-svg { width: 100%; height: auto; max-height: 350px; display: block; }
+      .gg-edge { fill: none; stroke-width: 1.8; opacity: .72; transition: opacity .16s ease, stroke-width .16s ease; }
+      .gg-edge.dim { opacity: .14; }
+      .gg-edge.hi { opacity: 1; stroke-width: 2.8; }
+      .gg-edge-lbl { font-size: 8.5px; fill: var(--ink-faint); text-anchor: middle; pointer-events: none; transition: opacity .16s ease; }
+      .gg-edge-lbl.dim { opacity: .15; }
+      .gg-edge-lbl.hi { fill: var(--ink); font-weight: 600; }
+      .gg-node { cursor: pointer; transition: opacity .16s ease; outline: none; }
+      .gg-node.dim { opacity: .28; }
+      .gg-node .gg-halo { fill: var(--node-clr, var(--gold)); opacity: .16; transition: opacity .16s ease, r .16s ease; }
+      .gg-node:hover .gg-halo, .gg-node:focus-visible .gg-halo, .gg-node.active .gg-halo { opacity: .34; }
+      .gg-node .gg-core { fill: var(--bg-raise); stroke: var(--node-clr, var(--gold)); stroke-width: 2; transition: fill .16s ease, stroke-width .16s ease; }
+      .gg-node.active .gg-core { fill: var(--node-clr, var(--gold)); stroke: var(--ink); stroke-width: 2.2; }
+      .gg-node .gg-init { font-family: var(--font-display); font-size: 10.5px; font-weight: 700; fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+      .gg-node.active .gg-init { fill: #0d1016; }
+      .gg-node .gg-name { font-size: 9.8px; font-weight: 600; fill: var(--ink-soft); text-anchor: middle; pointer-events: none; }
+      .gg-node.active .gg-name, .gg-node:hover .gg-name { fill: var(--gold); }
+      .gg-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem .8rem;
+        margin-top: .72rem;
+        padding: .56rem .78rem;
+        border-radius: 10px;
+        background: var(--bg-sink);
+        border: 1px solid var(--line);
+        font-size: .83rem;
+        color: var(--ink-soft);
+      }
+      .gg-bar-acts { display: flex; align-items: center; gap: .4rem; flex: none; }
+
+      /* Live K'aresh Unlock Milestones Stepper (Play Guide -> Experience in Order) */
+      .unlock-rail-card {
+        background: var(--bg-raise);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--surface-sheen), var(--shadow-sm);
+        padding: 1.05rem 1.2rem 1.15rem;
+        margin-bottom: 1.25rem;
+      }
+      .ur-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem .9rem; margin-bottom: .82rem; }
+      .ur-kicker { font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--arcane); display: block; }
+      .ur-title { margin: .1rem 0 0; font-family: var(--font-display); font-size: 1.06rem; font-weight: 600; color: var(--ink); }
+      .ur-meta { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+      .ur-count { font-size: .78rem; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
+      .ur-steps { display: grid; gap: .45rem; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); }
+      .ur-step {
+        display: flex;
+        flex-direction: column;
+        gap: .24rem;
+        padding: .62rem .74rem;
+        border-radius: 10px;
+        background: var(--bg-sink);
+        border: 1px solid var(--line);
+        transition: border-color .14s ease, background .14s ease;
+      }
+      .ur-step.is-done { border-color: color-mix(in srgb, var(--good) 32%, var(--line)); opacity: .78; }
+      .ur-step.is-next { border-color: color-mix(in srgb, var(--gold) 55%, transparent); background: linear-gradient(135deg, var(--gold-soft), var(--bg-sink) 72%); }
+      .ur-step-top { display: flex; align-items: center; gap: .42rem; }
+      .ur-num {
+        width: 1.35rem;
+        height: 1.35rem;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: .72rem;
+        font-weight: 700;
+        flex: none;
+        background: var(--bg-raise);
+        color: var(--ink-soft);
+        border: 1px solid var(--line);
+      }
+      .ur-step.is-done .ur-num { background: var(--good-soft); color: var(--good); border-color: color-mix(in srgb, var(--good) 40%, transparent); }
+      .ur-step.is-next .ur-num { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); }
+      .ur-name { font-weight: 600; font-size: .85rem; color: var(--ink); line-height: 1.25; }
+      .ur-unlocks { font-size: .75rem; color: var(--ink-faint); line-height: 1.35; }
+      .ur-step.is-next .ur-unlocks { color: var(--ink-soft); }
+
+      /* Encyclopedia Read-Progress & Quick Filter Pills */
+      .ex-mode-row { display: flex; flex-wrap: wrap; gap: .38rem; align-items: center; margin-top: .45rem; }
+      .ex-mode-btn {
+        font-size: .74rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+        background: var(--bg-sink);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: .2rem .66rem;
+        min-height: 1.95rem;
+        cursor: pointer;
+        transition: border-color .14s ease, color .14s ease, background .14s ease;
+      }
+      .ex-mode-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+      .ex-mode-btn[aria-pressed="true"] { border-color: var(--arcane); color: var(--arcane); background: var(--arcane-soft); }
+      .codex-read-tag {
+        display: inline-flex;
+        align-items: center;
+        font-size: .65rem;
+        font-weight: 700;
+        color: var(--good);
+        background: color-mix(in srgb, var(--good) 14%, transparent);
+        border-radius: 999px;
+        padding: .04rem .38rem;
+        flex: none;
+      }
+
       .chronicle-panel {
         background: var(--bg-raise);
         border: 1px solid var(--line);
@@ -2160,6 +2293,7 @@
                   <input type="search" id="ex-search" placeholder="Filter entries — “Ve'nari”, “Dark Heart”, “Consortium”…" aria-label="Search the encyclopedia" />
                 </div>
                 <div class="filters" id="ex-filters" role="group" aria-label="Filter encyclopedia by type"></div>
+                <div class="ex-mode-row" id="ex-mode-filters" role="group" aria-label="Filter encyclopedia by reading status or official art"></div>
                 <div class="ex-meta" id="ex-meta" hidden>
                   <span id="ex-status" aria-live="polite"></span>
                   <button type="button" class="ex-clear" id="ex-clear">Clear filter</button>
@@ -2332,7 +2466,7 @@
           </div>
         </div>
       </section></div>
-            <div class="subpanel" data-subpanel="lore:grudges"><section id="grudges">
+            <div class="subpanel" data-subpanel="lore:grudges"><div id="grudge-graph-wrap"></div><section id="grudges">
         <div class="sec-head"><h2>The web of grudges</h2><span class="era-note">Who owes whom — and who collected</span></div>
         <p class="lede">Every K'aresh plot is one of these lines snapping or holding. Tap either name to open their Explorer entry.</p>
         <ul class="grudges">
@@ -2403,7 +2537,7 @@
               <button type="button" class="subtab-btn" role="tab" data-sub="threads" aria-selected="false">Loose Threads</button>
               <button type="button" class="subtab-btn" role="tab" data-sub="sources" aria-selected="false">Sources</button>
             </div>
-            <div class="subpanel active" data-subpanel="guide:playorder"><section id="playorder">
+            <div class="subpanel active" data-subpanel="guide:playorder"><div id="unlock-milestones-wrap"></div><section id="playorder">
         <div class="sec-head"><h2>Experience it in order</h2><span class="era-note">The fastest route from confused to caught up</span></div>
         <p class="lede">You don't need all of this — the first three steps alone will carry you. But if you want the fall of K'aresh to actually hurt the way it's meant to in the raid finale, this is the order that builds it.</p>
         <ol class="steps">
@@ -3420,20 +3554,32 @@
       /* ---------- Timeline ---------- */
       var tlEra = "all";
       var tlFilters = document.getElementById("tl-filters");
-      ERAS.forEach(function (era) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "chip";
-        b.textContent = era.label;
-        b.setAttribute("aria-pressed", era.id === "all" ? "true" : "false");
-        b.addEventListener("click", function () {
-          tlEra = era.id;
-          tlFilters.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
-          b.setAttribute("aria-pressed", "true");
-          renderTimeline();
+      function renderTlFilters() {
+        if (!tlFilters) return;
+        tlFilters.innerHTML = "";
+        var cut = companionCp >= 0 ? companionCutoff() : TIMELINE.length;
+        ERAS.forEach(function (era) {
+          var unlockedN = 0;
+          var totalN = 0;
+          TIMELINE.forEach(function (t, ti) {
+            if (era.id !== "all" && t.era !== era.id) return;
+            totalN++;
+            if (companionCp < 0 || ti <= cut) unlockedN++;
+          });
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip";
+          b.setAttribute("data-era", era.id);
+          b.textContent = era.label + " (" + (companionCp >= 0 && unlockedN < totalN ? (unlockedN + "/" + totalN) : totalN) + ")";
+          b.setAttribute("aria-pressed", era.id === tlEra ? "true" : "false");
+          b.addEventListener("click", function () {
+            tlEra = era.id;
+            renderTimeline();
+          });
+          tlFilters.appendChild(b);
         });
-        tlFilters.appendChild(b);
-      });
+      }
+      renderTlFilters();
 
       function whoLinks(ids) {
         var div = document.createElement("div");
@@ -3451,6 +3597,7 @@
       }
 
       function renderTimeline() {
+        renderTlFilters();
         var list = document.getElementById("tl-list");
         list.innerHTML = "";
         var shown = 0;
@@ -3630,6 +3777,7 @@
 
       /* ---------- Encyclopedia (Desktop Master-Detail + Mobile Visual Cards) ---------- */
       var exKind = "all";
+      var exMode = "all";
       var exQuery = "";
       var EX_KINDS = [
         { id: "all", label: "All" },
@@ -3639,6 +3787,7 @@
         { id: "thing", label: "Artifacts" }
       ];
       var exFilters = document.getElementById("ex-filters");
+      var exModeFilters = document.getElementById("ex-mode-filters");
       var exSearchInput = document.getElementById("ex-search");
       var exMeta = document.getElementById("ex-meta");
       var exStatus = document.getElementById("ex-status");
@@ -3659,6 +3808,36 @@
         });
         exFilters.appendChild(b);
       });
+      function isEntryRead(id) {
+        return typeof window.__kareshIsCodexRead === "function" ? !!window.__kareshIsCodexRead(id) : false;
+      }
+      function renderExModeFilters() {
+        if (!exModeFilters) return;
+        exModeFilters.innerHTML = "";
+        var unreadN = 0;
+        var artN = 0;
+        ENTRIES.forEach(function (e) {
+          if (!isEntryRead(e.id)) unreadN++;
+          if (PLATES[e.id] && !entryGated(e.id)) artN++;
+        });
+        [
+          { id: "all", label: "All (" + ENTRIES.length + ")" },
+          { id: "unread", label: "Unread (" + unreadN + ")" },
+          { id: "art", label: "Official Art (" + artN + ")" }
+        ].forEach(function (m) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "ex-mode-btn";
+          b.setAttribute("data-ex-mode", m.id);
+          b.setAttribute("aria-pressed", exMode === m.id ? "true" : "false");
+          b.textContent = m.label;
+          b.addEventListener("click", function () {
+            exMode = m.id;
+            renderExplorer();
+          });
+          exModeFilters.appendChild(b);
+        });
+      }
       if (exSearchInput) {
         exSearchInput.addEventListener("input", function (ev) {
           exQuery = ev.target.value.trim().toLowerCase();
@@ -3668,6 +3847,7 @@
       if (exClear) {
         exClear.addEventListener("click", function () {
           exKind = "all";
+          exMode = "all";
           exQuery = "";
           if (exSearchInput) exSearchInput.value = "";
           exFilters.querySelectorAll(".chip").forEach(function (c, ci) {
@@ -3678,6 +3858,7 @@
       }
 
       function renderExplorer() {
+        renderExModeFilters();
         var list = document.getElementById("codex-list");
         var grid = document.getElementById("ex-grid");
         list.innerHTML = "";
@@ -3688,6 +3869,11 @@
         var selectedStillVisible = false;
         ENTRIES.forEach(function (e) {
           if (exKind !== "all" && e.kind !== exKind) return;
+          var gated = entryGated(e.id);
+          var cardPlate = PLATES[e.id];
+          var readDone = isEntryRead(e.id);
+          if (exMode === "unread" && readDone) return;
+          if (exMode === "art" && !(cardPlate && !gated)) return;
           if (exQuery) {
             var hay = (e.name + " " + e.sub + " " + e.who + " " + e.why).toLowerCase();
             if (hay.indexOf(exQuery) === -1) return;
@@ -3695,8 +3881,6 @@
           shown++;
           if (!firstVisibleId) firstVisibleId = e.id;
           if (e.id === codexSelectedId) selectedStillVisible = true;
-          var gated = entryGated(e.id);
-          var cardPlate = PLATES[e.id];
           if (!firstUnlockedPlateId && cardPlate && !gated) firstUnlockedPlateId = e.id;
 
           /* Desktop compact master-list item */
@@ -3731,6 +3915,12 @@
           var ih = document.createElement("h3");
           ih.textContent = e.name;
           itop.appendChild(ih);
+          if (readDone) {
+            var rt = document.createElement("span");
+            rt.className = "codex-read-tag";
+            rt.textContent = "✓ Read";
+            itop.appendChild(rt);
+          }
           if (gated) {
             var iat = document.createElement("span");
             iat.className = "ahead-tag";
@@ -3785,6 +3975,13 @@
           }
           var h = document.createElement("h3");
           h.textContent = e.name;
+          if (readDone) {
+            var mrt = document.createElement("span");
+            mrt.className = "codex-read-tag";
+            mrt.style.marginLeft = ".45rem";
+            mrt.textContent = "✓ Read";
+            h.appendChild(mrt);
+          }
           if (gated) {
             var at = document.createElement("span");
             at.className = "ahead-tag";
@@ -3805,7 +4002,7 @@
         });
         document.getElementById("ex-empty").hidden = shown > 0;
         if (exMeta && exStatus) {
-          var filtered = exKind !== "all" || !!exQuery;
+          var filtered = exKind !== "all" || exMode !== "all" || !!exQuery;
           exMeta.hidden = !filtered;
           if (filtered) exStatus.textContent = "Showing " + shown + " of " + ENTRIES.length + " entries";
         }
@@ -3817,6 +4014,7 @@
           selectCodexEntry(firstVisibleId);
         }
       }
+      window.__kareshRenderExplorer = renderExplorer;
       renderExplorer();
 
       /* ---------- Midnight spoiler gate ---------- */
@@ -7030,6 +7228,8 @@
           var hubWkStat = document.getElementById("hub-weekly-stat");
           if (hubWkStat) hubWkStat.textContent = wkStats.weeklyDone + "/" + wkStats.weeklyTotal + " · " + formatCountdown(resetWin.nextWeeklyMs - Date.now());
           renderHomeTonight(stats, wkStats, resetWin);
+          renderGrudgeGraph();
+          renderUnlockMilestones();
 
           var trkPanel = document.getElementById("view-tracker");
           if (!forceRender && trkPanel && !trkPanel.classList.contains("active")) {
@@ -9692,11 +9892,364 @@
 
           return { collectibles: colHits, routines: routHits, quests: questHits };
         };
+        window.__kareshIsCodexRead = isCodexDone;
+
+        /* ---------- Interactive Web of Grudges SVG Relationship Graph ---------- */
+        var ggSelected = null;
+        var GG_NODES = {
+          dimensius: { x: 460, y: 120, label: "Dimensius", init: "DI", clr: "#a78bfa" },
+          xalatath:  { x: 310, y: 78,  label: "Xal'atath", init: "XA", clr: "#f07b8f" },
+          alleria:   { x: 170, y: 72,  label: "Alleria",   init: "AL", clr: "#4fd1d9" },
+          locus:     { x: 75,  y: 135, label: "Locus-Walker", init: "LW", clr: "#4fd1d9" },
+          azir:      { x: 255, y: 165, label: "Phase-Thief Azir", init: "AZ", clr: "#e5bc67" },
+          salhadaar: { x: 445, y: 222, label: "Salhadaar", init: "SA", clr: "#a78bfa" },
+          ravel:     { x: 135, y: 235, label: "The Ravel", init: "RA", clr: "#e5bc67" },
+          karesh:    { x: 280, y: 245, label: "K'areshi",  init: "KA", clr: "#e5bc67" },
+          soulscribe:{ x: 380, y: 280, label: "Soul-Scribe", init: "SS", clr: "#4fd1d9" },
+          venari:    { x: 75,  y: 285, label: "Ve'nari",   init: "VE", clr: "#4fd1d9" },
+          brokers:   { x: 205, y: 295, label: "Brokers",   init: "BR", clr: "#f07b8f" }
+        };
+        var GG_EDGES = [
+          { from: "xalatath",   to: "dimensius", verb: "betrayed",         tone: "betrayal", shield: 6 },
+          { from: "ravel",      to: "karesh",    verb: "transformed",      tone: "void",     shield: 2 },
+          { from: "locus",      to: "alleria",   verb: "taught",           tone: "alliance", shield: 5 },
+          { from: "alleria",    to: "xalatath",  verb: "hunts",            tone: "rivalry",  shield: 9 },
+          { from: "salhadaar",  to: "dimensius", verb: "serves",           tone: "void",     shield: 5 },
+          { from: "azir",       to: "xalatath",  verb: "double-crossed",   tone: "betrayal", shield: 1 },
+          { from: "venari",     to: "brokers",   verb: "escaped",          tone: "rivalry",  shield: 0 },
+          { from: "soulscribe", to: "karesh",    verb: "gave her soul",    tone: "alliance", shield: 7 }
+        ];
+        var GG_TONE_CLR = { alliance: "#4fd1d9", rivalry: "#f07b8f", betrayal: "#e5bc67", void: "#a78bfa" };
+
+        function renderGrudgeGraph() {
+          var wrap = document.getElementById("grudge-graph-wrap");
+          if (!wrap) return;
+          var activeEdges = GG_EDGES.filter(function (ed) {
+            return !(companionCp >= 0 && companionCp < ed.shield);
+          });
+          var visibleNodeIds = {};
+          activeEdges.forEach(function (ed) { visibleNodeIds[ed.from] = true; visibleNodeIds[ed.to] = true; });
+          if (ggSelected && !visibleNodeIds[ggSelected]) ggSelected = null;
+
+          /* Filter the .grudge-row list below to match selected node */
+          var gSec = document.getElementById("grudges");
+          if (gSec) {
+            gSec.querySelectorAll(".grudge-row").forEach(function (row) {
+              if (!ggSelected) {
+                row.style.display = "";
+                return;
+              }
+              var ids = [];
+              row.querySelectorAll("[data-open]").forEach(function (b) { ids.push(b.getAttribute("data-open")); });
+              row.style.display = ids.indexOf(ggSelected) !== -1 ? "" : "none";
+            });
+          }
+
+          wrap.innerHTML = "";
+          var card = document.createElement("div");
+          card.className = "grudge-graph-card";
+          card.id = "grudge-graph-card";
+
+          var head = document.createElement("div");
+          head.className = "gg-head";
+          var hw = document.createElement("div");
+          var kick = document.createElement("span");
+          kick.className = "gg-kicker";
+          kick.textContent = "Interactive Lore Constellation · " + activeEdges.length + " Unlocked Ties";
+          var tit = document.createElement("h3");
+          tit.className = "gg-title";
+          tit.textContent = "Who Owes Whom on K'aresh";
+          hw.appendChild(kick);
+          hw.appendChild(tit);
+
+          var leg = document.createElement("div");
+          leg.className = "gg-legend";
+          [
+            { label: "Alliance / Duty", clr: GG_TONE_CLR.alliance },
+            { label: "Rivalry / Hunt",  clr: GG_TONE_CLR.rivalry },
+            { label: "Betrayal",        clr: GG_TONE_CLR.betrayal },
+            { label: "Void / Pact",     clr: GG_TONE_CLR.void }
+          ].forEach(function (lg) {
+            var sp = document.createElement("span");
+            sp.className = "gg-leg-item";
+            var dt = document.createElement("span");
+            dt.className = "gg-leg-dot";
+            dt.style.background = lg.clr;
+            sp.appendChild(dt);
+            sp.appendChild(document.createTextNode(lg.label));
+            leg.appendChild(sp);
+          });
+          head.appendChild(hw);
+          head.appendChild(leg);
+          card.appendChild(head);
+
+          var stage = document.createElement("div");
+          stage.className = "gg-stage";
+          var SVG_NS = "http://www.w3.org/2000/svg";
+          var svg = document.createElementNS(SVG_NS, "svg");
+          svg.setAttribute("class", "gg-svg");
+          svg.setAttribute("id", "grudge-graph-svg");
+          svg.setAttribute("viewBox", "0 20 530 315");
+          svg.setAttribute("role", "img");
+          svg.setAttribute("aria-label", "Interactive K'aresh character relationship graph");
+
+          var neighbors = {};
+          if (ggSelected) {
+            neighbors[ggSelected] = true;
+            activeEdges.forEach(function (ed) {
+              if (ed.from === ggSelected) neighbors[ed.to] = true;
+              if (ed.to === ggSelected) neighbors[ed.from] = true;
+            });
+          }
+
+          /* Draw edges first */
+          activeEdges.forEach(function (ed) {
+            var a = GG_NODES[ed.from];
+            var b = GG_NODES[ed.to];
+            if (!a || !b) return;
+            var isHit = ggSelected && (ed.from === ggSelected || ed.to === ggSelected);
+            var isDim = ggSelected && !isHit;
+            var line = document.createElementNS(SVG_NS, "line");
+            line.setAttribute("class", "gg-edge" + (isHit ? " hi" : (isDim ? " dim" : "")));
+            line.setAttribute("x1", a.x); line.setAttribute("y1", a.y);
+            line.setAttribute("x2", b.x); line.setAttribute("y2", b.y);
+            line.setAttribute("stroke", GG_TONE_CLR[ed.tone] || "#e5bc67");
+            if (ed.tone === "betrayal" || ed.tone === "void") line.setAttribute("stroke-dasharray", "5 4");
+            svg.appendChild(line);
+
+            var mx = (a.x + b.x) / 2;
+            var my = (a.y + b.y) / 2 - 5;
+            var lbl = document.createElementNS(SVG_NS, "text");
+            lbl.setAttribute("class", "gg-edge-lbl" + (isHit ? " hi" : (isDim ? " dim" : "")));
+            lbl.setAttribute("x", mx.toFixed(1));
+            lbl.setAttribute("y", my.toFixed(1));
+            lbl.textContent = ed.verb;
+            svg.appendChild(lbl);
+          });
+
+          /* Draw nodes */
+          Object.keys(visibleNodeIds).forEach(function (nid) {
+            var nd = GG_NODES[nid];
+            if (!nd) return;
+            var isAct = ggSelected === nid;
+            var isDim = ggSelected && !neighbors[nid];
+            var g = document.createElementNS(SVG_NS, "g");
+            g.setAttribute("class", "gg-node" + (isAct ? " active" : (isDim ? " dim" : "")));
+            g.setAttribute("data-gg-node", nid);
+            g.setAttribute("tabindex", "0");
+            g.setAttribute("role", "button");
+            g.setAttribute("aria-label", "Filter grudges for " + nd.label);
+            g.style.setProperty("--node-clr", nd.clr);
+
+            var halo = document.createElementNS(SVG_NS, "circle");
+            halo.setAttribute("class", "gg-halo");
+            halo.setAttribute("cx", nd.x); halo.setAttribute("cy", nd.y); halo.setAttribute("r", "21");
+            g.appendChild(halo);
+
+            var core = document.createElementNS(SVG_NS, "circle");
+            core.setAttribute("class", "gg-core");
+            core.setAttribute("cx", nd.x); core.setAttribute("cy", nd.y); core.setAttribute("r", "14.5");
+            g.appendChild(core);
+
+            var init = document.createElementNS(SVG_NS, "text");
+            init.setAttribute("class", "gg-init");
+            init.setAttribute("x", nd.x); init.setAttribute("y", nd.y);
+            init.textContent = nd.init;
+            g.appendChild(init);
+
+            var nm = document.createElementNS(SVG_NS, "text");
+            nm.setAttribute("class", "gg-name");
+            nm.setAttribute("x", nd.x); nm.setAttribute("y", nd.y + 25);
+            nm.textContent = nd.label;
+            g.appendChild(nm);
+
+            var toggleNode = function () {
+              ggSelected = (ggSelected === nid) ? null : nid;
+              renderGrudgeGraph();
+            };
+            g.addEventListener("click", toggleNode);
+            g.addEventListener("keydown", function (ev) {
+              if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggleNode(); }
+            });
+            svg.appendChild(g);
+          });
+
+          stage.appendChild(svg);
+          card.appendChild(stage);
+
+          var bar = document.createElement("div");
+          bar.className = "gg-bar";
+          bar.id = "grudge-graph-bar";
+          var bMsg = document.createElement("span");
+          if (ggSelected && GG_NODES[ggSelected]) {
+            var hitN = activeEdges.filter(function (ed) { return ed.from === ggSelected || ed.to === ggSelected; }).length;
+            bMsg.textContent = "Showing " + hitN + " " + (hitN === 1 ? "connection" : "connections") + " for " + GG_NODES[ggSelected].label;
+          } else {
+            bMsg.textContent = "Click any character node to highlight their ties and filter the grudge list below.";
+          }
+          bar.appendChild(bMsg);
+
+          if (ggSelected) {
+            var bActs = document.createElement("div");
+            bActs.className = "gg-bar-acts";
+            if (byId[ggSelected] && !entryGated(ggSelected)) {
+              var openBtn = document.createElement("button");
+              openBtn.type = "button";
+              openBtn.className = "ht-go-btn";
+              openBtn.id = "gg-open-dossier";
+              openBtn.textContent = "Open Dossier →";
+              openBtn.addEventListener("click", function () { openLoreBridge(ggSelected); });
+              bActs.appendChild(openBtn);
+            }
+            var clrBtn = document.createElement("button");
+            clrBtn.type = "button";
+            clrBtn.className = "trk-bulk-btn";
+            clrBtn.id = "gg-clear-node";
+            clrBtn.textContent = "Show All";
+            clrBtn.addEventListener("click", function () {
+              ggSelected = null;
+              renderGrudgeGraph();
+            });
+            bActs.appendChild(clrBtn);
+            bar.appendChild(bActs);
+          }
+          card.appendChild(bar);
+          wrap.appendChild(card);
+        }
+
+        /* ---------- Live K'aresh Unlock Milestones Stepper (Play Guide) ---------- */
+        function renderUnlockMilestones() {
+          var wrap = document.getElementById("unlock-milestones-wrap");
+          if (!wrap) return;
+          var steps = [
+            {
+              id: "ms-arrive",
+              name: "Arrive on K'aresh",
+              unlocks: "Tazavesh hub, K'aresh World Quests & K'aresh Trust",
+              done: isQuestDone(84967),
+              onJump: function () { trkScope = "story"; trkCat = "campaign"; if (typeof setActiveView === "function") setActiveView("tracker"); renderTracker(true); }
+            },
+            {
+              id: "ms-reshii",
+              name: "Forge Your Reshii Wraps",
+              unlocks: "Reshii Wraps artifact cloak & fiber upgrades",
+              done: isQuestDone(84910),
+              onJump: function () { trkScope = "story"; trkCat = "campaign"; if (typeof setActiveView === "function") setActiveView("tracker"); renderTracker(true); }
+            },
+            {
+              id: "ms-phase",
+              name: "Unlock Phase Diving",
+              unlocks: "Untethered Space, Shad'anis vendor, 13 Treasures & 5 Lore Books",
+              done: isQuestDone(84910) && (isQuestDone(86456) || isQuestDone(85037) || isQuestDone(91093)),
+              onJump: function () { trkScope = "weekly"; trkCat = "all"; if (typeof setActiveView === "function") setActiveView("tracker"); renderTracker(true); }
+            },
+            {
+              id: "ms-oasis",
+              name: "Ecological Succession",
+              unlocks: "Ve'nari's Oasis weekly pet cache (12 pets + Curious Slateback)",
+              done: isQuestDone(85460) || isQuestDone(84949),
+              onJump: function () { trkScope = "weekly"; trkCat = "all"; if (typeof setActiveView === "function") setActiveView("tracker"); renderTracker(true); }
+            },
+            {
+              id: "ms-aldani",
+              name: "Clear Eco-Dome Al'dani",
+              unlocks: "Dungeon finale & Soul-Scribe lore (#42780)",
+              done: isColKeyDone("achievements", "ach-aldani") || isBossDone("soulscribe"),
+              onJump: function () { trkScope = "story"; trkCat = "bosses"; if (typeof setActiveView === "function") setActiveView("tracker"); renderTracker(true); }
+            },
+            {
+              id: "ms-manaforge",
+              name: "Clear Manaforge Omega",
+              unlocks: "Dimensius finale, Manaforge Vandals Renown & raid mounts (#41598)",
+              done: isColKeyDone("achievements", "ach-manaforge-omega") || isBossDone("dimensius"),
+              onJump: function () { trkScope = "story"; trkCat = "bosses"; if (typeof setActiveView === "function") setActiveView("tracker"); renderTracker(true); }
+            },
+            {
+              id: "ms-midnight",
+              name: "Caught Up for Midnight",
+              unlocks: "Patch 11.2 epilogue & Midnight bridge",
+              done: isQuestDone(84949),
+              onJump: function () { trkScope = "story"; trkCat = "campaign"; if (typeof setActiveView === "function") setActiveView("tracker"); renderTracker(true); }
+            }
+          ];
+
+          var doneN = steps.filter(function (s) { return s.done; }).length;
+          var nextIdx = -1;
+          for (var i = 0; i < steps.length; i++) {
+            if (!steps[i].done) { nextIdx = i; break; }
+          }
+
+          wrap.innerHTML = "";
+          var card = document.createElement("div");
+          card.className = "unlock-rail-card";
+          card.id = "unlock-rail-card";
+
+          var head = document.createElement("div");
+          head.className = "ur-head";
+          var hw = document.createElement("div");
+          var kick = document.createElement("span");
+          kick.className = "ur-kicker";
+          kick.textContent = "Live Day 1 → Endgame Progression";
+          var tit = document.createElement("h3");
+          tit.className = "ur-title";
+          tit.textContent = "K'aresh Unlock Milestones";
+          hw.appendChild(kick);
+          hw.appendChild(tit);
+
+          var meta = document.createElement("div");
+          meta.className = "ur-meta";
+          var cnt = document.createElement("span");
+          cnt.className = "ur-count";
+          cnt.id = "unlock-rail-count";
+          cnt.textContent = doneN + " / " + steps.length + " unlocked";
+          meta.appendChild(cnt);
+          if (nextIdx >= 0) {
+            var jumpBtn = document.createElement("button");
+            jumpBtn.type = "button";
+            jumpBtn.className = "ht-go-btn";
+            jumpBtn.id = "unlock-rail-next-btn";
+            jumpBtn.textContent = "Next: " + steps[nextIdx].name + " →";
+            jumpBtn.addEventListener("click", steps[nextIdx].onJump);
+            meta.appendChild(jumpBtn);
+          }
+          head.appendChild(hw);
+          head.appendChild(meta);
+          card.appendChild(head);
+
+          var grid = document.createElement("div");
+          grid.className = "ur-steps";
+          steps.forEach(function (st, idx) {
+            var isNext = idx === nextIdx;
+            var el = document.createElement("div");
+            el.className = "ur-step" + (st.done ? " is-done" : (isNext ? " is-next" : ""));
+            el.id = st.id;
+            var top = document.createElement("div");
+            top.className = "ur-step-top";
+            var num = document.createElement("span");
+            num.className = "ur-num";
+            num.textContent = st.done ? "✓" : String(idx + 1);
+            var nm = document.createElement("span");
+            nm.className = "ur-name";
+            nm.textContent = st.name;
+            top.appendChild(num);
+            top.appendChild(nm);
+            var un = document.createElement("span");
+            un.className = "ur-unlocks";
+            un.textContent = st.unlocks;
+            el.appendChild(top);
+            el.appendChild(un);
+            grid.appendChild(el);
+          });
+          card.appendChild(grid);
+          wrap.appendChild(card);
+        }
+
         window.__kareshMarkCodexRead = function (id) {
           if (!id || trkState.codex[id]) return;
           trkState.codex[id] = true;
           saveTracker();
           renderTracker();
+          if (typeof window.__kareshRenderExplorer === "function") window.__kareshRenderExplorer();
         };
         window.__kareshMarkQuizCorrect = function (qi) {
           if (trkState.quiz[qi]) return;
@@ -9743,9 +10296,11 @@
             trkState = blankTrackerState();
             saveTracker();
             renderTracker();
+            if (typeof window.__kareshRenderExplorer === "function") window.__kareshRenderExplorer();
           });
         }
         renderTracker();
+        if (typeof window.__kareshRenderExplorer === "function") window.__kareshRenderExplorer();
 
         /* Live 60s reset countdown refresh & automatic rollover if tab stays open across reset */
         setInterval(function () {
