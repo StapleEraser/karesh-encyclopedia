@@ -705,6 +705,42 @@
         flex: none;
       }
 
+      /* Cross-Device Backup, Restore & Shareable Progress Card (#backup-sheet) */
+      .bk-head { margin-bottom: 1rem; padding-right: 2.4rem; }
+      .bk-kicker { display: block; font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--arcane); margin-bottom: .18rem; }
+      .bk-title { margin: 0; font-family: var(--font-display); font-size: clamp(1.22rem, 2.4vw, 1.5rem); color: var(--ink); }
+      .bk-sub { margin: .28rem 0 0; font-size: .86rem; color: var(--ink-soft); line-height: 1.5; }
+      .bk-sec { padding: .95rem 1rem; border-radius: 12px; background: var(--bg-sink); border: 1px solid var(--line); margin-bottom: .85rem; }
+      .bk-sec-title { margin: 0 0 .25rem; font-family: var(--font-display); font-size: .92rem; font-weight: 600; color: var(--ink); }
+      .bk-sec-desc { margin: 0 0 .68rem; font-size: .8rem; color: var(--ink-faint); line-height: 1.45; }
+      .bk-stat-grid { display: grid; gap: .48rem; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: .75rem; }
+      @media (max-width: 540px) { .bk-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      .bk-stat { padding: .55rem .65rem; border-radius: 9px; background: var(--bg-raise); border: 1px solid var(--line); display: flex; flex-direction: column; gap: .12rem; }
+      .bk-stat-lbl { font-size: .67rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
+      .bk-stat-val { font-size: .95rem; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
+      .bk-stat-val.accent { color: var(--arcane); }
+      .bk-textarea {
+        width: 100%;
+        min-height: 4.6rem;
+        padding: .58rem .72rem;
+        border-radius: 9px;
+        background: var(--bg-raise);
+        border: 1px solid var(--line-strong);
+        color: var(--ink);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: .75rem;
+        line-height: 1.45;
+        resize: vertical;
+      }
+      .bk-textarea:focus { outline: none; border-color: var(--gold); }
+      .bk-btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: .48rem; margin-top: .6rem; }
+      .bk-mode-row { display: inline-flex; align-items: center; gap: .22rem; padding: .16rem; border-radius: 999px; background: var(--bg-raise); border: 1px solid var(--line); margin-bottom: .58rem; }
+      .bk-mode-btn { font-size: .73rem; font-weight: 600; color: var(--ink-soft); background: transparent; border: 0; border-radius: 999px; padding: .22rem .66rem; min-height: 1.9rem; cursor: pointer; transition: background .14s ease, color .14s ease; }
+      .bk-mode-btn[aria-pressed="true"] { background: var(--arcane-soft); color: var(--arcane); }
+      .bk-msg { margin: .55rem 0 0; font-size: .82rem; font-weight: 600; min-height: 1.15rem; }
+      .bk-msg.ok { color: var(--good); }
+      .bk-msg.err { color: var(--danger); }
+
       .chronicle-panel {
         background: var(--bg-raise);
         border: 1px solid var(--line);
@@ -2222,6 +2258,9 @@
                   <button type="button" class="sync-reload" id="sync-reload">Reload latest auto-sync</button>
                 </div>
                 <p class="sync-result" id="sync-result" aria-live="polite"></p>
+                <div class="bk-btn-row">
+                  <button type="button" class="btn-secondary" id="sync-backup-btn">Backup / Share Progress</button>
+                </div>
               </div>
             </section>
           </div>
@@ -2272,6 +2311,7 @@
             <div class="trk-toolbar">
               <input type="search" id="trk-search" placeholder="Filter quests, mounts, pets, toys, ensembles, rares, treasures, lore books, purrkins, glyphs, weeklies, or IDs…" aria-label="Filter completion tracker" />
               <button type="button" class="trk-toggle-btn" id="trk-hide-done" aria-pressed="false">Hide completed</button>
+              <button type="button" class="trk-toggle-btn" id="trk-backup-btn">Backup / Share</button>
               <button type="button" class="trk-reset-btn" id="trk-reset">Reset manual checks</button>
             </div>
 
@@ -2691,6 +2731,12 @@
     <div class="sheet" id="col-sheet" role="dialog" aria-modal="true" aria-labelledby="col-sheet-title">
       <button type="button" class="sheet-close" id="col-sheet-close" aria-label="Close collectible details">×</button>
       <div id="col-sheet-body"></div>
+    </div>
+
+    <div class="scrim" id="backup-scrim"></div>
+    <div class="sheet" id="backup-sheet" role="dialog" aria-modal="true" aria-labelledby="backup-sheet-title">
+      <button type="button" class="sheet-close" id="backup-sheet-close" aria-label="Close backup and share">×</button>
+      <div id="backup-sheet-body"></div>
     </div>
 
     <script>
@@ -10243,6 +10289,417 @@
           card.appendChild(grid);
           wrap.appendChild(card);
         }
+
+        /* ---------- Cross-Device Backup, Restore & Shareable Progress Card ---------- */
+        var bkScrim = document.getElementById("backup-scrim");
+        var bkSheet = document.getElementById("backup-sheet");
+        var bkBody = document.getElementById("backup-sheet-body");
+        var bkClose = document.getElementById("backup-sheet-close");
+        var bkLastFocus = null;
+        var bkRestoreMode = "merge";
+
+        function buildBackupPayload() {
+          return {
+            v: 1,
+            app: "karesh-codex",
+            exportedAt: new Date().toISOString(),
+            tracker: trkState,
+            reset: resetState,
+            theme: document.documentElement.getAttribute("data-theme") || "dark"
+          };
+        }
+        function encodeSyncCode(payload) {
+          var json = JSON.stringify(payload);
+          var bytes = new TextEncoder().encode(json);
+          var bin = "";
+          for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+          return "KARESH1:" + btoa(bin);
+        }
+        function decodeSyncCode(raw) {
+          var s = String(raw || "").trim();
+          if (!s) throw new Error("Paste a KARESH1: sync code or JSON backup first.");
+          if (s.indexOf("KARESH1:") === 0) {
+            var b64 = s.slice(8).replace(/\s+/g, "");
+            var bin = atob(b64);
+            var bytes = new Uint8Array(bin.length);
+            for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            s = new TextDecoder().decode(bytes);
+          }
+          var obj = JSON.parse(s);
+          if (!obj || typeof obj !== "object" || (!obj.tracker && !obj.reset)) {
+            throw new Error("Unrecognized backup format. Expected a KARESH1: code or K'aresh Codex .json file.");
+          }
+          return obj;
+        }
+        function countTrkChecks(st) {
+          var n = 0;
+          if (!st || typeof st !== "object") return 0;
+          Object.keys(st).forEach(function (bk) {
+            if (st[bk] && typeof st[bk] === "object") n += Object.keys(st[bk]).length;
+          });
+          return n;
+        }
+        function applyBackupPayload(payload, mode) {
+          var TRK_BUCKETS = ["quests", "catchup", "bosses", "codex", "quiz", "mounts", "pets", "toys", "cosmetics", "achievements", "rares", "treasures", "loreObjects", "prowlers", "glyphs"];
+          if (payload.tracker && typeof payload.tracker === "object") {
+            if (mode === "replace") {
+              var fresh = blankTrackerState();
+              TRK_BUCKETS.forEach(function (bk) {
+                if (payload.tracker[bk] && typeof payload.tracker[bk] === "object") {
+                  Object.keys(payload.tracker[bk]).forEach(function (k) {
+                    if (payload.tracker[bk][k]) fresh[bk][k] = true;
+                  });
+                }
+              });
+              trkState = fresh;
+            } else {
+              TRK_BUCKETS.forEach(function (bk) {
+                if (!trkState[bk]) trkState[bk] = {};
+                if (payload.tracker[bk] && typeof payload.tracker[bk] === "object") {
+                  Object.keys(payload.tracker[bk]).forEach(function (k) {
+                    if (payload.tracker[bk][k]) trkState[bk][k] = true;
+                  });
+                }
+              });
+            }
+            saveTracker();
+          }
+          if (payload.reset && typeof payload.reset === "object") {
+            var rIn = payload.reset;
+            if (mode === "replace") {
+              resetState.region = rIn.region === "EU" ? "EU" : "US";
+              resetState.warbandWeekly = Object.assign({}, rIn.warbandWeekly || {});
+              resetState.chars = {};
+              if (rIn.chars && typeof rIn.chars === "object") {
+                Object.keys(rIn.chars).forEach(function (cid) {
+                  var c = rIn.chars[cid];
+                  if (c && typeof c === "object") {
+                    resetState.chars[cid] = {
+                      id: cid,
+                      name: String(c.name || cid),
+                      realm: String(c.realm || ""),
+                      classFile: String(c.classFile || "PALADIN"),
+                      manual: !!c.manual,
+                      weekly: Object.assign({}, c.weekly || {}),
+                      daily: Object.assign({}, c.daily || {})
+                    };
+                  }
+                });
+              }
+              if (rIn.activeChar && resetState.chars[rIn.activeChar]) resetState.activeChar = rIn.activeChar;
+            } else {
+              if (rIn.warbandWeekly && typeof rIn.warbandWeekly === "object") {
+                Object.keys(rIn.warbandWeekly).forEach(function (k) {
+                  if (rIn.warbandWeekly[k]) resetState.warbandWeekly[k] = true;
+                });
+              }
+              if (rIn.chars && typeof rIn.chars === "object") {
+                Object.keys(rIn.chars).forEach(function (cid) {
+                  var c = rIn.chars[cid];
+                  if (!c || typeof c !== "object") return;
+                  if (!resetState.chars[cid]) {
+                    resetState.chars[cid] = {
+                      id: cid,
+                      name: String(c.name || cid),
+                      realm: String(c.realm || ""),
+                      classFile: String(c.classFile || "PALADIN"),
+                      manual: !!c.manual,
+                      weekly: Object.assign({}, c.weekly || {}),
+                      daily: Object.assign({}, c.daily || {})
+                    };
+                  } else {
+                    Object.keys(c.weekly || {}).forEach(function (k) { if (c.weekly[k]) resetState.chars[cid].weekly[k] = true; });
+                    Object.keys(c.daily || {}).forEach(function (k) { if (c.daily[k]) resetState.chars[cid].daily[k] = true; });
+                  }
+                });
+              }
+            }
+            getActiveCharId();
+            saveResetState();
+          }
+          renderTracker(true);
+          if (typeof window.__kareshRenderExplorer === "function") window.__kareshRenderExplorer();
+          var charCount = Object.keys(resetState.chars || {}).length;
+          return (mode === "replace" ? "Replaced with " : "Merged ") + countTrkChecks(trkState) + " permanent checks & " + charCount + " character" + (charCount === 1 ? "" : "s") + " ✓";
+        }
+
+        function buildProgressSummaryText() {
+          var stats = computeStats();
+          var win = getResetWindow(resetState.region, Date.now());
+          var wk = computeRoutineStats(win);
+          var coins = computeUntetheredCoins();
+          var chars = getRosterList();
+          var lines = [
+            "✦ K'aresh Codex Progress (Patch 11.2)",
+            "Overall: " + stats.pct + "% (" + stats.done + " / " + stats.total + ")",
+            "• Story & Lore: " + stats.storyDone + " / " + stats.storyTotal,
+            "• Collectibles: " + stats.colDone + " / " + stats.colTotal,
+            "• Weekly Reset (" + win.region + "): " + wk.weeklyDone + " / " + wk.weeklyTotal + " weekly · " + wk.dayDone + " / " + wk.dayTotal + " daily rares",
+            "• Shad'anis Untethered Coins: " + (coins.need === 0 ? "All 66 done ✓" : (coins.ownedItems + "/" + coins.totalItems + " items (" + coins.need + " coins left)"))
+          ];
+          if (chars.length > 1) lines.push("• Active Roster: " + chars.length + " characters tracked");
+          return lines.join("\n");
+        }
+
+        function closeBackupSheet() {
+          if (!bkSheet || !bkSheet.classList.contains("open")) return;
+          bkSheet.classList.remove("open");
+          if (bkScrim) bkScrim.classList.remove("open");
+          document.body.classList.remove("sheet-open");
+          if (bkLastFocus && typeof bkLastFocus.focus === "function") {
+            try { bkLastFocus.focus(); } catch (e) {}
+          }
+        }
+
+        function renderBackupSheetBody() {
+          if (!bkBody) return;
+          bkBody.innerHTML = "";
+          var stats = computeStats();
+          var win = getResetWindow(resetState.region, Date.now());
+          var wk = computeRoutineStats(win);
+          var coins = computeUntetheredCoins();
+          var charCount = Object.keys(resetState.chars || {}).length;
+
+          var head = document.createElement("div");
+          head.className = "bk-head";
+          var kick = document.createElement("span");
+          kick.className = "bk-kicker";
+          kick.textContent = "Cross-Device Transfer & Share";
+          var tit = document.createElement("h3");
+          tit.className = "bk-title";
+          tit.id = "backup-sheet-title";
+          tit.textContent = "Backup, Restore & Progress Card";
+          var sub = document.createElement("p");
+          sub.className = "bk-sub";
+          sub.textContent = "Move your manual checkmarks and multi-alt roster between PC, phone, and the live web mirror — 100% private, nothing uploaded.";
+          head.appendChild(kick);
+          head.appendChild(tit);
+          head.appendChild(sub);
+          bkBody.appendChild(head);
+
+          /* Section 1: Shareable K'aresh Progress Card */
+          var s1 = document.createElement("div");
+          s1.className = "bk-sec";
+          var s1t = document.createElement("h4");
+          s1t.className = "bk-sec-title";
+          s1t.textContent = "Shareable K'aresh Progress Card";
+          var s1d = document.createElement("p");
+          s1d.className = "bk-sec-desc";
+          s1d.textContent = "Spoiler-safe snapshot of your K'aresh completion ready to paste into Discord or notes.";
+          var grid = document.createElement("div");
+          grid.className = "bk-stat-grid";
+          [
+            { l: "Overall", v: stats.pct + "% (" + stats.done + "/" + stats.total + ")", cls: "" },
+            { l: "Story & Lore", v: stats.storyDone + " / " + stats.storyTotal, cls: "accent" },
+            { l: "Collectibles", v: stats.colDone + " / " + stats.colTotal, cls: "accent" },
+            { l: "Weekly Reset", v: wk.weeklyDone + " / " + wk.weeklyTotal, cls: "" },
+            { l: "Shad'anis Coins", v: coins.need === 0 ? "Done ✓" : (coins.need + " left"), cls: "" },
+            { l: "Characters", v: String(charCount), cls: "accent" }
+          ].forEach(function (st) {
+            var box = document.createElement("div");
+            box.className = "bk-stat";
+            var bl = document.createElement("span");
+            bl.className = "bk-stat-lbl";
+            bl.textContent = st.l;
+            var bv = document.createElement("span");
+            bv.className = "bk-stat-val" + (st.cls ? (" " + st.cls) : "");
+            bv.textContent = st.v;
+            box.appendChild(bl);
+            box.appendChild(bv);
+            grid.appendChild(box);
+          });
+          var s1row = document.createElement("div");
+          s1row.className = "bk-btn-row";
+          var copySummaryBtn = document.createElement("button");
+          copySummaryBtn.type = "button";
+          copySummaryBtn.className = "btn-primary";
+          copySummaryBtn.id = "bk-copy-summary";
+          copySummaryBtn.textContent = "Copy Discord / Text Summary";
+          copySummaryBtn.addEventListener("click", function () {
+            copyTextFeedback(buildProgressSummaryText(), copySummaryBtn, "Copy Discord / Text Summary");
+          });
+          s1row.appendChild(copySummaryBtn);
+          s1.appendChild(s1t);
+          s1.appendChild(s1d);
+          s1.appendChild(grid);
+          s1.appendChild(s1row);
+          bkBody.appendChild(s1);
+
+          /* Section 2: Export Backup (Sync Code + JSON Download) */
+          var s2 = document.createElement("div");
+          s2.className = "bk-sec";
+          var s2t = document.createElement("h4");
+          s2t.className = "bk-sec-title";
+          s2t.textContent = "Export Progress to Another Device";
+          var s2d = document.createElement("p");
+          s2d.className = "bk-sec-desc";
+          s2d.textContent = "Copy a compact KARESH1: sync code to message yourself, or download a timestamped .json backup file.";
+          var s2row = document.createElement("div");
+          s2row.className = "bk-btn-row";
+          var copyCodeBtn = document.createElement("button");
+          copyCodeBtn.type = "button";
+          copyCodeBtn.className = "btn-primary";
+          copyCodeBtn.id = "bk-copy-code";
+          copyCodeBtn.textContent = "Copy Sync Code";
+          copyCodeBtn.addEventListener("click", function () {
+            var code = encodeSyncCode(buildBackupPayload());
+            copyTextFeedback(code, copyCodeBtn, "Copy Sync Code");
+          });
+          var dlBtn = document.createElement("button");
+          dlBtn.type = "button";
+          dlBtn.className = "btn-secondary";
+          dlBtn.id = "bk-download-json";
+          dlBtn.textContent = "Download .json Backup";
+          dlBtn.addEventListener("click", function () {
+            var blob = new Blob([JSON.stringify(buildBackupPayload(), null, 2)], { type: "application/json" });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement("a");
+            a.href = url;
+            a.download = "karesh-codex-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          });
+          s2row.appendChild(copyCodeBtn);
+          s2row.appendChild(dlBtn);
+          s2.appendChild(s2t);
+          s2.appendChild(s2d);
+          s2.appendChild(s2row);
+          bkBody.appendChild(s2);
+
+          /* Section 3: Restore / Import Backup (Merge vs Replace) */
+          var s3 = document.createElement("div");
+          s3.className = "bk-sec";
+          var s3t = document.createElement("h4");
+          s3t.className = "bk-sec-title";
+          s3t.textContent = "Restore from Sync Code or .json File";
+          var s3d = document.createElement("p");
+          s3d.className = "bk-sec-desc";
+          s3d.textContent = "Smart Merge combines checkmarks and alts from both devices so nothing is lost. Switch to Replace for an exact overwrite.";
+
+          var mRow = document.createElement("div");
+          mRow.className = "bk-mode-row";
+          mRow.setAttribute("role", "group");
+          mRow.setAttribute("aria-label", "Restore mode");
+          [
+            { id: "merge", label: "Smart Merge (Recommended)" },
+            { id: "replace", label: "Replace Instead" }
+          ].forEach(function (m) {
+            var mb = document.createElement("button");
+            mb.type = "button";
+            mb.className = "bk-mode-btn";
+            mb.setAttribute("data-bk-mode", m.id);
+            mb.setAttribute("aria-pressed", bkRestoreMode === m.id ? "true" : "false");
+            mb.textContent = m.label;
+            mb.addEventListener("click", function () {
+              bkRestoreMode = m.id;
+              mRow.querySelectorAll(".bk-mode-btn").forEach(function (x) {
+                x.setAttribute("aria-pressed", x.getAttribute("data-bk-mode") === bkRestoreMode ? "true" : "false");
+              });
+            });
+            mRow.appendChild(mb);
+          });
+
+          var ta = document.createElement("textarea");
+          ta.className = "bk-textarea";
+          ta.id = "bk-paste-input";
+          ta.placeholder = "Paste KARESH1:... sync code or raw .json backup here";
+          ta.setAttribute("aria-label", "Paste sync code or JSON backup");
+
+          var msg = document.createElement("p");
+          msg.className = "bk-msg";
+          msg.id = "bk-status-msg";
+          msg.setAttribute("aria-live", "polite");
+
+          var s3row = document.createElement("div");
+          s3row.className = "bk-btn-row";
+          var restBtn = document.createElement("button");
+          restBtn.type = "button";
+          restBtn.className = "btn-primary";
+          restBtn.id = "bk-restore-btn";
+          restBtn.textContent = "Restore Backup";
+          restBtn.addEventListener("click", function () {
+            try {
+              var parsed = decodeSyncCode(ta.value);
+              var summary = applyBackupPayload(parsed, bkRestoreMode);
+              renderBackupSheetBody();
+              var newMsg = document.getElementById("bk-status-msg");
+              if (newMsg) { newMsg.className = "bk-msg ok"; newMsg.textContent = summary; }
+            } catch (err) {
+              msg.className = "bk-msg err";
+              msg.textContent = err && err.message ? err.message : "Could not read backup code.";
+            }
+          });
+
+          var fileLbl = document.createElement("label");
+          fileLbl.className = "btn-secondary";
+          fileLbl.style.cursor = "pointer";
+          fileLbl.textContent = "Import .json File";
+          var fileIn = document.createElement("input");
+          fileIn.type = "file";
+          fileIn.id = "bk-file-input";
+          fileIn.accept = ".json,.txt";
+          fileIn.style.display = "none";
+          fileIn.addEventListener("change", function () {
+            var f = fileIn.files && fileIn.files[0];
+            if (!f) return;
+            var rd = new FileReader();
+            rd.onload = function () {
+              try {
+                var parsed = decodeSyncCode(rd.result);
+                var summary = applyBackupPayload(parsed, bkRestoreMode);
+                renderBackupSheetBody();
+                var newMsg = document.getElementById("bk-status-msg");
+                if (newMsg) { newMsg.className = "bk-msg ok"; newMsg.textContent = summary; }
+              } catch (err) {
+                msg.className = "bk-msg err";
+                msg.textContent = err && err.message ? err.message : "Invalid backup file.";
+              }
+            };
+            rd.readAsText(f);
+          });
+          fileLbl.appendChild(fileIn);
+
+          s3row.appendChild(restBtn);
+          s3row.appendChild(fileLbl);
+          s3.appendChild(s3t);
+          s3.appendChild(s3d);
+          s3.appendChild(mRow);
+          s3.appendChild(ta);
+          s3.appendChild(s3row);
+          s3.appendChild(msg);
+          bkBody.appendChild(s3);
+        }
+
+        function openBackupSheet() {
+          if (!bkSheet) return;
+          bkLastFocus = document.activeElement;
+          renderBackupSheetBody();
+          bkSheet.classList.add("open");
+          if (bkScrim) bkScrim.classList.add("open");
+          document.body.classList.add("sheet-open");
+          if (bkClose) bkClose.focus();
+        }
+
+        if (bkScrim && !bkScrim.__bound) {
+          bkScrim.__bound = true;
+          bkScrim.addEventListener("click", closeBackupSheet);
+        }
+        if (bkClose && !bkClose.__bound) {
+          bkClose.__bound = true;
+          bkClose.addEventListener("click", closeBackupSheet);
+        }
+        if (!window.__kareshBkEscBound) {
+          window.__kareshBkEscBound = true;
+          document.addEventListener("keydown", function (ev) {
+            if (ev.key === "Escape") closeBackupSheet();
+          });
+        }
+        var trkBkBtn = document.getElementById("trk-backup-btn");
+        if (trkBkBtn) trkBkBtn.addEventListener("click", openBackupSheet);
+        var syncBkBtn = document.getElementById("sync-backup-btn");
+        if (syncBkBtn) syncBkBtn.addEventListener("click", openBackupSheet);
 
         window.__kareshMarkCodexRead = function (id) {
           if (!id || trkState.codex[id]) return;
