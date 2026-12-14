@@ -741,6 +741,59 @@
       .bk-msg.ok { color: var(--good); }
       .bk-msg.err { color: var(--danger); }
 
+      /* Lore Quiz Live Mastery Banner, Filters & Codex Links */
+      .quiz-banner {
+        background: var(--bg-raise);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--surface-sheen), var(--shadow-sm);
+        padding: 1rem 1.15rem 1.05rem;
+        margin-bottom: 1.05rem;
+      }
+      .qb-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin-bottom: .72rem; }
+      .qb-stats { display: flex; flex-wrap: wrap; align-items: center; gap: .48rem .9rem; }
+      .qb-stat { display: inline-flex; align-items: baseline; gap: .32rem; font-size: .82rem; color: var(--ink-soft); }
+      .qb-stat strong { font-size: .96rem; color: var(--gold); font-variant-numeric: tabular-nums; }
+      .qb-stat.accent strong { color: var(--arcane); }
+      .qb-stat.good strong { color: var(--good); }
+      .qb-bar { height: 5px; border-radius: 999px; background: var(--bg-sink); overflow: hidden; margin-bottom: .78rem; }
+      .qb-bar > span { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--good)); transition: width .22s ease; }
+      .qb-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem .8rem; }
+      .qb-filters { display: flex; flex-wrap: wrap; gap: .36rem; align-items: center; }
+      .qb-fbtn {
+        font-size: .75rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+        background: var(--bg-sink);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: .22rem .68rem;
+        min-height: 2rem;
+        cursor: pointer;
+        transition: border-color .14s ease, color .14s ease, background .14s ease;
+      }
+      .qb-fbtn:hover { border-color: var(--line-strong); color: var(--ink); }
+      .qb-fbtn[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+      .qb-acts { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+      .quiz-lore-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: .25rem;
+        margin-top: .45rem;
+        font-size: .78rem;
+        font-weight: 600;
+        color: var(--arcane);
+        background: color-mix(in srgb, var(--arcane) 10%, transparent);
+        border: 1px solid color-mix(in srgb, var(--arcane) 26%, transparent);
+        border-radius: 8px;
+        padding: .22rem .62rem;
+        min-height: 1.9rem;
+        cursor: pointer;
+        transition: border-color .14s ease, background .14s ease, color .14s ease;
+      }
+      .quiz-lore-btn:hover { border-color: var(--arcane); color: var(--ink); background: var(--arcane-soft); }
+      .quiz-empty-filter { margin: .75rem 0; font-size: .88rem; color: var(--ink-faint); text-align: center; padding: 1.2rem; border-radius: 10px; background: var(--bg-sink); border: 1px dashed var(--line); }
+
       .chronicle-panel {
         background: var(--bg-raise);
         border: 1px solid var(--line);
@@ -4075,10 +4128,76 @@
       /* ---------- Quiz ---------- */
       var quizBox = document.getElementById("quiz-box");
       var QUIZ_SHIELD = [0, 0, 1, 1, 6, 2, 7, 4, 0, 0, 1, 5];
+      var QUIZ_LORE = ["karesh", "protectorate", "dimensius", "brokers", "xalatath", "ravel", "ecodomes", "wastelanders", "alleria", "haramad", "darkheart", "salhadaar"];
       var answered = {};
+      var quizFilter = "all";
+      var quizStreak = 0;
+
+      /* Top Live Mastery & Score Banner */
+      var qBanner = document.createElement("div");
+      qBanner.className = "quiz-banner";
+      qBanner.id = "quiz-banner";
+      var qbTop = document.createElement("div");
+      qbTop.className = "qb-top";
+      var qbStats = document.createElement("div");
+      qbStats.className = "qb-stats";
+
+      var qScoreWrap = document.createElement("span");
+      qScoreWrap.className = "qb-stat";
+      qScoreWrap.innerHTML = 'Score: <strong id="quiz-score-num">0 / 0</strong>';
+      var qStreakWrap = document.createElement("span");
+      qStreakWrap.className = "qb-stat accent";
+      qStreakWrap.innerHTML = 'Streak: <strong id="quiz-streak-num">0</strong>';
+      var qMastWrap = document.createElement("span");
+      qMastWrap.className = "qb-stat good";
+      qMastWrap.innerHTML = 'Mastered: <strong id="quiz-mastery-num">0 / 12</strong>';
+      qbStats.appendChild(qScoreWrap);
+      qbStats.appendChild(qStreakWrap);
+      qbStats.appendChild(qMastWrap);
+
+      var qbActs = document.createElement("div");
+      qbActs.className = "qb-acts";
+      var retryMissedBtn = document.createElement("button");
+      retryMissedBtn.type = "button";
+      retryMissedBtn.className = "trk-bulk-btn";
+      retryMissedBtn.id = "quiz-retry-missed";
+      retryMissedBtn.textContent = "Retry Missed Only";
+      retryMissedBtn.disabled = true;
+      qbActs.appendChild(retryMissedBtn);
+
+      qbTop.appendChild(qbStats);
+      qbTop.appendChild(qbActs);
+      qBanner.appendChild(qbTop);
+
+      var qbBar = document.createElement("div");
+      qbBar.className = "qb-bar";
+      var qbFill = document.createElement("span");
+      qbFill.id = "quiz-bar-fill";
+      qbBar.appendChild(qbFill);
+      qBanner.appendChild(qbBar);
+
+      var qbCtrl = document.createElement("div");
+      qbCtrl.className = "qb-controls";
+      var qbFilters = document.createElement("div");
+      qbFilters.className = "qb-filters";
+      qbFilters.id = "quiz-filters";
+      qbFilters.setAttribute("role", "group");
+      qbFilters.setAttribute("aria-label", "Filter quiz questions");
+      qbCtrl.appendChild(qbFilters);
+      qBanner.appendChild(qbCtrl);
+      quizBox.appendChild(qBanner);
+
+      var quizEmptyFilter = document.createElement("p");
+      quizEmptyFilter.className = "quiz-empty-filter";
+      quizEmptyFilter.id = "quiz-empty-filter";
+      quizEmptyFilter.hidden = true;
+      quizEmptyFilter.textContent = "No questions match this filter right now.";
+
+      var qFieldsets = [];
       QUIZ.forEach(function (item, qi) {
         var fs = document.createElement("fieldset");
         fs.setAttribute("data-shield", String(QUIZ_SHIELD[qi]));
+        fs.setAttribute("data-qi", String(qi));
         var lg = document.createElement("legend");
         lg.textContent = (qi + 1) + ". " + item.q;
         fs.appendChild(lg);
@@ -4089,14 +4208,16 @@
           input.name = "q" + qi;
           input.addEventListener("change", function () {
             if (answered[qi]) return;
-            answered[qi] = true;
+            var isRight = (oi === item.right);
+            answered[qi] = { chosen: oi, right: isRight };
+            quizStreak = isRight ? (quizStreak + 1) : 0;
             fs.classList.add("answered");
             fs.querySelectorAll("label").forEach(function (l, li2) {
               if (li2 === item.right) l.classList.add("right");
               else if (li2 === oi) l.classList.add("wrong");
               l.querySelector("input").disabled = true;
             });
-            if (oi === item.right && typeof window.__kareshMarkQuizCorrect === "function") {
+            if (isRight && typeof window.__kareshMarkQuizCorrect === "function") {
               window.__kareshMarkQuizCorrect(qi);
             }
             updateScore();
@@ -4119,9 +4240,26 @@
           qline.appendChild(document.createTextNode("Source: " + qSrc[1]));
           why.appendChild(qline);
         }
+        var loreId = QUIZ_LORE[qi];
+        if (loreId && byId[loreId]) {
+          var lWrap = document.createElement("div");
+          var lBtn = document.createElement("button");
+          lBtn.type = "button";
+          lBtn.className = "quiz-lore-btn";
+          lBtn.setAttribute("data-quiz-lore", loreId);
+          lBtn.textContent = "Read more: " + byId[loreId].name.split(",")[0] + " →";
+          lBtn.addEventListener("click", function () {
+            if (!entryGated(loreId)) openEntry(loreId);
+          });
+          lWrap.appendChild(lBtn);
+          why.appendChild(lWrap);
+        }
         fs.appendChild(why);
+        qFieldsets.push(fs);
         quizBox.appendChild(fs);
       });
+      quizBox.appendChild(quizEmptyFilter);
+
       var actions = document.createElement("div");
       actions.className = "quiz-actions";
       var scoreEl = document.createElement("span");
@@ -4131,37 +4269,106 @@
       resetBtn.type = "button";
       resetBtn.className = "btn ghost";
       resetBtn.textContent = "Reset quiz";
+      function resetQuestion(fs, qi) {
+        delete answered[qi];
+        fs.classList.remove("answered");
+        var locked = fs.classList.contains("is-locked");
+        fs.querySelectorAll("label").forEach(function (l) {
+          l.classList.remove("right", "wrong");
+          var inp = l.querySelector("input");
+          inp.disabled = locked;
+          inp.checked = false;
+        });
+      }
       resetBtn.addEventListener("click", function () {
         answered = {};
-        quizBox.querySelectorAll("fieldset").forEach(function (fs) {
-          fs.classList.remove("answered");
-          var locked = fs.classList.contains("is-locked");
-          fs.querySelectorAll("label").forEach(function (l) {
-            l.classList.remove("right", "wrong");
-            var inp = l.querySelector("input");
-            inp.disabled = locked;
-            inp.checked = false;
-          });
+        quizStreak = 0;
+        quizFilter = "all";
+        qFieldsets.forEach(function (fs, qi) { resetQuestion(fs, qi); });
+        updateScore();
+      });
+      retryMissedBtn.addEventListener("click", function () {
+        var resetCount = 0;
+        qFieldsets.forEach(function (fs, qi) {
+          if (answered[qi] && !answered[qi].right) {
+            resetQuestion(fs, qi);
+            resetCount++;
+          }
         });
-        scoreEl.textContent = "Answer a question to start.";
+        if (resetCount > 0) {
+          quizFilter = "unanswered";
+          updateScore();
+        }
       });
       actions.appendChild(scoreEl);
       actions.appendChild(resetBtn);
       quizBox.appendChild(actions);
 
+      function applyQuizFilter() {
+        var shown = 0;
+        qFieldsets.forEach(function (fs, qi) {
+          var locked = fs.classList.contains("is-locked");
+          var ans = answered[qi];
+          var show = true;
+          if (quizFilter === "unanswered") show = !locked && !ans;
+          else if (quizFilter === "missed") show = !locked && !!(ans && !ans.right);
+          fs.style.display = show ? "" : "none";
+          if (show) shown++;
+          var lBtn = fs.querySelector(".quiz-lore-btn");
+          if (lBtn) {
+            var lid = lBtn.getAttribute("data-quiz-lore");
+            lBtn.style.display = (lid && !entryGated(lid)) ? "" : "none";
+          }
+        });
+        quizEmptyFilter.hidden = shown > 0;
+      }
+
       function updateScore() {
         var unlocked = 0;
         var total = 0;
         var right = 0;
-        quizBox.querySelectorAll("fieldset").forEach(function (fs, qi) {
+        var missed = 0;
+        var unanswered = 0;
+        qFieldsets.forEach(function (fs, qi) {
           if (fs.classList.contains("is-locked")) return;
           unlocked++;
-          if (!answered[qi]) return;
+          var ans = answered[qi];
+          if (!ans) { unanswered++; return; }
           total++;
-          var checked = fs.querySelector("input:checked");
-          var labels = fs.querySelectorAll("label");
-          labels.forEach(function (l, li2) { if (l.contains(checked) && li2 === QUIZ[qi].right) right++; });
+          if (ans.right) right++;
+          else missed++;
         });
+        var scNum = document.getElementById("quiz-score-num");
+        var stNum = document.getElementById("quiz-streak-num");
+        var msNum = document.getElementById("quiz-mastery-num");
+        var bf = document.getElementById("quiz-bar-fill");
+        if (scNum) scNum.textContent = right + " / " + total;
+        if (stNum) stNum.textContent = String(quizStreak);
+        if (msNum) msNum.textContent = right + " / " + unlocked;
+        if (bf) bf.style.width = (unlocked ? Math.round((right / unlocked) * 100) : 0) + "%";
+        retryMissedBtn.disabled = missed === 0;
+        retryMissedBtn.textContent = missed > 0 ? ("Retry Missed (" + missed + ")") : "Retry Missed Only";
+
+        qbFilters.innerHTML = "";
+        [
+          { id: "all", label: "All (" + QUIZ.length + ")" },
+          { id: "unanswered", label: "Unanswered (" + unanswered + ")" },
+          { id: "missed", label: "Missed (" + missed + ")" }
+        ].forEach(function (f) {
+          var fb = document.createElement("button");
+          fb.type = "button";
+          fb.className = "qb-fbtn";
+          fb.setAttribute("data-quiz-filter", f.id);
+          fb.setAttribute("aria-pressed", quizFilter === f.id ? "true" : "false");
+          fb.textContent = f.label;
+          fb.addEventListener("click", function () {
+            quizFilter = f.id;
+            updateScore();
+          });
+          qbFilters.appendChild(fb);
+        });
+        applyQuizFilter();
+
         if (total === 0) {
           scoreEl.textContent = "Answer a question to start.";
         } else if (total === unlocked) {
@@ -4174,6 +4381,7 @@
           scoreEl.textContent = "Score so far: " + right + " / " + total + " answered";
         }
       }
+      updateScore();
     </script>
     <script>
       /* ---------- Name buttons & Chronicle Quick Actions ---------- */
