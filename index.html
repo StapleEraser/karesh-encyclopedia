@@ -933,6 +933,87 @@
       .sync-reload:hover { border-color: var(--gold); }
       .sync-result { margin: .7rem 0 0; color: var(--ink-soft); font-size: .84rem; line-height: 1.55; }
       .sync-result:empty { margin: 0; }
+      .sync-steps {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: .45rem;
+        margin: 0 0 .75rem;
+      }
+      .sync-step {
+        background: var(--bg-sink);
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: .48rem .58rem;
+        display: flex;
+        flex-direction: column;
+        gap: .16rem;
+      }
+      .sync-step-num {
+        font-size: .66rem;
+        font-weight: 700;
+        letter-spacing: .07em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .sync-step-txt { font-size: .78rem; color: var(--ink); font-weight: 600; line-height: 1.3; }
+      .sync-path-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem;
+        background: var(--bg-sink);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: .34rem .55rem;
+        margin-bottom: .72rem;
+      }
+      .sync-path-code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: .72rem;
+        color: var(--ink-faint);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        min-width: 0;
+      }
+      .sync-path-copy {
+        flex: 0 0 auto;
+        font-size: .72rem;
+        font-weight: 600;
+        color: var(--arcane);
+        background: transparent;
+        border: 1px solid color-mix(in srgb, var(--arcane) 36%, var(--line));
+        border-radius: 6px;
+        padding: .18rem .52rem;
+        cursor: pointer;
+      }
+      .sync-path-copy:hover { background: var(--arcane-soft); border-color: var(--arcane); }
+      .sync-diag {
+        margin-top: .68rem;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: var(--bg-sink);
+        padding: .62rem .8rem;
+        display: flex;
+        flex-direction: column;
+        gap: .3rem;
+        font-size: .8rem;
+        line-height: 1.45;
+      }
+      .sync-diag[hidden] { display: none; }
+      .sync-diag.fresh { border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); background: color-mix(in srgb, var(--ok) 8%, var(--bg-sink)); }
+      .sync-diag.stale { border-color: color-mix(in srgb, var(--gold) 50%, var(--line)); background: color-mix(in srgb, var(--gold) 9%, var(--bg-sink)); }
+      .sync-diag.warn  { border-color: color-mix(in srgb, var(--danger) 55%, var(--line)); background: color-mix(in srgb, var(--danger) 10%, var(--bg-sink)); }
+      .sync-diag.demo  { border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); background: color-mix(in srgb, var(--gold) 12%, var(--bg-sink)); }
+      .sync-diag-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem; font-weight: 700; color: var(--ink); }
+      .sync-diag-badge { font-size: .7rem; font-weight: 700; padding: .1rem .48rem; border-radius: 999px; }
+      .sync-diag.fresh .sync-diag-badge { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }
+      .sync-diag.stale .sync-diag-badge, .sync-diag.demo .sync-diag-badge { background: var(--gold-soft); color: var(--gold); }
+      .sync-diag.warn .sync-diag-badge { background: var(--danger-soft); color: var(--danger); }
+      .sync-diag-meta { color: var(--ink-soft); }
+      @media (max-width: 640px) {
+        .sync-steps { grid-template-columns: 1fr; }
+      }
 
       /* ================= ENCYCLOPEDIA MASTER-DETAIL CODEX (VIEW 2) ================= */
       .codex-workspace {
@@ -2549,16 +2630,27 @@
               <div class="deck-card" aria-labelledby="sync-title">
                 <h3 id="sync-title">Sync my playthrough</h3>
                 <p class="deck-sub">Have a <code>KareshSync.lua</code> export from WoW? Drop it here (or tap to pick the file) to sync your checkpoint and Chronicle — or pick any checkpoint above manually. Everything is read in this tab only; nothing is uploaded.</p>
+                <div class="sync-steps" id="sync-steps" aria-label="3-step KareshSync setup">
+                  <div class="sync-step"><span class="sync-step-num">Step 1</span><span class="sync-step-txt">Install KareshSync v7</span></div>
+                  <div class="sync-step"><span class="sync-step-num">Step 2</span><span class="sync-step-txt">/reload or Log Out</span></div>
+                  <div class="sync-step"><span class="sync-step-num">Step 3</span><span class="sync-step-txt">Drop KareshSync.lua</span></div>
+                </div>
+                <div class="sync-path-row">
+                  <code class="sync-path-code" id="sync-path-code">_retail_\WTF\Account\&lt;Account&gt;\SavedVariables\KareshSync.lua</code>
+                  <button type="button" class="sync-path-copy" id="sync-path-copy">Copy path</button>
+                </div>
                 <label class="sync-drop" id="sync-drop">
                   <strong>Drop KareshSync.lua here</strong>
-                  <span>or tap to pick the file</span>
+                  <span>or tap to pick the file (text-only, stays in your browser)</span>
                   <input type="file" id="sync-file" accept=".lua,.txt" aria-label="Pick your KareshSync export file" />
                 </label>
                 <div class="sync-actions" id="sync-actions" hidden>
                   <button type="button" class="sync-reload" id="sync-reload">Reload latest auto-sync</button>
                 </div>
                 <p class="sync-result" id="sync-result" aria-live="polite"></p>
+                <div class="sync-diag" id="sync-diag" hidden aria-live="polite"></div>
                 <div class="bk-btn-row">
+                  <button type="button" class="btn-secondary" id="sync-demo-btn">Try Demo Character</button>
                   <button type="button" class="btn-secondary" id="sync-backup-btn">Backup / Share Progress</button>
                 </div>
               </div>
@@ -5576,6 +5668,12 @@
           return d.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
         }
         function handleText(text, isAuto) {
+          if (text && (text.indexOf("CreateFrame(") !== -1 || text.indexOf("-- KareshSync v") !== -1)) {
+            result.textContent = "";
+            if (typeof window.__kareshOnWrongSyncFile === "function") window.__kareshOnWrongSyncFile();
+            return;
+          }
+          if (typeof window.__kareshOnSyncStart === "function") window.__kareshOnSyncStart();
           if (!text || text.indexOf("KareshSyncDB") < 0) { result.textContent = ERROR_LINE; return; }
           var questsTable = extractTable(text, "completedQuests");
           if (!questsTable) { result.textContent = ERROR_LINE; return; }
@@ -6290,6 +6388,7 @@
           }
         } catch (e) {}
         function saveTracker() {
+          if (window.__kareshDemoActive) return;
           try { if (window.localStorage) localStorage.setItem(TRK_KEY, JSON.stringify(trkState)); } catch (e) {}
         }
 
@@ -6483,6 +6582,7 @@
         }
         var watchlistState = loadWatchlist();
         function saveWatchlist() {
+          if (window.__kareshDemoActive) return;
           try { localStorage.setItem(WATCHLIST_KEY, JSON.stringify(watchlistState)); } catch (e) {}
         }
         function makeWatchId(kind, groupOrBucket, key) {
@@ -6741,6 +6841,7 @@
         var altMatrixTab = "weekly"; /* weekly | daily */
 
         function saveResetState() {
+          if (window.__kareshDemoActive) return;
           try { localStorage.setItem(RESET_KEY, JSON.stringify(resetState)); } catch (e) {}
         }
         function ensureResetRollover(win) {
@@ -8299,6 +8400,7 @@
           renderHomeTonight(stats, wkStats, resetWin);
           renderGrudgeGraph();
           renderUnlockMilestones();
+          if (typeof renderSyncDiagnostics === "function") renderSyncDiagnostics(resetWin);
 
           var trkPanel = document.getElementById("view-tracker");
           if (!forceRender && trkPanel && !trkPanel.classList.contains("active")) {
@@ -12059,6 +12161,177 @@
         if (trkBkBtn) trkBkBtn.addEventListener("click", openBackupSheet);
         var syncBkBtn = document.getElementById("sync-backup-btn");
         if (syncBkBtn) syncBkBtn.addEventListener("click", openBackupSheet);
+
+        /* ---------- Visual 3-Step Sync Wizard, Live Diagnostics & Visit-Only Demo Mode (v1.5) ---------- */
+        var syncDiagEl = document.getElementById("sync-diag");
+        var syncDemoBtn = document.getElementById("sync-demo-btn");
+        var syncPathCopyBtn = document.getElementById("sync-path-copy");
+        var syncDiagWarnMsg = "";
+        var demoSavedResetState = null;
+        var demoSavedSyncedRaw = null;
+        var demoSavedTrkState = null;
+
+        if (syncPathCopyBtn) {
+          syncPathCopyBtn.addEventListener("click", function () {
+            copyTextFeedback("_retail_\\WTF\\Account\\<Account>\\SavedVariables\\KareshSync.lua", syncPathCopyBtn, "Copy path");
+          });
+        }
+
+        window.__kareshOnWrongSyncFile = function () {
+          syncDiagWarnMsg = "Wrong file detected — you dropped the add-on source file from Interface\\AddOns\\KareshSync\\. Drop your SavedVariables export from _retail_\\WTF\\Account\\<Account>\\SavedVariables\\KareshSync.lua instead.";
+          renderSyncDiagnostics(getResetWindow(resetState.region, Date.now()));
+        };
+        window.__kareshOnSyncStart = function () {
+          syncDiagWarnMsg = "";
+          if (window.__kareshDemoActive) exitDemoMode();
+        };
+
+        function formatRelativeAge(tsSec) {
+          if (!tsSec) return "time unknown";
+          var diffSec = Math.max(0, Math.floor(Date.now() / 1000) - tsSec);
+          if (diffSec < 90) return "just now";
+          var mins = Math.floor(diffSec / 60);
+          if (mins < 60) return mins + "m ago";
+          var hrs = Math.floor(mins / 60);
+          if (hrs < 48) return hrs + "h ago";
+          return Math.floor(hrs / 24) + "d ago";
+        }
+
+        function renderSyncDiagnostics(resetWin) {
+          if (!syncDiagEl) return;
+          if (syncDemoBtn) {
+            syncDemoBtn.textContent = window.__kareshDemoActive ? "Exit Demo Preview" : "Try Demo Character";
+            syncDemoBtn.className = window.__kareshDemoActive ? "btn-secondary btn-pin-active" : "btn-secondary";
+          }
+          if (syncDiagWarnMsg) {
+            syncDiagEl.hidden = false;
+            syncDiagEl.className = "sync-diag warn";
+            syncDiagEl.innerHTML = "";
+            var wt = document.createElement("div");
+            wt.className = "sync-diag-top";
+            wt.innerHTML = '<span>Wrong File Dropped</span><span class="sync-diag-badge">AddOns ≠ SavedVariables</span>';
+            var wm = document.createElement("div");
+            wm.className = "sync-diag-meta";
+            wm.textContent = syncDiagWarnMsg;
+            syncDiagEl.appendChild(wt);
+            syncDiagEl.appendChild(wm);
+            return;
+          }
+          var raw = window.__kareshSyncedRaw;
+          if (!raw) {
+            syncDiagEl.hidden = true;
+            syncDiagEl.innerHTML = "";
+            return;
+          }
+          var charCount = raw.characters ? Object.keys(raw.characters).length : (raw.character ? 1 : 0);
+          if (raw.isDemo) {
+            syncDiagEl.hidden = false;
+            syncDiagEl.className = "sync-diag demo";
+            syncDiagEl.innerHTML = "";
+            var dt = document.createElement("div");
+            dt.className = "sync-diag-top";
+            dt.innerHTML = '<span>Demo Preview Active (Visit-Only)</span><span class="sync-diag-badge">0 localStorage writes</span>';
+            var dm = document.createElement("div");
+            dm.className = "sync-diag-meta";
+            dm.textContent = "Showing sample Warband (Aurelia-Stormrage Paladin + Vaelis-Stormrage Mage · Renown 14/7 · mid-campaign progress). Your real progress is untouched.";
+            syncDiagEl.appendChild(dt);
+            syncDiagEl.appendChild(dm);
+            return;
+          }
+          var expMs = (raw.exportedAt || 0) * 1000;
+          var staleWeekly = expMs > 0 && resetWin && expMs < resetWin.lastWeeklyMs;
+          var staleDaily = expMs > 0 && resetWin && expMs < resetWin.lastDailyMs;
+          var isStale = staleWeekly || staleDaily;
+          syncDiagEl.hidden = false;
+          syncDiagEl.className = "sync-diag " + (isStale ? "stale" : "fresh");
+          syncDiagEl.innerHTML = "";
+          var top = document.createElement("div");
+          top.className = "sync-diag-top";
+          var titleSpan = document.createElement("span");
+          titleSpan.textContent = "KareshSync v" + (raw.version || 3) + " · " + charCount + " " + (charCount === 1 ? "character" : "characters");
+          var badge = document.createElement("span");
+          badge.className = "sync-diag-badge";
+          badge.textContent = isStale ? "⚠ Stale export" : ("✓ Fresh · " + formatRelativeAge(raw.exportedAt));
+          top.appendChild(titleSpan);
+          top.appendChild(badge);
+          var meta = document.createElement("div");
+          meta.className = "sync-diag-meta";
+          if (staleWeekly) {
+            meta.textContent = "Exported " + formatRelativeAge(raw.exportedAt) + " (before weekly reset). Permanent collectibles synced, but weekly & daily lockouts were skipped — /reload in WoW for a fresh export.";
+          } else if (staleDaily) {
+            meta.textContent = "Exported " + formatRelativeAge(raw.exportedAt) + " (before today's daily reset). Weekly lockouts & collectibles synced; daily rare lockouts were skipped.";
+          } else {
+            meta.textContent = "All permanent collectibles, achievements, Renown, and current weekly/daily lockouts are live-synced.";
+          }
+          syncDiagEl.appendChild(top);
+          syncDiagEl.appendChild(meta);
+        }
+
+        function buildDemoSyncedRaw() {
+          var nowSec = Math.floor(Date.now() / 1000) - 600;
+          var qMap = {};
+          for (var i = 0; i < Math.min(34, QUEST_MAP.length); i++) {
+            qMap[QUEST_MAP[i].id] = true;
+          }
+          qMap[85036] = true; qMap[84967] = true; qMap[84910] = true;
+          return {
+            isDemo: true,
+            version: 7,
+            character: "Aurelia",
+            realm: "Stormrage",
+            classFile: "PALADIN",
+            exportedAt: nowSec,
+            quests: qMap,
+            routineQuests: { 91093: true, 85460: true, 87352: true, 86447: true, 86464: true, 90593: true, 91293: true },
+            characters: {
+              "Aurelia-Stormrage": {
+                key: "Aurelia-Stormrage", name: "Aurelia", realm: "Stormrage", classFile: "PALADIN", exportedAt: nowSec,
+                routineQuests: { 91093: true, 85460: true, 87352: true, 86447: true, 86464: true, 90593: true, 91293: true }
+              },
+              "Vaelis-Stormrage": {
+                key: "Vaelis-Stormrage", name: "Vaelis", realm: "Stormrage", classFile: "MAGE", exportedAt: nowSec - 1800,
+                routineQuests: { 91093: true, 89490: true, 90589: true }
+              }
+            },
+            achievements: { 42712: true, 42713: true, 42714: true, 42715: true, 42740: true, 42780: true },
+            criteria: { 42761: { 1: true, 2: true, 3: true }, 42729: { 1: true, 2: true } },
+            mounts: { 242733: true, 242729: true, 246067: true, 242730: true },
+            pets: { 244910: true, 245254: true, 244915: true },
+            toys: { 246903: true, 246905: true, 242323: true },
+            cosmetics: { 248995: true, 248996: true },
+            renown: { 2658: 14, 2736: 7 }
+          };
+        }
+
+        function enterDemoMode() {
+          if (window.__kareshDemoActive) return;
+          syncDiagWarnMsg = "";
+          demoSavedResetState = JSON.parse(JSON.stringify(resetState));
+          demoSavedSyncedRaw = window.__kareshSyncedRaw || null;
+          demoSavedTrkState = JSON.parse(JSON.stringify(trkState));
+          window.__kareshDemoActive = true;
+          window.__kareshSyncedRaw = buildDemoSyncedRaw();
+          renderTracker(true);
+          if (typeof window.__kareshRenderExplorer === "function") window.__kareshRenderExplorer();
+        }
+        function exitDemoMode() {
+          if (!window.__kareshDemoActive) return;
+          window.__kareshDemoActive = false;
+          window.__kareshSyncedRaw = demoSavedSyncedRaw;
+          if (demoSavedResetState) resetState = demoSavedResetState;
+          if (demoSavedTrkState) trkState = demoSavedTrkState;
+          demoSavedResetState = null;
+          demoSavedSyncedRaw = null;
+          demoSavedTrkState = null;
+          renderTracker(true);
+          if (typeof window.__kareshRenderExplorer === "function") window.__kareshRenderExplorer();
+        }
+        if (syncDemoBtn) {
+          syncDemoBtn.addEventListener("click", function () {
+            if (window.__kareshDemoActive) exitDemoMode();
+            else enterDemoMode();
+          });
+        }
 
         window.__kareshMarkCodexRead = function (id) {
           if (!id || trkState.codex[id]) return;
