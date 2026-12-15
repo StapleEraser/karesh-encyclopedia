@@ -1482,6 +1482,119 @@
       .gloss-card .see { margin-top: .55rem; }
       .boss-h { margin: 1.5rem 0 .75rem; font-size: 1.18rem; padding-bottom: .35rem; border-bottom: 1px solid var(--line); }
       .boss-h.first { margin-top: .3rem; }
+      .boss-companion-bar {
+        margin: .95rem 0 1.2rem;
+        padding: .95rem 1.05rem;
+        border-radius: var(--radius);
+        background: var(--bg-raise);
+        border: 1px solid var(--line);
+        box-shadow: var(--surface-sheen);
+        display: flex;
+        flex-direction: column;
+        gap: .75rem;
+      }
+      .boss-bar-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem .85rem;
+      }
+      .boss-filter-row { display: flex; flex-wrap: wrap; gap: .38rem; }
+      .boss-fbtn {
+        font-size: .78rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+        background: var(--bg-sink);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: .3rem .78rem;
+        min-height: 2.1rem;
+        cursor: pointer;
+        transition: border-color .14s ease, color .14s ease, background .14s ease;
+      }
+      .boss-fbtn:hover { border-color: var(--line-strong); color: var(--ink); background: var(--bg-raise-hover); }
+      .boss-fbtn[aria-pressed="true"] { border-color: color-mix(in srgb, var(--gold) 55%, transparent); background: var(--gold-soft); color: var(--gold); }
+      .boss-prog-pill {
+        font-size: .76rem;
+        font-weight: 700;
+        color: var(--gold);
+        background: var(--gold-soft);
+        border: 1px solid color-mix(in srgb, var(--gold) 36%, transparent);
+        border-radius: 999px;
+        padding: .22rem .68rem;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .boss-rewards-wrap {
+        border-top: 1px solid var(--line);
+        padding-top: .68rem;
+        display: flex;
+        flex-direction: column;
+        gap: .42rem;
+      }
+      .boss-rewards-kicker { font-size: .68rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-faint); }
+      .boss-rewards-grid { display: flex; flex-wrap: wrap; gap: .4rem; }
+      .boss-rw-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: .35rem;
+        font-size: .76rem;
+        font-weight: 600;
+        color: var(--ink);
+        background: var(--bg-sink);
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: .26rem .56rem;
+        cursor: pointer;
+        transition: border-color .14s ease, background .14s ease;
+      }
+      .boss-rw-chip:hover { border-color: var(--gold); background: var(--bg-raise-hover); }
+      .boss-rw-chip.owned { border-color: color-mix(in srgb, var(--good) 40%, var(--line)); color: var(--good); background: color-mix(in srgb, var(--good) 8%, var(--bg-sink)); }
+      .boss-rw-tag { font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-faint); }
+      .boss-rw-chip.owned .boss-rw-tag { color: var(--good); }
+      .boss-row-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .42rem;
+        margin-top: .62rem;
+        padding-top: .52rem;
+        border-top: 1px solid var(--line);
+      }
+      .boss-defeat-btn {
+        font-size: .74rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+        background: var(--bg-sink);
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        padding: .24rem .68rem;
+        min-height: 1.9rem;
+        cursor: pointer;
+        transition: border-color .14s ease, color .14s ease, background .14s ease;
+      }
+      .boss-defeat-btn:hover:not(:disabled) { border-color: var(--good); color: var(--good); background: color-mix(in srgb, var(--good) 10%, var(--bg-sink)); }
+      .boss-defeat-btn.is-done {
+        color: var(--good);
+        border-color: color-mix(in srgb, var(--good) 45%, transparent);
+        background: color-mix(in srgb, var(--good) 12%, var(--bg-sink));
+      }
+      .boss-defeat-btn:disabled { cursor: default; opacity: .92; }
+      #bosses .steps > li.boss-defeated .num {
+        background: color-mix(in srgb, var(--good) 18%, var(--bg-sink));
+        border-color: color-mix(in srgb, var(--good) 45%, transparent);
+        color: var(--good);
+      }
+      .boss-world-card {
+        margin-top: 1rem;
+        background: var(--bg-raise);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1rem 1.15rem;
+      }
+      .boss-world-card p { margin: 0; color: var(--ink-soft); line-height: 1.6; }
+      .boss-filter-hidden { display: none !important; }
       .callout { border: 1px solid var(--line-strong); background: var(--arcane-soft); border-radius: var(--radius); padding: 1.35rem 1.45rem; }
       .callout h3 { margin: 0 0 .45rem; font-size: 1.2rem; color: var(--arcane); }
       .callout p { margin: 0; color: var(--ink-soft); max-width: 66ch; }
@@ -8810,6 +8923,7 @@
           renderGrudgeGraph();
           renderUnlockMilestones();
           if (typeof renderSyncDiagnostics === "function") renderSyncDiagnostics(resetWin);
+          if (typeof renderBossDecoder === "function") renderBossDecoder(resetWin);
 
           var trkPanel = document.getElementById("view-tracker");
           if (!forceRender && trkPanel && !trkPanel.classList.contains("active")) {
@@ -12140,6 +12254,283 @@
           });
           card.appendChild(grid);
           wrap.appendChild(card);
+        }
+
+        /* ---------- Interactive Boss & Loot Quick-Reference (Play Guide -> Boss Decoder, v1.7) ---------- */
+        var bossFilter = "all"; /* all | manaforge | aldani | world */
+        var BOSS_META = {
+          "boss-0": { loreId: "manaforge" },
+          "boss-2": { loreId: "shadowguard" },
+          "boss-3": { loreId: "ravel" },
+          "boss-5": { loreId: "karesh" },
+          "boss-6": { loreId: "salhadaar" },
+          "boss-7": {
+            loreId: "dimensius",
+            loot: [
+              { bucket: "mounts", key: "mnt-royal-voidwing", tag: "Heroic Mount" },
+              { bucket: "mounts", key: "mnt-unbound-star-eater", tag: "Mythic Mount" },
+              { bucket: "toys",   key: "toy-cosmic-hearthstone", tag: "Toy" }
+            ]
+          },
+          "boss-8":  { loreId: "ecodomes" },
+          "boss-9":  { loreId: "wastelanders" },
+          "boss-10": { loreId: "soulscribe" },
+          "boss-reshanor": { loreId: "untethered", way: "/way #2371 71.8 48.7 Reshanor, the Untethered" }
+        };
+        var INSTANCE_REWARDS = [
+          { group: "manaforge", bucket: "achievements", key: "ach-41598", tag: "Raid Clear" },
+          { group: "manaforge", bucket: "achievements", key: "ach-41599", tag: "Heroic" },
+          { group: "manaforge", bucket: "mounts",       key: "mnt-umbral-karroc", tag: "Glory Mount" },
+          { group: "manaforge", bucket: "achievements", key: "ach-60940", tag: "Teleport" },
+          { group: "manaforge", bucket: "mounts",       key: "mnt-vandals-gearglider", tag: "Vandals R8" },
+          { group: "manaforge", bucket: "mounts",       key: "mnt-the-bone-freezer", tag: "Vandals R14" },
+          { group: "manaforge", bucket: "pets",         key: "pet-zoya", tag: "Vandals R8" },
+          { group: "manaforge", bucket: "pets",         key: "pet-looker-gazkreth-jr", tag: "Vandals R13" },
+          { group: "aldani",    bucket: "achievements", key: "ach-42780", tag: "Dungeon Clear" }
+        ];
+
+        function findColByKey(bucket, key) {
+          var arr = COLLECTIBLES[bucket] || [];
+          for (var i = 0; i < arr.length; i++) {
+            if (arr[i].key === key) return arr[i];
+          }
+          return null;
+        }
+        function makeBossRewardChip(bucket, key, tagLbl) {
+          var it = findColByKey(bucket, key);
+          if (!it) return null;
+          var done = isColDone(bucket, it);
+          if (companionCp >= 0 && companionCp < (it.shield || 0) && !done) return null;
+
+          var chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "boss-rw-chip" + (done ? " owned" : "");
+          chip.setAttribute("data-boss-reward", key);
+          var lbl = document.createElement("span");
+          lbl.textContent = (done ? "✓ " : "") + it.name;
+          var tag = document.createElement("span");
+          tag.className = "boss-rw-tag";
+          tag.textContent = tagLbl || "";
+          chip.appendChild(lbl);
+          if (tagLbl) chip.appendChild(tag);
+          chip.addEventListener("click", function () {
+            if (!openColSheetRef) renderTracker(true);
+            if (openColSheetRef) {
+              openColSheetRef({
+                item: it,
+                bucket: bucket,
+                iconKey: bucket,
+                isDone: function () { return isColDone(bucket, it); },
+                isSynced: function () { return isColSynced(bucket, it); },
+                toggle: function () {
+                  if (isColSynced(bucket, it)) return;
+                  if (trkState[bucket][it.key]) delete trkState[bucket][it.key];
+                  else trkState[bucket][it.key] = true;
+                  saveTracker();
+                  renderTracker(true);
+                }
+              });
+            }
+          });
+          return chip;
+        }
+
+        function renderBossDecoder(resetWin) {
+          var sec = document.getElementById("bosses");
+          if (!sec) return;
+
+          /* 1. Locate or insert top companion toolbar right after .lede */
+          var bar = document.getElementById("boss-companion-bar");
+          if (!bar) {
+            bar = document.createElement("div");
+            bar.className = "boss-companion-bar";
+            bar.id = "boss-companion-bar";
+            var lede = sec.querySelector(".lede");
+            if (lede && lede.nextSibling) sec.insertBefore(bar, lede.nextSibling);
+            else sec.appendChild(bar);
+          }
+
+          /* Count defeated across all 12 bosses */
+          var totalDone = 0;
+          var mfDone = 0, adDone = 0, wbDone = 0;
+          BOSS_ITEMS.forEach(function (b) {
+            if (isBossDone(b)) {
+              totalDone++;
+              if (b.group === "manaforge") mfDone++;
+              else if (b.group === "aldani") adDone++;
+              else wbDone++;
+            }
+          });
+
+          bar.innerHTML = "";
+          var top = document.createElement("div");
+          top.className = "boss-bar-top";
+          var fRow = document.createElement("div");
+          fRow.className = "boss-filter-row";
+          fRow.setAttribute("role", "group");
+          fRow.setAttribute("aria-label", "Filter K'aresh bosses by instance");
+          [
+            { id: "all",       label: "All Bosses (12)" },
+            { id: "manaforge", label: "Manaforge Omega (" + mfDone + "/8)" },
+            { id: "aldani",    label: "Eco-Dome Al'dani (" + adDone + "/3)" },
+            { id: "world",     label: "World Boss (" + wbDone + "/1)" }
+          ].forEach(function (f) {
+            var fb = document.createElement("button");
+            fb.type = "button";
+            fb.className = "boss-fbtn";
+            fb.setAttribute("data-boss-filter", f.id);
+            fb.setAttribute("aria-pressed", bossFilter === f.id ? "true" : "false");
+            fb.textContent = f.label;
+            fb.addEventListener("click", function () {
+              bossFilter = f.id;
+              renderBossDecoder(resetWin);
+            });
+            fRow.appendChild(fb);
+          });
+          var prog = document.createElement("span");
+          prog.className = "boss-prog-pill";
+          prog.id = "boss-prog-pill";
+          prog.textContent = totalDone + " / " + BOSS_ITEMS.length + " Defeated";
+          top.appendChild(fRow);
+          top.appendChild(prog);
+          bar.appendChild(top);
+
+          /* Instance Rewards & Achievements strip */
+          var rwItems = INSTANCE_REWARDS.filter(function (r) {
+            return bossFilter === "all" || r.group === bossFilter;
+          });
+          var rwChips = [];
+          rwItems.forEach(function (r) {
+            var c = makeBossRewardChip(r.bucket, r.key, r.tag);
+            if (c) rwChips.push(c);
+          });
+          if (rwChips.length > 0) {
+            var rwWrap = document.createElement("div");
+            rwWrap.className = "boss-rewards-wrap";
+            rwWrap.id = "boss-rewards-bar";
+            var rwKick = document.createElement("span");
+            rwKick.className = "boss-rewards-kicker";
+            rwKick.textContent = "Instance Achievements, Mounts & Pets (click any reward for details or Watchlist)";
+            var rwGrid = document.createElement("div");
+            rwGrid.className = "boss-rewards-grid";
+            rwChips.forEach(function (c) { rwGrid.appendChild(c); });
+            rwWrap.appendChild(rwKick);
+            rwWrap.appendChild(rwGrid);
+            bar.appendChild(rwWrap);
+          }
+
+          /* 2. Show/hide instance sections according to bossFilter */
+          var headings = sec.querySelectorAll("h3.boss-h");
+          var lists = sec.querySelectorAll("ol.steps");
+          var worldDiv = sec.querySelector(":scope > div[data-shield]");
+          if (headings[0]) headings[0].classList.toggle("boss-filter-hidden", bossFilter !== "all" && bossFilter !== "manaforge");
+          if (lists[0])    lists[0].classList.toggle("boss-filter-hidden", bossFilter !== "all" && bossFilter !== "manaforge");
+          if (headings[1]) headings[1].classList.toggle("boss-filter-hidden", bossFilter !== "all" && bossFilter !== "aldani");
+          if (lists[1])    lists[1].classList.toggle("boss-filter-hidden", bossFilter !== "all" && bossFilter !== "aldani");
+          if (worldDiv) {
+            worldDiv.classList.add("boss-world-card");
+            worldDiv.classList.toggle("boss-filter-hidden", bossFilter !== "all" && bossFilter !== "world");
+          }
+
+          /* 3. Attach/refresh live interactive action bar on each of the 11 instanced bosses */
+          var bossLis = sec.querySelectorAll("ol.steps > li");
+          bossLis.forEach(function (li, idx) {
+            var bItem = BOSS_ITEMS[idx];
+            if (!bItem) return;
+            var done = isBossDone(bItem);
+            var synced = isBossSynced(bItem);
+            li.classList.toggle("boss-defeated", done);
+
+            var inner = li.querySelector(":scope > div") || li;
+            var rBar = inner.querySelector(".boss-row-bar");
+            if (!rBar) {
+              rBar = document.createElement("div");
+              rBar.className = "boss-row-bar";
+              inner.appendChild(rBar);
+            }
+            rBar.innerHTML = "";
+
+            var dBtn = document.createElement("button");
+            dBtn.type = "button";
+            dBtn.className = "boss-defeat-btn" + (done ? " is-done" : "");
+            dBtn.disabled = synced;
+            dBtn.setAttribute("data-boss-toggle", bItem.key);
+            dBtn.textContent = synced ? "✓ Defeated (Synced)" : (done ? "✓ Defeated" : "Mark Defeated");
+            dBtn.addEventListener("click", function () {
+              if (isBossSynced(bItem)) return;
+              if (trkState.bosses[bItem.key]) delete trkState.bosses[bItem.key];
+              else trkState.bosses[bItem.key] = true;
+              saveTracker();
+              renderTracker(true);
+            });
+            rBar.appendChild(dBtn);
+
+            var meta = BOSS_META[bItem.key];
+            if (meta && meta.loot) {
+              meta.loot.forEach(function (lt) {
+                var rc = makeBossRewardChip(lt.bucket, lt.key, lt.tag);
+                if (rc) rBar.appendChild(rc);
+              });
+            }
+            if (meta && meta.loreId && byId[meta.loreId] && !entryGated(meta.loreId)) {
+              var lp = document.createElement("button");
+              lp.type = "button";
+              lp.className = "trk-lore-pill";
+              lp.textContent = "Lore: " + byId[meta.loreId].name.split(/[&,]/)[0].trim();
+              lp.addEventListener("click", function () { openLoreBridge(meta.loreId); });
+              rBar.appendChild(lp);
+            }
+          });
+
+          /* 4. Attach/refresh live action bar on World Boss Reshanor card */
+          if (worldDiv) {
+            var wbItem = BOSS_ITEMS[BOSS_ITEMS.length - 1];
+            if (wbItem && wbItem.key === "boss-reshanor") {
+              var wDone = isBossDone(wbItem);
+              var wBar = worldDiv.querySelector(".boss-row-bar");
+              if (!wBar) {
+                wBar = document.createElement("div");
+                wBar.className = "boss-row-bar";
+                worldDiv.appendChild(wBar);
+              }
+              wBar.innerHTML = "";
+
+              var wbBtn = document.createElement("button");
+              wbBtn.type = "button";
+              wbBtn.className = "boss-defeat-btn" + (wDone ? " is-done" : "");
+              wbBtn.setAttribute("data-boss-toggle", wbItem.key);
+              wbBtn.textContent = wDone ? "✓ Defeated" : "Mark Defeated";
+              wbBtn.addEventListener("click", function () {
+                if (trkState.bosses[wbItem.key]) delete trkState.bosses[wbItem.key];
+                else trkState.bosses[wbItem.key] = true;
+                saveTracker();
+                renderTracker(true);
+              });
+              wBar.appendChild(wbBtn);
+
+              var rWay = BOSS_META["boss-reshanor"].way;
+              var wbWay = document.createElement("button");
+              wbWay.type = "button";
+              wbWay.className = "trk-way-btn";
+              wbWay.textContent = "Copy /way (71.8, 48.7)";
+              wbWay.addEventListener("click", function () { copyTextFeedback(rWay, wbWay, "Copy /way (71.8, 48.7)"); });
+              wBar.appendChild(wbWay);
+
+              if (COLLECTIBLES.routines && COLLECTIBLES.routines.weekly) {
+                var reshRout = null;
+                for (var ri = 0; ri < COLLECTIBLES.routines.weekly.length; ri++) {
+                  if (COLLECTIBLES.routines.weekly[ri].key === "wk-reshanor") { reshRout = COLLECTIBLES.routines.weekly[ri]; break; }
+                }
+                if (reshRout) {
+                  var wkDoneNow = isRoutineDoneForChar(reshRout, "weekly", resetWin, getActiveCharId());
+                  var wkPill = document.createElement("span");
+                  wkPill.className = "trk-badge " + (wkDoneNow ? "synced" : "next");
+                  wkPill.textContent = wkDoneNow ? "✓ Looted this week" : "Open this weekly reset";
+                  wBar.appendChild(wkPill);
+                }
+              }
+            }
+          }
         }
 
         /* ---------- Cross-Device Backup, Restore & Shareable Progress Card ---------- */
