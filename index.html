@@ -533,7 +533,7 @@
       .trk-chase-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem .8rem; margin-bottom: .68rem; }
       .trk-chase-kicker { font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
       .trk-chase-sub { font-size: .78rem; color: var(--ink-faint); }
-      .trk-chase-grid { display: grid; gap: .58rem; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); }
+      .trk-chase-grid { display: grid; gap: .58rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .trk-chase-card {
         display: flex;
         flex-direction: column;
@@ -542,21 +542,108 @@
         border-radius: 10px;
         background: var(--bg-sink);
         border: 1px solid var(--line);
-        transition: border-color .14s ease, background .14s ease;
+        cursor: pointer;
+        transition: border-color .14s ease, background .14s ease, transform .12s ease;
       }
-      .trk-chase-card:hover { border-color: color-mix(in srgb, var(--gold) 36%, var(--line)); background: var(--bg-raise-hover); }
-      .trk-chase-card.is-done { border-color: color-mix(in srgb, var(--good) 32%, var(--line)); opacity: .76; }
+      .trk-chase-card:hover { border-color: color-mix(in srgb, var(--gold) 36%, var(--line)); background: var(--bg-raise-hover); transform: translateY(-1px); }
+      .trk-chase-card.is-selected {
+        border-color: color-mix(in srgb, var(--gold) 68%, transparent);
+        background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 11%, var(--bg-sink)), var(--bg-sink));
+      }
+      .trk-chase-card.is-done { border-color: color-mix(in srgb, var(--good) 32%, var(--line)); opacity: .78; }
+      .trk-chase-card.is-done.is-selected { opacity: 1; border-color: color-mix(in srgb, var(--good) 62%, transparent); }
       .trk-chase-top { display: flex; align-items: baseline; justify-content: space-between; gap: .45rem; }
-      .trk-chase-name { font-weight: 600; font-size: .86rem; color: var(--ink); line-height: 1.25; }
+      .trk-chase-name { font-weight: 600; font-size: .85rem; color: var(--ink); line-height: 1.25; }
       .trk-chase-frac { font-size: .74rem; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
       .trk-chase-card.is-done .trk-chase-frac { color: var(--good); }
-      .trk-chase-reward { font-size: .75rem; color: var(--ink-faint); line-height: 1.3; }
+      .trk-chase-reward { font-size: .74rem; color: var(--ink-faint); line-height: 1.3; }
       .trk-chase-bar { height: 4px; border-radius: 999px; background: color-mix(in srgb, var(--line) 80%, transparent); overflow: hidden; margin-top: .08rem; }
       .trk-chase-bar > span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--arcane)); transition: width .2s ease; }
       .trk-chase-card.is-done .trk-chase-bar > span { background: var(--good); }
       .trk-chase-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem .5rem; margin-top: auto; padding-top: .22rem; }
       .trk-chase-filter { font-size: .72rem; font-weight: 600; color: var(--arcane); background: transparent; border: 0; padding: 0; cursor: pointer; text-align: left; white-space: nowrap; }
       .trk-chase-filter:hover { text-decoration: underline; }
+      .trk-chase-card.is-selected .trk-chase-filter { color: var(--gold); }
+
+      /* Inline Meta-Achievement Deep-Dive Panel (v1.6) */
+      .trk-meta-panel {
+        margin-top: .85rem;
+        padding: .95rem 1.05rem 1rem;
+        border-radius: 12px;
+        background: var(--bg-sink);
+        border: 1px solid color-mix(in srgb, var(--gold) 38%, var(--line));
+        display: flex;
+        flex-direction: column;
+        gap: .75rem;
+      }
+      .trk-meta-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: .6rem 1rem;
+        padding-bottom: .65rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .trk-meta-title-wrap { min-width: 0; flex: 1 1 240px; }
+      .trk-meta-kicker { font-size: .68rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: .16rem; }
+      .trk-meta-title { margin: 0; font-size: 1.02rem; color: var(--ink); line-height: 1.25; }
+      .trk-meta-sub { font-size: .78rem; color: var(--ink-faint); margin-top: .16rem; }
+      .trk-meta-acts { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+      .trk-meta-btn {
+        font-size: .76rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+        background: var(--bg-raise);
+        border: 1px solid var(--line-strong);
+        border-radius: 8px;
+        padding: .3rem .66rem;
+        min-height: 2rem;
+        cursor: pointer;
+        transition: border-color .14s ease, color .14s ease, background .14s ease;
+      }
+      .trk-meta-btn:hover { border-color: var(--gold); color: var(--ink); background: var(--bg-raise-hover); }
+      .trk-meta-btn.primary { border-color: color-mix(in srgb, var(--gold) 55%, transparent); background: var(--gold-soft); color: var(--gold); }
+      .trk-meta-btn[aria-pressed="true"] { border-color: color-mix(in srgb, var(--arcane) 55%, transparent); background: var(--arcane-soft); color: var(--arcane); }
+      .trk-meta-bar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+      .trk-meta-tabs { display: inline-flex; gap: .32rem; }
+      .trk-meta-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .38rem .7rem;
+        max-height: 360px;
+        overflow-y: auto;
+        padding-right: .15rem;
+      }
+      .trk-meta-item {
+        display: flex;
+        align-items: center;
+        gap: .52rem;
+        padding: .44rem .58rem;
+        border-radius: 8px;
+        background: var(--bg-raise);
+        border: 1px solid var(--line);
+        cursor: pointer;
+        min-width: 0;
+        transition: border-color .13s ease, background .13s ease;
+      }
+      .trk-meta-item:hover { border-color: var(--line-strong); background: var(--bg-raise-hover); }
+      .trk-meta-item.done { opacity: .62; }
+      .trk-meta-item-main { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: .08rem; }
+      .trk-meta-item-name { font-size: .82rem; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .trk-meta-item.done .trk-meta-item-name { text-decoration: line-through; color: var(--ink-faint); }
+      .trk-meta-item-sub { font-size: .72rem; color: var(--ink-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .trk-meta-item-acts { display: inline-flex; align-items: center; gap: .24rem; flex: 0 0 auto; }
+      .trk-meta-done-note { font-size: .84rem; color: var(--good); font-weight: 600; padding: .4rem .2rem; }
+      @media (max-width: 1060px) {
+        .trk-chase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 820px) {
+        .trk-meta-list { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 600px) {
+        .trk-chase-grid { grid-template-columns: 1fr; }
+      }
 
       /* Live Loot-Owned State & Subtle Lore Bridge Pill */
       .trk-row.loot-done { opacity: .7; }
@@ -8196,33 +8283,63 @@
           box.appendChild(list);
         }
 
+        var activeMetaGoalId = null;
+        var metaShowAll = false;
+
         function renderChaseGoals(stats, wkStats, resetWin) {
           var strip = document.getElementById("trk-chase-strip");
           if (!strip) return;
-          if ((trkScope !== "all" && trkScope !== "weekly") || trkCat !== "all" || trkQuery) {
+          if ((trkScope !== "all" && trkScope !== "collectibles" && trkScope !== "weekly") || trkCat !== "all" || trkQuery) {
             strip.hidden = true;
             strip.innerHTML = "";
             return;
           }
 
           var coins = computeUntetheredCoins();
+          var shadEntries = [];
+          UNTETHERED_COIN_ITEMS.forEach(function (ci) {
+            var arr = COLLECTIBLES[ci.bucket] || [];
+            for (var i = 0; i < arr.length; i++) {
+              if (arr[i].key === ci.key) { shadEntries.push({ bucket: ci.bucket, item: arr[i], note: ci.cost + " Coins" }); break; }
+            }
+          });
+
           var oasisPets = (COLLECTIBLES.pets || []).filter(function (p) { return (p.source || "").indexOf("Ecological Succession") !== -1; });
-          var oasisDone = oasisPets.filter(function (p) { return isColDone("pets", p); }).length;
+          var oasisEntries = oasisPets.map(function (p) { return { bucket: "pets", item: p }; });
+          (COLLECTIBLES.mounts || []).forEach(function (m) {
+            if (m.key === "mnt-curious-slateback") oasisEntries.push({ bucket: "mounts", item: m });
+          });
+
           var rares19 = (COLLECTIBLES.rares || []).filter(function (r) { return r.layer !== "Devourer Attack Boss"; });
-          var raresDone = rares19.filter(function (r) { return isColDone("rares", r); }).length;
-          var glyphs = COLLECTIBLES.glyphs || [];
-          var glyphsDone = glyphs.filter(function (g) { return isColDone("glyphs", g); }).length;
-          var prowlers = COLLECTIBLES.prowlers || [];
-          var prowlersDone = prowlers.filter(function (p) { return isColDone("prowlers", p); }).length;
+          var rareEntries = rares19.map(function (r) { return { bucket: "rares", item: r }; });
+
+          var treasureEntries = (COLLECTIBLES.treasures || []).map(function (t) { return { bucket: "treasures", item: t }; });
+          var loreEntries = (COLLECTIBLES.loreObjects || []).map(function (l) { return { bucket: "loreObjects", item: l }; });
+          var glyphEntries = (COLLECTIBLES.glyphs || []).map(function (g) { return { bucket: "glyphs", item: g }; });
+          var prowlerEntries = (COLLECTIBLES.prowlers || []).map(function (p) { return { bucket: "prowlers", item: p }; });
+
+          var trustEntries = [];
+          ["mounts", "pets", "toys", "cosmetics"].forEach(function (bk) {
+            (COLLECTIBLES[bk] || []).forEach(function (it) {
+              if ((it.source || "").indexOf("K'aresh Trust") !== -1) trustEntries.push({ bucket: bk, item: it });
+            });
+          });
           var trustR = getSyncedRenown(2658);
+
+          function countDoneEntries(list) {
+            var d = 0;
+            list.forEach(function (e) { if (isColDone(e.bucket, e.item)) d++; });
+            return d;
+          }
 
           var goals = [
             {
               id: "chase-shadanis",
               name: "Shad'anis Vendor Sweep",
               reward: coins.need === 0 ? "All 14 items collected" : (coins.need + " Untethered Coins left (~" + coins.weeks + "w)"),
-              done: coins.ownedItems,
-              total: coins.totalItems,
+              entries: shadEntries,
+              done: countDoneEntries(shadEntries),
+              total: shadEntries.length,
               shield: 2,
               loreId: "untethered",
               onFilter: function () { trkScope = "collectibles"; trkCat = "all"; trkQuery = "shad'anis"; var inp = document.getElementById("trk-search"); if (inp) inp.value = "Shad'anis"; renderTracker(true); }
@@ -8231,8 +8348,9 @@
               id: "chase-oasis",
               name: "Oasis Pets & Curious Slateback",
               reward: "1st weekly cache guarantees 1 missing pet",
-              done: oasisDone + (isColKeyDone("mounts", "mnt-curious-slateback") ? 1 : 0),
-              total: oasisPets.length + 1,
+              entries: oasisEntries,
+              done: countDoneEntries(oasisEntries),
+              total: oasisEntries.length,
               shield: 2,
               loreId: "venari",
               onFilter: function () { trkScope = "collectibles"; trkCat = "pets"; trkQuery = "ecological"; var inp = document.getElementById("trk-search"); if (inp) inp.value = "Ecological"; renderTracker(true); }
@@ -8241,18 +8359,43 @@
               id: "chase-rares",
               name: "Remnants of a Shattered World",
               reward: "19 K'aresh rares (#42761)",
-              done: raresDone,
-              total: rares19.length,
+              entries: rareEntries,
+              done: countDoneEntries(rareEntries),
+              total: rareEntries.length,
               shield: 1,
               loreId: "karesh",
+              macroType: "rares",
               onFilter: function () { trkScope = "collectibles"; trkCat = "rares"; trkHideDone = true; var hb = document.getElementById("trk-hide-done"); if (hb) hb.setAttribute("aria-pressed", "true"); renderTracker(true); }
+            },
+            {
+              id: "chase-treasures",
+              name: "Treasures of K'aresh",
+              reward: "27 hidden zone caches (#42741)",
+              entries: treasureEntries,
+              done: countDoneEntries(treasureEntries),
+              total: treasureEntries.length,
+              shield: 1,
+              loreId: "karesh",
+              onFilter: function () { trkScope = "collectibles"; trkCat = "treasures"; trkHideDone = true; var hb = document.getElementById("trk-hide-done"); if (hb) hb.setAttribute("aria-pressed", "true"); renderTracker(true); }
+            },
+            {
+              id: "chase-lorebooks",
+              name: "Secrets of the K'areshi",
+              reward: "10 Lore Objects (#60890)",
+              entries: loreEntries,
+              done: countDoneEntries(loreEntries),
+              total: loreEntries.length,
+              shield: 1,
+              loreId: "ecodomes",
+              onFilter: function () { trkScope = "collectibles"; trkCat = "exploration"; trkQuery = ""; var inp = document.getElementById("trk-search"); if (inp) inp.value = ""; renderTracker(true); }
             },
             {
               id: "chase-glyphs",
               name: "K'aresh Glyph Hunter",
               reward: "8 Skyriding Glyphs (#42727)",
-              done: glyphsDone,
-              total: glyphs.length,
+              entries: glyphEntries,
+              done: countDoneEntries(glyphEntries),
+              total: glyphEntries.length,
               shield: 1,
               loreId: "karesh",
               onFilter: function () { trkScope = "collectibles"; trkCat = "exploration"; trkQuery = "glyph"; var inp = document.getElementById("trk-search"); if (inp) inp.value = "glyph"; renderTracker(true); }
@@ -8261,35 +8404,26 @@
               id: "chase-purrkins",
               name: "Dangerous Prowlers of K'aresh",
               reward: "6 /pet Purrkins (#42729)",
-              done: prowlersDone,
-              total: prowlers.length,
+              entries: prowlerEntries,
+              done: countDoneEntries(prowlerEntries),
+              total: prowlerEntries.length,
               shield: 2,
               loreId: "tazavesh",
+              macroType: "purrkins",
               onFilter: function () { trkScope = "collectibles"; trkCat = "exploration"; trkQuery = "purrkin"; var inp = document.getElementById("trk-search"); if (inp) inp.value = "purrkin"; renderTracker(true); }
             },
             {
-              id: "chase-lorebooks",
-              name: "Secrets of the K'areshi",
-              reward: "10 Lore Objects (#60890)",
-              done: (COLLECTIBLES.loreObjects || []).filter(function (l) { return isColDone("loreObjects", l); }).length,
-              total: (COLLECTIBLES.loreObjects || []).length,
-              shield: 1,
-              loreId: "ecodomes",
-              onFilter: function () { trkScope = "collectibles"; trkCat = "exploration"; trkQuery = ""; var inp = document.getElementById("trk-search"); if (inp) inp.value = ""; renderTracker(true); }
-            }
-          ];
-          if (trustR > 0) {
-            goals.push({
               id: "chase-trust",
-              name: "The K'aresh Trust Renown",
-              reward: "Unlocks 3 mounts + 7 cosmetics",
-              done: trustR,
-              total: 20,
+              name: "The K'aresh Trust Rewards",
+              reward: trustR > 0 ? ("Renown " + trustR + "/20 · 3 mounts + 7 cosmetics") : "3 Renown mounts + 7 cosmetics",
+              entries: trustEntries,
+              done: countDoneEntries(trustEntries),
+              total: trustEntries.length,
               shield: 1,
               loreId: "venari",
               onFilter: function () { trkScope = "collectibles"; trkCat = "all"; trkQuery = "k'aresh trust"; var inp = document.getElementById("trk-search"); if (inp) inp.value = "K'aresh Trust"; renderTracker(true); }
-            });
-          }
+            }
+          ];
 
           var visible = goals.filter(function (g) {
             return !(companionCp >= 0 && companionCp < (g.shield || 0));
@@ -8300,16 +8434,24 @@
             return;
           }
 
+          var selectedGoal = null;
+          if (activeMetaGoalId) {
+            for (var vi = 0; vi < visible.length; vi++) {
+              if (visible[vi].id === activeMetaGoalId) { selectedGoal = visible[vi]; break; }
+            }
+            if (!selectedGoal) activeMetaGoalId = null;
+          }
+
           strip.hidden = false;
           strip.innerHTML = "";
           var head = document.createElement("div");
           head.className = "trk-chase-head";
           var kick = document.createElement("span");
           kick.className = "trk-chase-kicker";
-          kick.textContent = "Big Chase Goals";
+          kick.textContent = "Meta-Achievement & Chase Goals";
           var sub = document.createElement("span");
           sub.className = "trk-chase-sub";
-          sub.textContent = "Track how close you are to K'aresh's headline mounts & achievements";
+          sub.textContent = "Click any card to inspect missing criteria, copy /way routes, or pin to Watchlist";
           head.appendChild(kick);
           head.appendChild(sub);
           strip.appendChild(head);
@@ -8318,9 +8460,34 @@
           grid.className = "trk-chase-grid";
           visible.forEach(function (g) {
             var isDone = g.total > 0 && g.done >= g.total;
+            var isSel = activeMetaGoalId === g.id;
             var card = document.createElement("div");
-            card.className = "trk-chase-card" + (isDone ? " is-done" : "");
+            card.className = "trk-chase-card" + (isDone ? " is-done" : "") + (isSel ? " is-selected" : "");
             card.id = g.id;
+            card.setAttribute("role", "button");
+            card.tabIndex = 0;
+            card.setAttribute("aria-expanded", isSel ? "true" : "false");
+
+            var toggleGoal = function () {
+              if (activeMetaGoalId === g.id) {
+                activeMetaGoalId = null;
+              } else {
+                activeMetaGoalId = g.id;
+                metaShowAll = false;
+              }
+              renderChaseGoals(stats, wkStats, resetWin);
+            };
+            card.addEventListener("click", function (ev) {
+              if (ev.target.closest("button")) return;
+              toggleGoal();
+            });
+            card.addEventListener("keydown", function (ev) {
+              if ((ev.key === "Enter" || ev.key === " ") && !ev.target.closest("button")) {
+                ev.preventDefault();
+                toggleGoal();
+              }
+            });
+
             var top = document.createElement("div");
             top.className = "trk-chase-top";
             var nm = document.createElement("span");
@@ -8347,8 +8514,11 @@
             var flt = document.createElement("button");
             flt.type = "button";
             flt.className = "trk-chase-filter";
-            flt.textContent = isDone ? "View items →" : "Show what's left →";
-            flt.addEventListener("click", g.onFilter);
+            flt.textContent = isSel ? "Hide criteria ▴" : (isDone ? "View criteria ▾" : "Inspect criteria ▾");
+            flt.addEventListener("click", function (ev) {
+              ev.stopPropagation();
+              toggleGoal();
+            });
             foot.appendChild(flt);
 
             if (g.loreId && byId[g.loreId] && !entryGated(g.loreId)) {
@@ -8356,7 +8526,10 @@
               lp.type = "button";
               lp.className = "trk-lore-pill";
               lp.textContent = "Lore: " + byId[g.loreId].name.split(/[&,]/)[0].trim();
-              lp.addEventListener("click", function () { openLoreBridge(g.loreId); });
+              lp.addEventListener("click", function (ev) {
+                ev.stopPropagation();
+                openLoreBridge(g.loreId);
+              });
               foot.appendChild(lp);
             }
 
@@ -8367,6 +8540,242 @@
             grid.appendChild(card);
           });
           strip.appendChild(grid);
+
+          /* Inline Meta-Achievement Deep-Dive Inspector Panel */
+          if (selectedGoal) {
+            var lockedN = 0;
+            var unlocked = [];
+            var missing = [];
+            selectedGoal.entries.forEach(function (e) {
+              var done = isColDone(e.bucket, e.item);
+              if (companionCp >= 0 && companionCp < (e.item.shield || 0) && !done) {
+                lockedN++;
+                return;
+              }
+              var rec = { bucket: e.bucket, item: e.item, note: e.note || "", done: done, synced: isColSynced(e.bucket, e.item) };
+              unlocked.push(rec);
+              if (!done) missing.push(rec);
+            });
+
+            var missingWays = [];
+            var seenW = {};
+            missing.forEach(function (r) {
+              if (r.item.way && !seenW[r.item.way]) {
+                seenW[r.item.way] = true;
+                missingWays.push(r.item.way);
+              }
+            });
+
+            var panel = document.createElement("div");
+            panel.className = "trk-meta-panel";
+            panel.id = "trk-meta-panel";
+            panel.setAttribute("data-goal-id", selectedGoal.id);
+
+            var pHead = document.createElement("div");
+            pHead.className = "trk-meta-head";
+            var pTitleWrap = document.createElement("div");
+            pTitleWrap.className = "trk-meta-title-wrap";
+            var pKick = document.createElement("span");
+            pKick.className = "trk-meta-kicker";
+            pKick.textContent = "Meta Deep-Dive · " + selectedGoal.done + " / " + selectedGoal.total + " Complete";
+            var pTitle = document.createElement("h4");
+            pTitle.className = "trk-meta-title";
+            pTitle.textContent = selectedGoal.name;
+            var pSub = document.createElement("div");
+            pSub.className = "trk-meta-sub";
+            pSub.textContent = selectedGoal.reward + (lockedN > 0 ? (" · " + lockedN + " hidden by Spoiler Shield") : "");
+            pTitleWrap.appendChild(pKick);
+            pTitleWrap.appendChild(pTitle);
+            pTitleWrap.appendChild(pSub);
+
+            var pActs = document.createElement("div");
+            pActs.className = "trk-meta-acts";
+            if (missingWays.length > 0) {
+              var cwBtn = document.createElement("button");
+              cwBtn.type = "button";
+              cwBtn.className = "trk-meta-btn primary";
+              cwBtn.id = "trk-meta-copy-way";
+              var cwLbl = "Copy " + missingWays.length + " Missing /way";
+              cwBtn.textContent = cwLbl;
+              cwBtn.addEventListener("click", function () {
+                copyTextFeedback(missingWays.join("\n"), cwBtn, cwLbl);
+              });
+              pActs.appendChild(cwBtn);
+            }
+            if (selectedGoal.macroType && missing.length > 0) {
+              var isPet = selectedGoal.macroType === "purrkins";
+              var mac = buildTargetMacro(missing.map(function (r) { return r.item; }), isPet);
+              if (mac.count > 0) {
+                var mBtn = document.createElement("button");
+                mBtn.type = "button";
+                mBtn.className = "trk-meta-btn";
+                mBtn.id = "trk-meta-macro";
+                var mLbl = isPet ? ("Copy /pet Macro (" + mac.count + ")") : ("Copy /tar Macro (" + mac.count + ")");
+                mBtn.textContent = mLbl;
+                mBtn.addEventListener("click", function () { copyTextFeedback(mac.text, mBtn, mLbl); });
+                pActs.appendChild(mBtn);
+              }
+            }
+            if (missing.length > 0) {
+              var pinAllBtn = document.createElement("button");
+              pinAllBtn.type = "button";
+              pinAllBtn.className = "trk-meta-btn";
+              pinAllBtn.id = "trk-meta-pin-missing";
+              pinAllBtn.textContent = "★ Pin Missing (" + missing.length + ")";
+              pinAllBtn.addEventListener("click", function () {
+                missing.forEach(function (r) {
+                  watchlistState[makeWatchId("col", r.bucket, r.item.key)] = true;
+                });
+                saveWatchlist();
+                renderTracker(true);
+              });
+              pActs.appendChild(pinAllBtn);
+            }
+            var fltBtn = document.createElement("button");
+            fltBtn.type = "button";
+            fltBtn.className = "trk-meta-btn";
+            fltBtn.id = "trk-meta-filter-list";
+            fltBtn.textContent = "Filter full list →";
+            fltBtn.addEventListener("click", selectedGoal.onFilter);
+            pActs.appendChild(fltBtn);
+
+            var clsBtn = document.createElement("button");
+            clsBtn.type = "button";
+            clsBtn.className = "trk-meta-btn";
+            clsBtn.id = "trk-meta-close";
+            clsBtn.setAttribute("aria-label", "Close Meta Deep-Dive panel");
+            clsBtn.textContent = "Close ✕";
+            clsBtn.addEventListener("click", function () {
+              activeMetaGoalId = null;
+              renderChaseGoals(stats, wkStats, resetWin);
+            });
+            pActs.appendChild(clsBtn);
+
+            pHead.appendChild(pTitleWrap);
+            pHead.appendChild(pActs);
+            panel.appendChild(pHead);
+
+            var barRow = document.createElement("div");
+            barRow.className = "trk-meta-bar-row";
+            var tabs = document.createElement("div");
+            tabs.className = "trk-meta-tabs";
+            tabs.setAttribute("role", "group");
+            tabs.setAttribute("aria-label", "Filter meta criteria");
+            [
+              { all: false, id: "missing", label: "Missing Only (" + missing.length + ")" },
+              { all: true,  id: "all",     label: "All Criteria (" + unlocked.length + ")" }
+            ].forEach(function (tb) {
+              var b = document.createElement("button");
+              b.type = "button";
+              b.className = "trk-meta-btn";
+              b.setAttribute("data-meta-mode", tb.id);
+              b.setAttribute("aria-pressed", metaShowAll === tb.all ? "true" : "false");
+              b.textContent = tb.label;
+              b.addEventListener("click", function () {
+                metaShowAll = tb.all;
+                renderChaseGoals(stats, wkStats, resetWin);
+              });
+              tabs.appendChild(b);
+            });
+            barRow.appendChild(tabs);
+            panel.appendChild(barRow);
+
+            var showList = metaShowAll ? unlocked : missing;
+            if (showList.length === 0) {
+              var dNote = document.createElement("div");
+              dNote.className = "trk-meta-done-note";
+              dNote.textContent = "✓ All unlocked criteria for " + selectedGoal.name + " are complete!";
+              panel.appendChild(dNote);
+            } else {
+              var mList = document.createElement("div");
+              mList.className = "trk-meta-list";
+              showList.forEach(function (r) {
+                var it = r.item;
+                var row = document.createElement("div");
+                row.className = "trk-meta-item" + (r.done ? " done" : "");
+                row.setAttribute("role", "button");
+                row.tabIndex = 0;
+
+                var openDetail = function () {
+                  if (openColSheetRef) {
+                    openColSheetRef({
+                      item: it,
+                      bucket: r.bucket,
+                      iconKey: r.bucket,
+                      isDone: function () { return isColDone(r.bucket, it); },
+                      isSynced: function () { return isColSynced(r.bucket, it); },
+                      toggle: function () {
+                        if (isColSynced(r.bucket, it)) return;
+                        if (trkState[r.bucket][it.key]) delete trkState[r.bucket][it.key];
+                        else trkState[r.bucket][it.key] = true;
+                        saveTracker();
+                        renderTracker(true);
+                      }
+                    });
+                  }
+                };
+                row.addEventListener("click", function (ev) {
+                  if (ev.target.closest("input, button, a")) return;
+                  openDetail();
+                });
+                row.addEventListener("keydown", function (ev) {
+                  if ((ev.key === "Enter" || ev.key === " ") && !ev.target.closest("input, button, a")) {
+                    ev.preventDefault();
+                    openDetail();
+                  }
+                });
+
+                var cb = document.createElement("input");
+                cb.type = "checkbox";
+                cb.className = "trk-check";
+                cb.checked = r.done;
+                cb.disabled = r.synced;
+                cb.setAttribute("aria-label", "Mark " + it.name + " complete");
+                cb.addEventListener("change", function () {
+                  if (cb.checked) trkState[r.bucket][it.key] = true;
+                  else delete trkState[r.bucket][it.key];
+                  saveTracker();
+                  renderTracker(true);
+                });
+
+                var main = document.createElement("div");
+                main.className = "trk-meta-item-main";
+                var nmEl = document.createElement("span");
+                nmEl.className = "trk-meta-item-name";
+                nmEl.textContent = it.name;
+                var subTxt = [r.note, it.where || it.source || it.layer || ""].filter(Boolean).join(" · ");
+                var subEl = document.createElement("span");
+                subEl.className = "trk-meta-item-sub";
+                subEl.textContent = subTxt;
+                main.appendChild(nmEl);
+                if (subTxt) main.appendChild(subEl);
+
+                var iActs = document.createElement("div");
+                iActs.className = "trk-meta-item-acts";
+                if (it.way) {
+                  var wb = document.createElement("button");
+                  wb.type = "button";
+                  wb.className = "trk-way-btn";
+                  wb.textContent = "/way";
+                  wb.title = it.way;
+                  wb.addEventListener("click", function (ev) {
+                    ev.stopPropagation();
+                    copyTextFeedback(it.way, wb, "/way");
+                  });
+                  iActs.appendChild(wb);
+                }
+                iActs.appendChild(makePinButton(makeWatchId("col", r.bucket, it.key), it.name));
+
+                row.appendChild(cb);
+                row.appendChild(main);
+                row.appendChild(iActs);
+                mList.appendChild(row);
+              });
+              panel.appendChild(mList);
+            }
+
+            strip.appendChild(panel);
+          }
         }
 
         function renderTracker(forceRender) {
