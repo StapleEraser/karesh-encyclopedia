@@ -1382,6 +1382,72 @@
       }
       .trk-scope-btn:hover { border-color: var(--line-strong); color: var(--ink); background: var(--bg-raise-hover); }
       .trk-scope-btn[aria-pressed="true"] { border-color: color-mix(in srgb, var(--gold) 55%, transparent); background: var(--gold-soft); color: var(--gold); }
+      .trk-pin-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.9rem;
+        height: 1.9rem;
+        border-radius: 7px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--ink-faint);
+        font-size: .96rem;
+        line-height: 1;
+        cursor: pointer;
+        opacity: .34;
+        padding: 0;
+        flex: 0 0 auto;
+        transition: opacity .14s ease, color .14s ease, background .14s ease, border-color .14s ease, transform .12s ease;
+      }
+      .trk-row:hover .trk-pin-btn,
+      .trk-row:focus-within .trk-pin-btn,
+      .trk-pin-btn:focus-visible { opacity: .9; }
+      .trk-pin-btn:hover { color: var(--gold); background: var(--gold-soft); border-color: color-mix(in srgb, var(--gold) 35%, transparent); opacity: 1; }
+      .trk-pin-btn.pinned {
+        opacity: 1;
+        color: var(--gold);
+        background: color-mix(in srgb, var(--gold) 14%, transparent);
+        border-color: color-mix(in srgb, var(--gold) 40%, transparent);
+      }
+      .trk-pin-btn.pinned:hover { background: color-mix(in srgb, var(--gold) 22%, transparent); }
+      .btn-pin-active {
+        border-color: color-mix(in srgb, var(--gold) 55%, transparent) !important;
+        background: color-mix(in srgb, var(--gold) 16%, var(--bg-raise)) !important;
+        color: var(--gold) !important;
+      }
+      .ht-pin-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: .2rem;
+        font-size: .68rem;
+        font-weight: 700;
+        letter-spacing: .04em;
+        color: var(--gold);
+        background: color-mix(in srgb, var(--gold) 14%, transparent);
+        border: 1px solid color-mix(in srgb, var(--gold) 36%, transparent);
+        border-radius: 999px;
+        padding: .08rem .46rem;
+        margin-right: .42rem;
+        vertical-align: middle;
+      }
+      .trk-wl-empty {
+        background: var(--bg-raise);
+        border: 1px dashed var(--line-strong);
+        border-radius: var(--radius);
+        padding: 1.5rem 1.35rem;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: .7rem;
+      }
+      .trk-wl-empty h4 { margin: 0; font-size: 1.05rem; color: var(--ink); }
+      .trk-wl-empty p { margin: 0; font-size: .88rem; color: var(--ink-soft); max-width: 48ch; line-height: 1.5; }
+      .trk-wl-presets { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: .35rem; }
+      @media (max-width: 640px) {
+        .trk-pin-btn { opacity: .68; width: 2.25rem; height: 2.25rem; }
+      }
       .trk-cat-groups { display: flex; flex-direction: column; gap: .72rem; }
       .trk-cat-section { display: flex; flex-direction: column; gap: .4rem; }
       .trk-cat-kicker {
@@ -5986,6 +6052,142 @@
           return out;
         }
 
+        var WATCHLIST_KEY = "karesh-watchlist-v1";
+        function loadWatchlist() {
+          try {
+            var raw = localStorage.getItem(WATCHLIST_KEY);
+            if (!raw) return {};
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+              var out = {};
+              Object.keys(parsed).forEach(function (k) { if (parsed[k]) out[k] = true; });
+              return out;
+            }
+          } catch (e) {}
+          return {};
+        }
+        var watchlistState = loadWatchlist();
+        function saveWatchlist() {
+          try { localStorage.setItem(WATCHLIST_KEY, JSON.stringify(watchlistState)); } catch (e) {}
+        }
+        function makeWatchId(kind, groupOrBucket, key) {
+          return kind + ":" + groupOrBucket + ":" + key;
+        }
+        function isWatched(wid) {
+          return !!(wid && watchlistState[wid]);
+        }
+        function toggleWatch(wid, skipRender) {
+          if (!wid) return false;
+          if (watchlistState[wid]) delete watchlistState[wid];
+          else watchlistState[wid] = true;
+          saveWatchlist();
+          if (!skipRender) renderTracker();
+          return !!watchlistState[wid];
+        }
+        function makePinButton(wid, itemName) {
+          var pinned = isWatched(wid);
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "trk-pin-btn" + (pinned ? " pinned" : "");
+          btn.setAttribute("aria-pressed", pinned ? "true" : "false");
+          btn.setAttribute("aria-label", (pinned ? "Unpin " : "Pin ") + itemName + " from Watchlist");
+          btn.title = pinned ? "Pinned to Watchlist (click to unpin)" : "Pin to Watchlist";
+          btn.textContent = pinned ? "★" : "☆";
+          btn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            toggleWatch(wid);
+          });
+          return btn;
+        }
+        function resolveWatchlistItems(resetWin) {
+          var items = [];
+          var missing = 0;
+          var doneCount = 0;
+          var colBuckets = ["mounts", "pets", "toys", "cosmetics", "achievements", "rares", "treasures", "loreObjects", "prowlers", "glyphs"];
+          colBuckets.forEach(function (bk) {
+            (COLLECTIBLES[bk] || []).forEach(function (it) {
+              var wid = makeWatchId("col", bk, it.key);
+              if (!isWatched(wid)) return;
+              var done = isColDone(bk, it);
+              var synced = isColSynced(bk, it);
+              if (companionCp >= 0 && companionCp < (it.shield || 0) && !done) return;
+              if (done) doneCount++; else missing++;
+              items.push({
+                wid: wid,
+                kind: "col",
+                bucket: bk,
+                iconKey: bk,
+                item: it,
+                done: done,
+                synced: synced
+              });
+            });
+          });
+          if (COLLECTIBLES.routines) {
+            var actCid = getActiveCharId();
+            [
+              { rg: "weekly", list: COLLECTIBLES.routines.weekly, cadence: "weekly", iconKey: "weekly" },
+              { rg: "devourer", list: COLLECTIBLES.routines.devourer, cadence: "weekly", iconKey: "devourer" },
+              { rg: "dailyRares", list: COLLECTIBLES.routines.dailyRares, cadence: "daily", iconKey: "daily" }
+            ].forEach(function (g) {
+              (g.list || []).forEach(function (it) {
+                var wid = makeWatchId("rout", g.rg, it.key);
+                if (!isWatched(wid)) return;
+                var done = isRoutineDoneForChar(it, g.cadence, resetWin, actCid);
+                var synced = isRoutineSyncedForChar(it, g.cadence, resetWin, actCid);
+                if (companionCp >= 0 && companionCp < (it.shield || 0) && !done) return;
+                if (done) doneCount++; else missing++;
+                items.push({
+                  wid: wid,
+                  kind: "rout",
+                  routineGroup: g.rg,
+                  cadence: g.cadence,
+                  bucket: "",
+                  iconKey: g.iconKey,
+                  item: it,
+                  done: done,
+                  synced: synced
+                });
+              });
+            });
+          }
+          return { items: items, total: items.length, missing: missing, done: doneCount };
+        }
+        function applyWatchlistPreset(presetId) {
+          if (presetId === "missing-mounts") {
+            (COLLECTIBLES.mounts || []).forEach(function (it) {
+              if (companionCp >= 0 && companionCp < (it.shield || 0)) return;
+              if (!isColDone("mounts", it)) watchlistState[makeWatchId("col", "mounts", it.key)] = true;
+            });
+          } else if (presetId === "daily-rares") {
+            ((COLLECTIBLES.routines && COLLECTIBLES.routines.dailyRares) || []).forEach(function (it) {
+              if (companionCp >= 0 && companionCp < (it.shield || 0)) return;
+              if (!getRoutineLiveStakes(it, "daily").lootDone) watchlistState[makeWatchId("rout", "dailyRares", it.key)] = true;
+            });
+          } else if (presetId === "shadanis") {
+            UNTETHERED_COIN_ITEMS.forEach(function (ci) {
+              var list = COLLECTIBLES[ci.bucket] || [];
+              for (var i = 0; i < list.length; i++) {
+                if (list[i].key === ci.key) {
+                  if (companionCp >= 0 && companionCp < (list[i].shield || 0)) break;
+                  if (!isColDone(ci.bucket, list[i])) watchlistState[makeWatchId("col", ci.bucket, ci.key)] = true;
+                  break;
+                }
+              }
+            });
+          }
+          saveWatchlist();
+          renderTracker();
+        }
+        function clearCompletedWatchlist(resetWin) {
+          var wl = resolveWatchlistItems(resetWin);
+          wl.items.forEach(function (entry) {
+            if (entry.done) delete watchlistState[entry.wid];
+          });
+          saveWatchlist();
+          renderTracker();
+        }
+
         var RESET_KEY = "karesh-reset-v1";
         var UNTETHERED_COIN_ITEMS = [
           { bucket: "mounts", key: "mnt-lavender-karroc", cost: 10 },
@@ -7237,9 +7439,41 @@
           if (!box || !COLLECTIBLES.routines) return;
           var activeCharId = getActiveCharId();
           var picks = [];
+          var pinnedKeys = {};
+
+          /* 0. User's Priority Watchlist (missing pinned collectibles & routines) */
+          var wlTonight = resolveWatchlistItems(resetWin);
+          var pinnedAdded = 0;
+          wlTonight.items.forEach(function (entry) {
+            if (entry.done || pinnedAdded >= 3) return;
+            var it = entry.item;
+            pinnedKeys[entry.wid] = true;
+            var isRout = entry.kind === "rout";
+            var stMins = isRout ? (getRoutineLiveStakes(it, entry.cadence).mins || 6) : 5;
+            var whyTxt = isRout
+              ? (getRoutineLiveStakes(it, entry.cadence).text || it.cadence || "Pinned reset target")
+              : ([it.source || it.group || it.layer || "", it.where || ""].filter(Boolean).join(" · ") || "Pinned K'aresh target");
+            picks.push({
+              score: 220 - pinnedAdded,
+              mins: stMins,
+              pinned: true,
+              name: it.name,
+              why: whyTxt,
+              way: it.way || "",
+              actionLabel: "Watchlist",
+              onGo: function () {
+                trkScope = "watchlist";
+                trkCat = "all";
+                if (typeof setActiveView === "function") setActiveView("tracker");
+                renderTracker(true);
+              }
+            });
+            pinnedAdded++;
+          });
 
           /* 1. High-value Weekly Core Chores with missing loot */
           (COLLECTIBLES.routines.weekly || []).forEach(function (it) {
+            if (pinnedKeys[makeWatchId("rout", "weekly", it.key)]) return;
             if (companionCp >= 0 && companionCp < (it.shield || 0)) return;
             if (isRoutineDoneForChar(it, "weekly", resetWin, activeCharId)) return;
             var st = getRoutineLiveStakes(it, "weekly");
@@ -7407,7 +7641,13 @@
             bd.className = "ht-body";
             var nm = document.createElement("div");
             nm.className = "ht-name";
-            nm.textContent = pk.name;
+            if (pk.pinned) {
+              var pb = document.createElement("span");
+              pb.className = "ht-pin-badge";
+              pb.textContent = "★ Pinned";
+              nm.appendChild(pb);
+            }
+            nm.appendChild(document.createTextNode(pk.name));
             var why = document.createElement("div");
             why.className = "ht-why";
             why.textContent = pk.why;
@@ -7653,7 +7893,8 @@
           trkDirty = false;
           renderChaseGoals(stats, wkStats, resetWin);
 
-          /* Scope pills: All · Story & Lore · Collectibles · Weekly Reset · Route Planner */
+          /* Scope pills: All · Story & Lore · Collectibles · Weekly Reset · Route Planner · Watchlist */
+          var wlInfo = resolveWatchlistItems(resetWin);
           if (scopeEl) {
             scopeEl.innerHTML = "";
             [
@@ -7661,7 +7902,8 @@
               { id: "story", label: "Story & Lore (" + stats.storyDone + "/" + stats.storyTotal + ")" },
               { id: "collectibles", label: "Collectibles (" + stats.colDone + "/" + stats.colTotal + ")" },
               { id: "weekly", label: "Weekly Reset (" + wkStats.weeklyDone + "/" + wkStats.weeklyTotal + ")" },
-              { id: "route", label: "Route Planner" }
+              { id: "route", label: "Route Planner" },
+              { id: "watchlist", label: "★ Watchlist (" + wlInfo.total + ")" }
             ].forEach(function (sc) {
               var sb = document.createElement("button");
               sb.type = "button";
@@ -7775,7 +8017,7 @@
 
           if (trkScope === "weekly") {
             appendCatSection("Weekly & Daily Reset Routines", wkStats.weeklyDone + wkStats.dayDone, wkStats.weeklyTotal + wkStats.dayTotal, wkStats.resetCats, "reset-grid");
-          } else if (trkScope !== "route") {
+          } else if (trkScope !== "route" && trkScope !== "watchlist") {
             if (trkScope === "all" || trkScope === "story") {
               appendCatSection("Story & Lore", stats.storyDone, stats.storyTotal, stats.storyCats, "");
             }
@@ -7784,13 +8026,13 @@
             }
           }
 
-          /* Weekly Reset Dashboard Banner vs Route Planner Banner vs Up Next Spotlight */
+          /* Weekly Reset Dashboard Banner vs Route Planner / Watchlist Banner vs Up Next Spotlight */
           if (bannerEl && upnextEl) {
             if (trkScope === "weekly") {
               bannerEl.hidden = false;
               upnextEl.hidden = true;
               renderResetBanner(bannerEl, resetWin, wkStats);
-            } else if (trkScope === "route") {
+            } else if (trkScope === "route" || trkScope === "watchlist") {
               bannerEl.hidden = false;
               upnextEl.hidden = true;
             } else {
@@ -7889,6 +8131,7 @@
             if (!lockedMsg && !isFn && rowsOrFn.length === 0) return;
             groupsRendered++;
             var det = document.createElement("details");
+            det.setAttribute("data-gid", gid);
             det.className = "trk-group" + (!lockedMsg && totalCount > 0 && doneCount === totalCount ? " is-done" : "");
             var isOpen = typeof trkOpenGroups[gid] === "boolean" ? trkOpenGroups[gid] : !!defaultOpen;
             det.open = isOpen;
@@ -8536,6 +8779,24 @@
             });
             acts.appendChild(togBtn);
 
+            var sheetWid = opts.watchId || (isRout
+              ? (it.key ? makeWatchId("rout", opts.iconKey === "daily" ? "dailyRares" : (opts.iconKey === "devourer" ? "devourer" : "weekly"), it.key) : "")
+              : (opts.bucket && it.key ? makeWatchId("col", opts.bucket, it.key) : ""));
+            if (sheetWid) {
+              var pinnedNow = isWatched(sheetWid);
+              var pinBtn = document.createElement("button");
+              pinBtn.type = "button";
+              pinBtn.id = "col-sheet-pin-btn";
+              pinBtn.className = "btn-secondary" + (pinnedNow ? " btn-pin-active" : "");
+              pinBtn.setAttribute("aria-pressed", pinnedNow ? "true" : "false");
+              pinBtn.textContent = pinnedNow ? "★ Pinned to Watchlist" : "☆ Pin to Watchlist";
+              pinBtn.addEventListener("click", function () {
+                toggleWatch(sheetWid);
+                openCollectibleSheet(opts);
+              });
+              acts.appendChild(pinBtn);
+            }
+
             if (primaryWh) {
               var whBtn = document.createElement("a");
               whBtn.className = "btn-secondary";
@@ -8877,6 +9138,7 @@
                   wha.addEventListener("click", function (ev) { ev.stopPropagation(); });
                   acts.appendChild(wha);
                 }
+                acts.appendChild(makePinButton(makeWatchId("col", bucket, it.key), it.name));
                 var chev = document.createElement("span");
                 chev.className = "trk-row-chev";
                 chev.setAttribute("aria-hidden", "true");
@@ -9233,6 +9495,8 @@
                   wha.addEventListener("click", function (ev) { ev.stopPropagation(); });
                   acts.appendChild(wha);
                 }
+                var routGrp = iconKey === "daily" ? "dailyRares" : (iconKey === "devourer" ? "devourer" : "weekly");
+                acts.appendChild(makePinButton(makeWatchId("rout", routGrp, it.key), it.name));
                 var chev = document.createElement("span");
                 chev.className = "trk-row-chev";
                 chev.setAttribute("aria-hidden", "true");
@@ -9341,6 +9605,8 @@
                   var done = isColDone(b.bucket, it);
                   if (done) return;
                   if (companionCp >= 0 && companionCp < (it.shield || 0)) return;
+                  var wid = makeWatchId("col", b.bucket, it.key);
+                  if (trkRouteFilter === "watchlist" && !isWatched(wid)) return;
                   var coords = parseWayCoords(it.way);
                   if (!coords) return;
                   var phase = isPhaseItem(it);
@@ -9352,6 +9618,7 @@
                   }
                   allStops.push({
                     kind: "col",
+                    watchId: wid,
                     bucket: b.bucket,
                     iconKey: b.bucket,
                     item: it,
@@ -9364,14 +9631,16 @@
             }
             if (includeRout && COLLECTIBLES.routines) {
               [
-                { list: COLLECTIBLES.routines.weekly, cadence: "weekly", iconKey: "weekly" },
-                { list: COLLECTIBLES.routines.devourer, cadence: "weekly", iconKey: "devourer" },
-                { list: COLLECTIBLES.routines.dailyRares, cadence: "daily", iconKey: "daily" }
+                { rg: "weekly", list: COLLECTIBLES.routines.weekly, cadence: "weekly", iconKey: "weekly" },
+                { rg: "devourer", list: COLLECTIBLES.routines.devourer, cadence: "weekly", iconKey: "devourer" },
+                { rg: "dailyRares", list: COLLECTIBLES.routines.dailyRares, cadence: "daily", iconKey: "daily" }
               ].forEach(function (rg) {
                 (rg.list || []).forEach(function (it) {
                   if (!it.way) return;
                   if (isRoutineDone(it, rg.cadence, resetWin)) return;
                   if (companionCp >= 0 && companionCp < (it.shield || 0)) return;
+                  var wid = makeWatchId("rout", rg.rg, it.key);
+                  if (trkRouteFilter === "watchlist" && !isWatched(wid)) return;
                   var coords = parseWayCoords(it.way);
                   if (!coords) return;
                   var phase = isPhaseItem(it);
@@ -9383,6 +9652,7 @@
                   }
                   allStops.push({
                     kind: "routine",
+                    watchId: wid,
                     bucket: "",
                     cadence: rg.cadence,
                     iconKey: rg.iconKey,
@@ -9486,6 +9756,7 @@
               fBar.className = "trk-route-filters";
               [
                 { id: "all", label: "All Missing" },
+                { id: "watchlist", label: "★ Watchlist Only" + (wlInfo.missing > 0 ? (" (" + wlInfo.missing + ")") : "") },
                 { id: "normal", label: "Normal Layer" },
                 { id: "phase", label: "Phase Diving Only" },
                 { id: "weekly", label: "Weekly & Daily Only" },
@@ -10154,6 +10425,7 @@
                     wha.addEventListener("click", function (ev) { ev.stopPropagation(); });
                     acts.appendChild(wha);
                   }
+                  if (st.watchId) acts.appendChild(makePinButton(st.watchId, it.name));
                   var chev = document.createElement("span");
                   chev.className = "trk-row-chev";
                   chev.setAttribute("aria-hidden", "true");
@@ -10166,6 +10438,292 @@
                 return rows;
               });
             });
+          }
+
+          /* 15. My Priority Hunt — Personal Watchlist (trkScope === "watchlist") */
+          if (trkScope === "watchlist") {
+            var wlFiltered = wlInfo.items.filter(function (entry) {
+              if (trkHideDone && entry.done) return false;
+              if (trkQuery) {
+                var it = entry.item;
+                var hay = [it.name, it.source, it.group, it.layer, it.cadence, it.where, it.how, it.reward, it.way].filter(Boolean).join(" ").toLowerCase();
+                if (hay.indexOf(trkQuery) === -1) return false;
+              }
+              return true;
+            });
+            var wlMissing = wlFiltered.filter(function (e) { return !e.done; });
+            var wlDone = wlFiltered.filter(function (e) { return e.done; });
+            var wlMissingWays = [];
+            var wlWaySeen = {};
+            wlMissing.forEach(function (e) {
+              if (e.item.way && !wlWaySeen[e.item.way]) {
+                wlWaySeen[e.item.way] = true;
+                wlMissingWays.push(e.item.way);
+              }
+            });
+
+            if (bannerEl) {
+              bannerEl.innerHTML = "";
+              var wTop = document.createElement("div");
+              wTop.className = "trk-reset-head";
+              var wHead = document.createElement("div");
+              wHead.className = "trk-reset-title-wrap";
+              var wKick = document.createElement("span");
+              wKick.className = "trk-reset-kicker";
+              wKick.textContent = "My Priority Hunt · Personal Watchlist";
+              var wTitle = document.createElement("h3");
+              wTitle.className = "trk-reset-title";
+              wTitle.id = "trk-wl-title";
+              wTitle.textContent = wlInfo.total > 0
+                ? (wlInfo.missing + " left to hunt · " + wlInfo.done + " owned (" + wlInfo.total + " pinned)")
+                : "Pin your priority K'aresh targets";
+              wHead.appendChild(wKick);
+              wHead.appendChild(wTitle);
+
+              var wCtrls = document.createElement("div");
+              wCtrls.className = "trk-reset-controls";
+              if (wlMissingWays.length > 0) {
+                var wCopyBtn = document.createElement("button");
+                wCopyBtn.type = "button";
+                wCopyBtn.className = "btn-primary";
+                wCopyBtn.id = "trk-wl-copy-way";
+                var wCopyLbl = "Copy Watchlist " + wlMissingWays.length + " /way";
+                wCopyBtn.textContent = wCopyLbl;
+                wCopyBtn.addEventListener("click", function () {
+                  copyTextFeedback(wlMissingWays.join("\n"), wCopyBtn, wCopyLbl);
+                });
+                wCtrls.appendChild(wCopyBtn);
+
+                var wMapBtn = document.createElement("button");
+                wMapBtn.type = "button";
+                wMapBtn.className = "btn-secondary";
+                wMapBtn.id = "trk-wl-plot-map";
+                wMapBtn.textContent = "Plot on Route Map →";
+                wMapBtn.addEventListener("click", function () {
+                  trkScope = "route";
+                  trkRouteFilter = "watchlist";
+                  renderTracker();
+                });
+                wCtrls.appendChild(wMapBtn);
+              }
+              if (wlInfo.done > 0) {
+                var wClrBtn = document.createElement("button");
+                wClrBtn.type = "button";
+                wClrBtn.className = "btn-secondary";
+                wClrBtn.id = "trk-wl-clear-done";
+                wClrBtn.textContent = "Clear Completed (" + wlInfo.done + ")";
+                wClrBtn.addEventListener("click", function () {
+                  clearCompletedWatchlist(resetWin);
+                });
+                wCtrls.appendChild(wClrBtn);
+              }
+              wTop.appendChild(wHead);
+              wTop.appendChild(wCtrls);
+              bannerEl.appendChild(wTop);
+            }
+
+            if (wlInfo.total === 0) {
+              var emp = document.createElement("div");
+              emp.className = "trk-wl-empty";
+              emp.id = "trk-wl-empty";
+              var eh = document.createElement("h4");
+              eh.textContent = "Your Priority Watchlist is empty";
+              var ep = document.createElement("p");
+              ep.textContent = "Click the ☆ star on any K'aresh collectible or weekly/daily routine to pin it here, boost it to the top of Home Tonight, and plot it on your Route Map — or start with a 1-click preset:";
+              var prRow = document.createElement("div");
+              prRow.className = "trk-wl-presets";
+              [
+                { id: "missing-mounts", label: "★ Pin Missing Mounts" },
+                { id: "daily-rares", label: "★ Pin Daily Rare Drops" },
+                { id: "shadanis", label: "★ Pin Shad'anis Sweep" }
+              ].forEach(function (pr) {
+                var pb = document.createElement("button");
+                pb.type = "button";
+                pb.className = "btn-secondary";
+                pb.setAttribute("data-wl-preset", pr.id);
+                pb.textContent = pr.label;
+                pb.addEventListener("click", function () { applyWatchlistPreset(pr.id); });
+                prRow.appendChild(pb);
+              });
+              emp.appendChild(eh);
+              emp.appendChild(ep);
+              emp.appendChild(prRow);
+              groupsFrag.appendChild(emp);
+              groupsRendered++;
+            } else {
+              function buildWlRows(list) {
+                var rows = [];
+                list.forEach(function (entry) {
+                  var it = entry.item;
+                  var isRout = entry.kind === "rout";
+                  var meta = (isRout && ROUTINE_ICONS[it.key]) || BUCKET_META[entry.iconKey] || BUCKET_META.mounts;
+                  var openDetail = function () {
+                    openCollectibleSheet({
+                      item: it,
+                      watchId: entry.wid,
+                      bucket: entry.bucket,
+                      iconKey: entry.iconKey,
+                      isRoutine: isRout,
+                      isDone: function () { return isRout ? isRoutineDoneForChar(it, entry.cadence, resetWin, getActiveCharId()) : isColDone(entry.bucket, it); },
+                      isSynced: function () { return isRout ? isRoutineSyncedForChar(it, entry.cadence, resetWin, getActiveCharId()) : isColSynced(entry.bucket, it); },
+                      toggle: function () {
+                        if (isRout) {
+                          var cid = getActiveCharId();
+                          if (isRoutineSyncedForChar(it, entry.cadence, resetWin, cid)) return;
+                          var cur = isRoutineDoneForChar(it, entry.cadence, resetWin, cid);
+                          setRoutineManualForChar(it, entry.cadence, cid, !cur);
+                          saveResetState();
+                        } else {
+                          if (isColSynced(entry.bucket, it)) return;
+                          if (trkState[entry.bucket][it.key]) delete trkState[entry.bucket][it.key];
+                          else trkState[entry.bucket][it.key] = true;
+                          saveTracker();
+                        }
+                        renderTracker();
+                      }
+                    });
+                  };
+
+                  var row = document.createElement("div");
+                  row.className = "trk-row clickable" + (entry.done ? " done" : "");
+                  row.setAttribute("role", "button");
+                  row.tabIndex = 0;
+                  row.addEventListener("click", function (ev) {
+                    if (ev.target.closest("input, button, a")) return;
+                    openDetail();
+                  });
+                  row.addEventListener("keydown", function (ev) {
+                    if ((ev.key === "Enter" || ev.key === " ") && !ev.target.closest("input, button, a")) {
+                      ev.preventDefault();
+                      openDetail();
+                    }
+                  });
+
+                  var cb = document.createElement("input");
+                  cb.type = "checkbox";
+                  cb.className = "trk-check";
+                  cb.checked = entry.done;
+                  cb.disabled = entry.synced;
+                  cb.setAttribute("aria-label", "Mark " + it.name + (isRout ? " complete" : " collected"));
+                  cb.addEventListener("change", function () {
+                    if (isRout) {
+                      setRoutineManualForChar(it, entry.cadence, getActiveCharId(), cb.checked);
+                      saveResetState();
+                    } else {
+                      if (cb.checked) trkState[entry.bucket][it.key] = true;
+                      else delete trkState[entry.bucket][it.key];
+                      saveTracker();
+                    }
+                    renderTracker();
+                  });
+
+                  var ico = document.createElement("span");
+                  ico.className = "trk-icon" + (meta.tone ? (" " + meta.tone) : "");
+                  ico.setAttribute("aria-hidden", "true");
+                  ico.appendChild(cloneSvg(meta.svg));
+
+                  var main = document.createElement("div");
+                  main.className = "trk-row-main";
+                  var top = document.createElement("div");
+                  top.className = "trk-row-top";
+                  var ttl = document.createElement("span");
+                  ttl.className = "trk-row-title";
+                  ttl.textContent = it.name;
+                  top.appendChild(ttl);
+
+                  if (entry.done) {
+                    var ob = document.createElement("span");
+                    ob.className = "trk-badge synced";
+                    ob.textContent = entry.synced ? "✓ Synced" : (isRout ? "✓ Done" : "✓ Owned");
+                    top.appendChild(ob);
+                  }
+                  if (it.reward) {
+                    var rb = document.createElement("span");
+                    rb.className = "trk-badge reward";
+                    rb.textContent = it.reward;
+                    top.appendChild(rb);
+                  }
+                  main.appendChild(top);
+
+                  var srcLbl = it.source || it.group || it.layer || it.cadence || "";
+                  if (srcLbl || it.where) {
+                    var mp = document.createElement("div");
+                    mp.className = "trk-meta-pills";
+                    if (srcLbl) {
+                      var sc = document.createElement("span");
+                      var st = getSourceTone(srcLbl);
+                      sc.className = "trk-src-chip" + (st ? (" " + st) : (isRout ? " s-event" : ""));
+                      sc.textContent = srcLbl;
+                      mp.appendChild(sc);
+                    }
+                    if (it.where) {
+                      var lc = document.createElement("span");
+                      lc.className = "trk-loc-chip";
+                      lc.appendChild(cloneSvg(PIN_SVG));
+                      lc.appendChild(document.createTextNode(it.where));
+                      mp.appendChild(lc);
+                    }
+                    main.appendChild(mp);
+                  }
+
+                  row.appendChild(cb);
+                  row.appendChild(ico);
+                  row.appendChild(main);
+
+                  var acts = document.createElement("div");
+                  acts.className = "trk-row-actions";
+                  if (it.way) {
+                    var wbtn = document.createElement("button");
+                    wbtn.type = "button";
+                    wbtn.className = "trk-way-btn";
+                    wbtn.appendChild(cloneSvg(PIN_SVG));
+                    var ws = document.createElement("span");
+                    ws.textContent = "/way";
+                    wbtn.appendChild(ws);
+                    wbtn.title = it.way;
+                    wbtn.addEventListener("click", function (ev) {
+                      ev.stopPropagation();
+                      copyTextFeedback(it.way, wbtn, "/way");
+                    });
+                    acts.appendChild(wbtn);
+                  }
+                  var whs = getWowheadLinks(it, entry.bucket);
+                  if (whs.length) {
+                    var wha = document.createElement("a");
+                    wha.className = "trk-wh-link";
+                    wha.href = whs[0].url;
+                    wha.target = "_blank";
+                    wha.rel = "noopener noreferrer";
+                    var whsLbl = document.createElement("span");
+                    whsLbl.textContent = "Wowhead";
+                    wha.appendChild(whsLbl);
+                    wha.appendChild(cloneSvg(EXT_SVG));
+                    wha.addEventListener("click", function (ev) { ev.stopPropagation(); });
+                    acts.appendChild(wha);
+                  }
+                  acts.appendChild(makePinButton(entry.wid, it.name));
+                  var chev = document.createElement("span");
+                  chev.className = "trk-row-chev";
+                  chev.setAttribute("aria-hidden", "true");
+                  chev.textContent = "›";
+                  acts.appendChild(chev);
+                  row.appendChild(acts);
+                  rows.push(row);
+                });
+                return rows;
+              }
+
+              if (wlMissing.length > 0) {
+                makeGroup("wl-missing", "★ Active Priority Targets", 0, wlMissing.length, true, null, null, function () {
+                  return buildWlRows(wlMissing);
+                });
+              }
+              if (wlDone.length > 0) {
+                makeGroup("wl-done", "✓ Completed Pins", wlDone.length, wlDone.length, wlMissing.length === 0, null, null, function () {
+                  return buildWlRows(wlDone);
+                });
+              }
+            }
           }
 
           groupsEl.appendChild(groupsFrag);
@@ -10673,6 +11231,7 @@
             exportedAt: new Date().toISOString(),
             tracker: trkState,
             reset: resetState,
+            watchlist: watchlistState,
             theme: document.documentElement.getAttribute("data-theme") || "dark"
           };
         }
@@ -10788,6 +11347,19 @@
             }
             getActiveCharId();
             saveResetState();
+          }
+          if (payload.watchlist && typeof payload.watchlist === "object" && !Array.isArray(payload.watchlist)) {
+            if (mode === "replace") {
+              var freshWl = {};
+              Object.keys(payload.watchlist).forEach(function (k) { if (payload.watchlist[k]) freshWl[k] = true; });
+              watchlistState = freshWl;
+            } else {
+              Object.keys(payload.watchlist).forEach(function (k) { if (payload.watchlist[k]) watchlistState[k] = true; });
+            }
+            saveWatchlist();
+          } else if (mode === "replace") {
+            watchlistState = {};
+            saveWatchlist();
           }
           renderTracker(true);
           if (typeof window.__kareshRenderExplorer === "function") window.__kareshRenderExplorer();
