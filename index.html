@@ -832,6 +832,73 @@
       .bk-msg { margin: .55rem 0 0; font-size: .82rem; font-weight: 600; min-height: 1.15rem; }
       .bk-msg.ok { color: var(--good); }
       .bk-msg.err { color: var(--danger); }
+      .bk-trophy-wrap { margin-bottom: .78rem; }
+      .bk-trophy-canvas {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1200 / 630;
+        display: block;
+        border-radius: 10px;
+        border: 1px solid color-mix(in srgb, var(--gold) 36%, var(--line));
+        box-shadow: 0 10px 26px rgba(0, 0, 0, .32);
+        background: #0d1017;
+      }
+      .bk-cmp-result { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+      .bk-cmp-head {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .55rem;
+        margin-bottom: .7rem;
+      }
+      @media (max-width: 540px) { .bk-cmp-head { grid-template-columns: 1fr; } }
+      .bk-cmp-side {
+        padding: .62rem .75rem;
+        border-radius: 10px;
+        background: var(--bg-raise);
+        border: 1px solid var(--line);
+      }
+      .bk-cmp-side.friend { border-color: color-mix(in srgb, var(--arcane) 35%, var(--line)); }
+      .bk-cmp-who { font-size: .68rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-faint); }
+      .bk-cmp-score { font-size: 1.05rem; font-weight: 700; color: var(--gold); margin-top: .14rem; font-variant-numeric: tabular-nums; }
+      .bk-cmp-side.friend .bk-cmp-score { color: var(--arcane); }
+      .bk-cmp-cats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: .42rem;
+        margin-bottom: .72rem;
+      }
+      @media (max-width: 600px) { .bk-cmp-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      .bk-cmp-cat {
+        padding: .42rem .55rem;
+        border-radius: 8px;
+        background: var(--bg-raise);
+        border: 1px solid var(--line);
+        font-size: .74rem;
+      }
+      .bk-cmp-cat-lbl { display: block; color: var(--ink-faint); font-size: .66rem; text-transform: uppercase; letter-spacing: .05em; }
+      .bk-cmp-cat-val { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+      .bk-cmp-list {
+        display: flex;
+        flex-direction: column;
+        gap: .36rem;
+        max-height: 15rem;
+        overflow-y: auto;
+        margin-top: .55rem;
+        padding-right: .18rem;
+      }
+      .bk-cmp-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem;
+        padding: .42rem .62rem;
+        border-radius: 8px;
+        background: var(--bg-raise);
+        border: 1px solid var(--line);
+        font-size: .8rem;
+      }
+      .bk-cmp-row-name { font-weight: 600; color: var(--ink); }
+      .bk-cmp-row-meta { font-size: .72rem; color: var(--ink-faint); }
 
       /* Lore Quiz Live Mastery Banner, Filters & Codex Links */
       .quiz-banner {
@@ -1314,6 +1381,24 @@
         background: var(--gold-soft);
         color: var(--gold);
       }
+      .reader-audio-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .45rem .8rem;
+        padding: .5rem .82rem;
+        margin-bottom: .9rem;
+        border-radius: 10px;
+        background: color-mix(in srgb, var(--arcane) 9%, var(--bg-sink));
+        border: 1px solid color-mix(in srgb, var(--arcane) 32%, var(--line));
+        font-size: .8rem;
+        color: var(--ink-soft);
+      }
+      .reader-audio-bar[hidden] { display: none; }
+      .reader-audio-status { display: inline-flex; align-items: center; gap: .45rem; font-weight: 600; color: var(--arcane); }
+      .reader-audio-acts { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+      .reader-audio-auto { display: inline-flex; align-items: center; gap: .32rem; font-size: .75rem; color: var(--ink-soft); cursor: pointer; }
 
       .trail-stepper {
         display: flex;
@@ -2941,11 +3026,14 @@
                   <button type="button" class="sheet-back" id="codex-back" hidden></button>
                   <div class="reader-toolbar" id="reader-toolbar">
                     <span class="reader-time-pill" id="codex-readtime">~1 min read</span>
+                    <button type="button" class="reader-ctrl-btn" id="reader-listen-btn" aria-pressed="false" title="Listen to this K'aresh lore dossier aloud">🔊 Listen</button>
+                    <button type="button" class="reader-ctrl-btn" id="reader-rate-btn" title="Change narration speed" hidden>1.0×</button>
                     <button type="button" class="reader-ctrl-btn" id="reader-size-dec" title="Decrease reading text size" aria-label="Decrease reading text size">A−</button>
                     <button type="button" class="reader-ctrl-btn" id="reader-size-inc" title="Increase reading text size" aria-label="Increase reading text size">A+</button>
                     <button type="button" class="reader-ctrl-btn" id="reader-focus-btn" aria-pressed="false" title="Toggle distraction-free Focus Reader mode">Focus</button>
                   </div>
                 </div>
+                <div class="reader-audio-bar" id="reader-audio-bar" hidden></div>
                 <div class="trail-stepper" id="codex-trail-stepper" hidden></div>
                 <div class="codex-badges">
                   <span class="kind" id="codex-kind"></span>
@@ -4084,6 +4172,7 @@
         if (typeof updateCodexReadTime === "function") updateCodexReadTime(id);
         if (typeof renderTrailStepper === "function") renderTrailStepper(id);
         if (typeof renderLoreTrails === "function") renderLoreTrails();
+        if (typeof onCodexAudioEntryChange === "function") onCodexAudioEntryChange(id, opts);
       }
       if (codexBack) {
         codexBack.addEventListener("click", function () {
@@ -4575,6 +4664,183 @@
         if (ev.key === "Escape" && codexWorkspaceEl && codexWorkspaceEl.classList.contains("focus-mode") && !(sheet && sheet.classList.contains("open"))) {
           setReaderFocus(false);
         }
+      });
+
+      /* ---------- Focus Reader Audio Companion (Web Speech API, Spoiler-Shield Safe) ---------- */
+      var AUDIO_RATE_KEY = "karesh-audio-rate-v1";
+      var AUDIO_RATES = [1.0, 1.25, 1.5, 0.9];
+      var audioRateIdx = 0;
+      try {
+        var savedRate = parseFloat(localStorage.getItem(AUDIO_RATE_KEY));
+        var rIdx = AUDIO_RATES.indexOf(savedRate);
+        if (rIdx >= 0) audioRateIdx = rIdx;
+      } catch (e) {}
+      var readerListenBtn = document.getElementById("reader-listen-btn");
+      var readerRateBtn = document.getElementById("reader-rate-btn");
+      var readerAudioBar = document.getElementById("reader-audio-bar");
+      var audioSupported = typeof window !== "undefined" && "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function";
+      var audioActive = false;
+      var audioPaused = false;
+      var audioAutoNext = true;
+      var audioSpeakingId = null;
+
+      if (!audioSupported && readerListenBtn) {
+        readerListenBtn.hidden = true;
+      }
+      function updateAudioRateBtn() {
+        if (!readerRateBtn) return;
+        readerRateBtn.textContent = AUDIO_RATES[audioRateIdx].toFixed(AUDIO_RATES[audioRateIdx] % 1 === 0 ? 1 : 2).replace(/0$/, "") + "×";
+      }
+      updateAudioRateBtn();
+
+      function buildDossierSpeechText(id) {
+        var e = byId[id];
+        if (!e) return "";
+        var gated = entryGated(id);
+        var parts = [e.name + "."];
+        if (e.sub) parts.push(e.sub + ".");
+        if (e.who) parts.push("Who or what this is. " + e.who);
+        if (e.why) parts.push("Why it matters. " + e.why);
+        if (!gated && e.last) parts.push("What they did last. " + e.last);
+        else if (gated) parts.push("Further details are currently hidden by your Spoiler Shield.");
+        return parts.join(" ").replace(/\s+/g, " ").trim();
+      }
+      function renderAudioBar() {
+        if (!readerAudioBar || !readerListenBtn) return;
+        readerListenBtn.setAttribute("aria-pressed", audioActive ? "true" : "false");
+        readerListenBtn.textContent = audioActive ? (audioPaused ? "▶ Resume" : "⏹ Stop") : "🔊 Listen";
+        if (readerRateBtn) readerRateBtn.hidden = !audioActive;
+        if (!audioActive) {
+          readerAudioBar.hidden = true;
+          readerAudioBar.innerHTML = "";
+          return;
+        }
+        var e = byId[audioSpeakingId || codexSelectedId];
+        var tr = typeof getActiveTrailObj === "function" ? getActiveTrailObj() : null;
+        readerAudioBar.hidden = false;
+        readerAudioBar.innerHTML = "";
+
+        var st = document.createElement("span");
+        st.className = "reader-audio-status";
+        st.id = "reader-audio-status";
+        st.textContent = (audioPaused ? "⏸ Paused · " : "🔊 Narrating · ") + (e ? e.name : "K'aresh Dossier") + " (" + AUDIO_RATES[audioRateIdx] + "×)";
+
+        var acts = document.createElement("div");
+        acts.className = "reader-audio-acts";
+        if (tr) {
+          var autoLbl = document.createElement("label");
+          autoLbl.className = "reader-audio-auto";
+          var autoCb = document.createElement("input");
+          autoCb.type = "checkbox";
+          autoCb.id = "reader-audio-autonext";
+          autoCb.checked = audioAutoNext;
+          autoCb.addEventListener("change", function () { audioAutoNext = !!autoCb.checked; });
+          autoLbl.appendChild(autoCb);
+          autoLbl.appendChild(document.createTextNode("Auto-next trail chapter"));
+          acts.appendChild(autoLbl);
+        }
+        var pauseBtn = document.createElement("button");
+        pauseBtn.type = "button";
+        pauseBtn.className = "reader-ctrl-btn";
+        pauseBtn.id = "reader-audio-pause";
+        pauseBtn.textContent = audioPaused ? "Resume" : "Pause";
+        pauseBtn.addEventListener("click", function () {
+          if (!audioSupported || !audioActive) return;
+          try {
+            if (audioPaused) { window.speechSynthesis.resume(); audioPaused = false; }
+            else { window.speechSynthesis.pause(); audioPaused = true; }
+          } catch (err) {}
+          renderAudioBar();
+        });
+        var stopBtn = document.createElement("button");
+        stopBtn.type = "button";
+        stopBtn.className = "reader-ctrl-btn";
+        stopBtn.id = "reader-audio-stop";
+        stopBtn.textContent = "Stop";
+        stopBtn.addEventListener("click", function () { stopCodexAudio(); });
+        acts.appendChild(pauseBtn);
+        acts.appendChild(stopBtn);
+
+        readerAudioBar.appendChild(st);
+        readerAudioBar.appendChild(acts);
+      }
+      function stopCodexAudio() {
+        audioActive = false;
+        audioPaused = false;
+        audioSpeakingId = null;
+        if (audioSupported) {
+          try { window.speechSynthesis.cancel(); } catch (err) {}
+        }
+        renderAudioBar();
+      }
+      function startCodexAudio(id) {
+        if (!audioSupported) return;
+        var targetId = id || codexSelectedId;
+        var text = buildDossierSpeechText(targetId);
+        if (!text) return;
+        try { window.speechSynthesis.cancel(); } catch (err) {}
+        audioActive = true;
+        audioPaused = false;
+        audioSpeakingId = targetId;
+        renderAudioBar();
+        try {
+          var utt = new SpeechSynthesisUtterance(text);
+          utt.rate = AUDIO_RATES[audioRateIdx];
+          utt.onend = function () {
+            if (!audioActive || audioSpeakingId !== targetId) return;
+            var tr = typeof getActiveTrailObj === "function" ? getActiveTrailObj() : null;
+            if (tr && audioAutoNext) {
+              var idx = tr.ids.indexOf(targetId);
+              if (idx >= 0 && idx < tr.ids.length - 1) {
+                var nextId = tr.ids[idx + 1];
+                selectCodexEntry(nextId, { userAction: true, fromAudioAuto: true });
+                startCodexAudio(nextId);
+                return;
+              }
+            }
+            stopCodexAudio();
+          };
+          utt.onerror = function (ev) {
+            if (audioSpeakingId !== targetId) return;
+            var errCode = ev && ev.error ? String(ev.error) : "";
+            if (errCode === "canceled" || errCode === "interrupted") return;
+            if (readerAudioBar && audioActive) {
+              var stEl = document.getElementById("reader-audio-status");
+              if (stEl) stEl.textContent = "⚠ No system speech voice available in this browser";
+            }
+          };
+          window.speechSynthesis.speak(utt);
+        } catch (err) {}
+      }
+      function onCodexAudioEntryChange(id, opts) {
+        if (audioActive && !(opts && opts.fromAudioAuto) && id !== audioSpeakingId) {
+          stopCodexAudio();
+        }
+      }
+      if (readerListenBtn) {
+        readerListenBtn.addEventListener("click", function () {
+          if (!audioSupported) return;
+          if (audioActive && audioPaused) {
+            try { window.speechSynthesis.resume(); } catch (err) {}
+            audioPaused = false;
+            renderAudioBar();
+          } else if (audioActive) {
+            stopCodexAudio();
+          } else {
+            startCodexAudio(codexSelectedId);
+          }
+        });
+      }
+      if (readerRateBtn) {
+        readerRateBtn.addEventListener("click", function () {
+          audioRateIdx = (audioRateIdx + 1) % AUDIO_RATES.length;
+          try { localStorage.setItem(AUDIO_RATE_KEY, String(AUDIO_RATES[audioRateIdx])); } catch (e) {}
+          updateAudioRateBtn();
+          if (audioActive) startCodexAudio(audioSpeakingId || codexSelectedId);
+        });
+      }
+      window.addEventListener("beforeunload", function () {
+        if (audioActive) stopCodexAudio();
       });
 
       function estimateEntryReadMins(e) {
@@ -13165,6 +13431,545 @@
           }
         }
 
+        var bkComparePayload = null;
+        var bkCompareTab = "coop"; /* coop | you | friend */
+
+        function buildEffectiveTrackerSnapshot() {
+          var snap = blankTrackerState();
+          (QUEST_MAP || []).forEach(function (q) { if (isQuestDone(q.id)) snap.quests[String(q.id)] = true; });
+          (CATCHUP_ITEMS || []).forEach(function (c) { if (isCatchupDone(c)) snap.catchup[c.key] = true; });
+          (BOSS_ITEMS || []).forEach(function (b) { if (isBossDone(b)) snap.bosses[b.key] = true; });
+          (ENTRIES || []).forEach(function (e) { if (isCodexDone(e.id)) snap.codex[e.id] = true; });
+          (QUIZ || []).forEach(function (_, qi) { if (isQuizDone(qi)) snap.quiz[String(qi)] = true; });
+          ["mounts", "pets", "toys", "cosmetics", "achievements", "rares", "treasures", "loreObjects", "prowlers", "glyphs"].forEach(function (bk) {
+            (COLLECTIBLES[bk] || []).forEach(function (it) {
+              if (isColDone(bk, it)) snap[bk][it.key] = true;
+            });
+          });
+          return snap;
+        }
+
+        function getActiveProfileMeta() {
+          var cid = getActiveCharId();
+          var ch = resetState.chars && resetState.chars[cid];
+          var nm = (ch && ch.name && ch.name !== "Main") ? (ch.name + (ch.realm ? ("-" + ch.realm) : "")) : "K'aresh Warband";
+          var cls = (ch && ch.classFile) || "PALADIN";
+          return {
+            name: nm,
+            classFile: cls,
+            trustRenown: getSyncedRenown(2658),
+            vandalRenown: getSyncedRenown(2736)
+          };
+        }
+
+        function buildComparePayload() {
+          return {
+            v: 2,
+            app: "karesh-codex",
+            exportedAt: new Date().toISOString(),
+            profile: getActiveProfileMeta(),
+            tracker: buildEffectiveTrackerSnapshot()
+          };
+        }
+
+        function buildCompareShareUrl() {
+          var code = encodeSyncCode(buildComparePayload());
+          var base = (window.location && window.location.protocol && window.location.protocol.indexOf("http") === 0)
+            ? (window.location.origin + window.location.pathname)
+            : "https://stapleeraser.github.io/karesh-encyclopedia/";
+          return base + "#compare=" + encodeURIComponent(code);
+        }
+
+        function buildDemoComparePayload() {
+          var trk = blankTrackerState();
+          ["84956", "84967", "84910", "85036", "85037"].forEach(function (q) { trk.quests[q] = true; });
+          ["venari", "karesh", "dimensius", "xalatath", "tazavesh", "ecodomes"].forEach(function (id) { trk.codex[id] = true; });
+          ["mnt-blue-barry", "mnt-ruby-void-creeper", "mnt-terror-of-the-wastes", "mnt-lavender-karroc", "mnt-acidic-void-creeper"].forEach(function (k) { trk.mounts[k] = true; });
+          ["pet-mr-long-legs", "pet-ixthal-observling", "pet-hekatarnos", "pet-palekti"].forEach(function (k) { trk.pets[k] = true; });
+          ["toy-post-hearthstone", "toy-guise-phase-diver", "toy-chowdars-ribbon"].forEach(function (k) { trk.toys[k] = true; });
+          ["rare-chowdar", "rare-sozer", "rare-grubber", "rare-hekatamos"].forEach(function (k) { trk.rares[k] = true; });
+          ["glyph-42712", "glyph-42713", "glyph-42714", "glyph-42715"].forEach(function (k) { trk.glyphs[k] = true; });
+          ["cat-ct", "cat-empurror", "cat-mar"].forEach(function (k) { trk.prowlers[k] = true; });
+          ["tr-85959", "tr-86416", "tr-85837", "tr-86492", "tr-86301"].forEach(function (k) { trk.treasures[k] = true; });
+          return {
+            v: 2,
+            app: "karesh-codex",
+            exportedAt: new Date().toISOString(),
+            profile: { name: "Aurelia-Stormrage (Demo)", classFile: "PALADIN", trustRenown: 14, vandalRenown: 7 },
+            tracker: trk
+          };
+        }
+
+        function extractCodeFromInput(raw) {
+          var s = String(raw || "").trim();
+          var idx = s.indexOf("#compare=");
+          if (idx !== -1) {
+            s = s.slice(idx + 9).split("&")[0];
+            try { s = decodeURIComponent(s); } catch (e) {}
+          }
+          return s;
+        }
+
+        function drawRoundRect(ctx, x, y, w, h, r) {
+          var rr = Math.min(r, w / 2, h / 2);
+          ctx.beginPath();
+          ctx.moveTo(x + rr, y);
+          ctx.arcTo(x + w, y, x + w, y + h, rr);
+          ctx.arcTo(x + w, y + h, x, y + h, rr);
+          ctx.arcTo(x, y + h, x, y, rr);
+          ctx.arcTo(x, y, x + w, y, rr);
+          ctx.closePath();
+        }
+
+        function drawTrophyCanvas(canvas, stats, wk, coins) {
+          if (!canvas || !canvas.getContext) return;
+          var ctx = canvas.getContext("2d");
+          var W = 1200;
+          var H = 630;
+          canvas.width = W;
+          canvas.height = H;
+
+          /* Deep obsidian star-chart backdrop */
+          var bg = ctx.createLinearGradient(0, 0, W, H);
+          bg.addColorStop(0, "#0b0e15");
+          bg.addColorStop(0.52, "#111622");
+          bg.addColorStop(1, "#0a0d14");
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, W, H);
+
+          /* Subtle celestial gold & arcane teal radial glows */
+          var g1 = ctx.createRadialGradient(255, 315, 20, 255, 315, 300);
+          g1.addColorStop(0, "rgba(229, 188, 103, 0.16)");
+          g1.addColorStop(1, "rgba(229, 188, 103, 0)");
+          ctx.fillStyle = g1;
+          ctx.fillRect(0, 0, W, H);
+
+          var g2 = ctx.createRadialGradient(960, 140, 20, 960, 140, 360);
+          g2.addColorStop(0, "rgba(79, 209, 217, 0.12)");
+          g2.addColorStop(1, "rgba(79, 209, 217, 0)");
+          ctx.fillStyle = g2;
+          ctx.fillRect(0, 0, W, H);
+
+          /* Deterministic subtle starfield dots */
+          ctx.fillStyle = "rgba(244, 240, 232, 0.22)";
+          for (var si = 0; si < 42; si++) {
+            var sx = ((si * 197 + 83) % (W - 60)) + 30;
+            var sy = ((si * 131 + 47) % (H - 60)) + 30;
+            var sr = (si % 3 === 0) ? 1.8 : 1.1;
+            ctx.beginPath();
+            ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          /* Outer & inner gilded frames */
+          ctx.strokeStyle = "rgba(229, 188, 103, 0.42)";
+          ctx.lineWidth = 2;
+          drawRoundRect(ctx, 20, 20, W - 40, H - 40, 20);
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+          ctx.lineWidth = 1;
+          drawRoundRect(ctx, 30, 30, W - 60, H - 60, 14);
+          ctx.stroke();
+
+          var prof = getActiveProfileMeta();
+          var clsCol = getClassColor(prof.classFile);
+
+          /* Header kicker + profile title */
+          ctx.fillStyle = "#4fd1d9";
+          ctx.font = "700 16px Inter, system-ui, sans-serif";
+          ctx.fillText("K'ARESH LORE CODEX  ·  PATCH 11.2 TROPHY CARD", 58, 76);
+
+          ctx.fillStyle = "#f4f0e8";
+          ctx.font = "700 34px Cinzel, Georgia, serif";
+          ctx.fillText(prof.name, 58, 120);
+
+          /* Date & class pill on top right */
+          var dateStr = new Date().toISOString().slice(0, 10);
+          ctx.textAlign = "right";
+          ctx.fillStyle = clsCol;
+          ctx.font = "700 16px Inter, system-ui, sans-serif";
+          ctx.fillText(prof.trustRenown > 0 ? ("K'aresh Trust R" + prof.trustRenown + (prof.vandalRenown > 0 ? ("  ·  Vandals R" + prof.vandalRenown) : "")) : "Warband Snapshot", W - 58, 76);
+          ctx.fillStyle = "rgba(244, 240, 232, 0.52)";
+          ctx.font = "500 15px Inter, system-ui, sans-serif";
+          ctx.fillText("Verified " + dateStr, W - 58, 104);
+          ctx.textAlign = "left";
+
+          /* Divider line */
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+          ctx.beginPath();
+          ctx.moveTo(58, 142);
+          ctx.lineTo(W - 58, 142);
+          ctx.stroke();
+
+          /* Left Column: Glowing Completion Ring */
+          var cx = 235;
+          var cy = 348;
+          var rad = 118;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.09)";
+          ctx.lineWidth = 20;
+          ctx.stroke();
+
+          var pctFrac = Math.max(0, Math.min(1, stats.total ? (stats.done / stats.total) : 0));
+          var ringGrad = ctx.createLinearGradient(cx - rad, cy - rad, cx + rad, cy + rad);
+          ringGrad.addColorStop(0, "#e5bc67");
+          ringGrad.addColorStop(1, "#4fd1d9");
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * pctFrac));
+          ctx.strokeStyle = ringGrad;
+          ctx.lineWidth = 20;
+          ctx.lineCap = "round";
+          ctx.stroke();
+
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#f4f0e8";
+          ctx.font = "700 54px Cinzel, Georgia, serif";
+          ctx.fillText(stats.pct + "%", cx, cy + 10);
+          ctx.fillStyle = "#e5bc67";
+          ctx.font = "600 18px Inter, system-ui, sans-serif";
+          ctx.fillText(stats.done + " / " + stats.total + " COMPLETE", cx, cy + 44);
+          ctx.fillStyle = "rgba(244, 240, 232, 0.55)";
+          ctx.font = "500 14px Inter, system-ui, sans-serif";
+          ctx.fillText("Permanent K'aresh Progress", cx, cy + 162);
+          ctx.textAlign = "left";
+
+          /* Right Column: 4 Crisp Progress Bars */
+          var rx = 430;
+          var rw = 710;
+          var mntDone = (COLLECTIBLES.mounts || []).filter(function (x) { return isColDone("mounts", x); }).length;
+          var mntTot = (COLLECTIBLES.mounts || []).length;
+          var petDone = (COLLECTIBLES.pets || []).filter(function (x) { return isColDone("pets", x); }).length;
+          var petTot = (COLLECTIBLES.pets || []).length;
+          var bars = [
+            { lbl: "Story & Lore (Quests, Codex & Bosses)", done: stats.storyDone, tot: stats.storyTotal, col: "#4fd1d9" },
+            { lbl: "Patch 11.2 Collectibles (Mounts, Pets, Rares & Secrets)", done: stats.colDone, tot: stats.colTotal, col: "#e5bc67" },
+            { lbl: "Mounts (" + mntDone + "/" + mntTot + ") & Battle Pets (" + petDone + "/" + petTot + ")", done: mntDone + petDone, tot: mntTot + petTot, col: "#a78bfa" },
+            { lbl: "Weekly Reset (" + (resetState.region || "US") + ") · Shad'anis " + (coins.need === 0 ? "66/66 ✓" : (coins.need + " coins left")), done: wk.weeklyDone, tot: wk.weeklyTotal || 10, col: "#68d391" }
+          ];
+          bars.forEach(function (b, bi) {
+            var by = 186 + bi * 66;
+            ctx.fillStyle = "#f4f0e8";
+            ctx.font = "600 16px Inter, system-ui, sans-serif";
+            ctx.fillText(b.lbl, rx, by);
+            ctx.textAlign = "right";
+            ctx.fillStyle = b.col;
+            ctx.font = "700 16px Inter, system-ui, sans-serif";
+            ctx.fillText(b.done + " / " + b.tot, rx + rw, by);
+            ctx.textAlign = "left";
+
+            drawRoundRect(ctx, rx, by + 12, rw, 14, 7);
+            ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
+            ctx.fill();
+
+            var fillW = b.tot > 0 ? Math.max(b.done > 0 ? 14 : 0, Math.round((b.done / b.tot) * rw)) : 0;
+            if (fillW > 0) {
+              drawRoundRect(ctx, rx, by + 12, fillW, 14, 7);
+              ctx.fillStyle = b.col;
+              ctx.fill();
+            }
+          });
+
+          /* Bottom Right: 4 Chase Trophy Badges + Featured Owned Mounts */
+          var rares19 = (COLLECTIBLES.rares || []).filter(function (r) { return r.layer !== "Devourer Attack Boss"; });
+          var raresDone = rares19.filter(function (r) { return isColDone("rares", r); }).length;
+          var glyDone = (COLLECTIBLES.glyphs || []).filter(function (g) { return isColDone("glyphs", g); }).length;
+          var trsDone = (COLLECTIBLES.treasures || []).filter(function (t) { return isColDone("treasures", t); }).length;
+          var loreDone = (COLLECTIBLES.loreObjects || []).filter(function (l) { return isColDone("loreObjects", l); }).length;
+
+          var badges = [
+            { t: "Rares #42761", v: raresDone + "/" + rares19.length, ok: raresDone >= rares19.length },
+            { t: "Glyphs #42727", v: glyDone + "/" + (COLLECTIBLES.glyphs || []).length, ok: glyDone >= (COLLECTIBLES.glyphs || []).length },
+            { t: "Treasures #42741", v: trsDone + "/" + (COLLECTIBLES.treasures || []).length, ok: trsDone >= (COLLECTIBLES.treasures || []).length },
+            { t: "Lore #60890", v: loreDone + "/" + (COLLECTIBLES.loreObjects || []).length, ok: loreDone >= (COLLECTIBLES.loreObjects || []).length }
+          ];
+          var bw = 166;
+          badges.forEach(function (bgItem, idx) {
+            var bx = rx + idx * (bw + 15);
+            var by = 456;
+            drawRoundRect(ctx, bx, by, bw, 62, 10);
+            ctx.fillStyle = bgItem.ok ? "rgba(104, 211, 145, 0.14)" : "rgba(255, 255, 255, 0.045)";
+            ctx.fill();
+            ctx.strokeStyle = bgItem.ok ? "rgba(104, 211, 145, 0.5)" : "rgba(255, 255, 255, 0.1)";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            ctx.fillStyle = "rgba(244, 240, 232, 0.62)";
+            ctx.font = "600 12px Inter, system-ui, sans-serif";
+            ctx.fillText(bgItem.t, bx + 14, by + 24);
+            ctx.fillStyle = bgItem.ok ? "#68d391" : "#e5bc67";
+            ctx.font = "700 18px Inter, system-ui, sans-serif";
+            ctx.fillText(bgItem.v + (bgItem.ok ? " ✓" : ""), bx + 14, by + 48);
+          });
+
+          /* Featured owned mounts line + clean separated footer URL */
+          var ownedMounts = (COLLECTIBLES.mounts || []).filter(function (m) { return isColDone("mounts", m); }).map(function (m) { return m.name; });
+          ctx.fillStyle = "rgba(244, 240, 232, 0.72)";
+          ctx.font = "500 14px Inter, system-ui, sans-serif";
+          var featTxt = ownedMounts.length > 0
+            ? ("Featured Mounts: " + ownedMounts.slice(0, 3).join("  ·  ") + (ownedMounts.length > 3 ? ("  +" + (ownedMounts.length - 3) + " more") : ""))
+            : "Fresh K'aresh Expedition · Open Tracker → ⚡ Quick Wins to start your route";
+          ctx.fillText(featTxt, rx, 548, rw);
+
+          ctx.fillStyle = "rgba(244, 240, 232, 0.36)";
+          ctx.font = "500 13px Inter, system-ui, sans-serif";
+          ctx.fillText("100% Offline · Zero-Server Verified Warband Card", 58, 580);
+
+          ctx.textAlign = "right";
+          ctx.fillStyle = "rgba(229, 188, 103, 0.72)";
+          ctx.font = "600 13px Inter, system-ui, sans-serif";
+          ctx.fillText("stapleeraser.github.io/karesh-encyclopedia", W - 58, 580);
+          ctx.textAlign = "left";
+        }
+
+        function computeCompareDiff(friendPayload) {
+          var youSnap = buildEffectiveTrackerSnapshot();
+          var frTrk = (friendPayload && friendPayload.tracker && typeof friendPayload.tracker === "object") ? friendPayload.tracker : {};
+          var buckets = [
+            { bk: "mounts", lbl: "Mounts" },
+            { bk: "pets", lbl: "Pets" },
+            { bk: "toys", lbl: "Toys" },
+            { bk: "cosmetics", lbl: "Cosmetics" },
+            { bk: "rares", lbl: "Rares" },
+            { bk: "treasures", lbl: "Treasures" },
+            { bk: "achievements", lbl: "Achievements" },
+            { bk: "loreObjects", lbl: "Lore Books" },
+            { bk: "prowlers", lbl: "Purrkins" },
+            { bk: "glyphs", lbl: "Glyphs" }
+          ];
+          var coopMissing = [];
+          var onlyYou = [];
+          var onlyFriend = [];
+          var catRows = [];
+          var youCol = 0, frCol = 0, colTot = 0;
+
+          buckets.forEach(function (b) {
+            var arr = COLLECTIBLES[b.bk] || [];
+            var yd = 0, fd = 0;
+            arr.forEach(function (it) {
+              var yHas = !!(youSnap[b.bk] && youSnap[b.bk][it.key]);
+              var fHas = !!(frTrk[b.bk] && frTrk[b.bk][it.key]);
+              if (yHas) yd++;
+              if (fHas) fd++;
+              if (companionCp >= 0 && companionCp < (it.shield || 0)) return;
+              var rec = { bucket: b.bk, catLabel: b.lbl, item: it, wid: makeWatchId("col", b.bk, it.key) };
+              if (!yHas && !fHas) coopMissing.push(rec);
+              else if (yHas && !fHas) onlyYou.push(rec);
+              else if (!yHas && fHas) onlyFriend.push(rec);
+            });
+            youCol += yd;
+            frCol += fd;
+            colTot += arr.length;
+            if (["mounts", "pets", "toys", "cosmetics", "rares", "treasures", "achievements", "glyphs"].indexOf(b.bk) !== -1) {
+              catRows.push({ lbl: b.lbl, you: yd, friend: fd, tot: arr.length });
+            }
+          });
+
+          function countStoryFromSnap(sn) {
+            var n = 0;
+            (QUEST_MAP || []).forEach(function (q) { if (sn.quests && sn.quests[String(q.id)]) n++; });
+            (CATCHUP_ITEMS || []).forEach(function (c) { if (sn.catchup && sn.catchup[c.key]) n++; });
+            (BOSS_ITEMS || []).forEach(function (b) { if (sn.bosses && sn.bosses[b.key]) n++; });
+            (ENTRIES || []).forEach(function (e) { if (sn.codex && sn.codex[e.id]) n++; });
+            (QUIZ || []).forEach(function (_, qi) { if (sn.quiz && sn.quiz[String(qi)]) n++; });
+            return n;
+          }
+          var storyTot = (QUEST_MAP || []).length + (CATCHUP_ITEMS || []).length + (BOSS_ITEMS || []).length + (ENTRIES || []).length + (QUIZ || []).length;
+          var youStory = countStoryFromSnap(youSnap);
+          var frStory = countStoryFromSnap(frTrk);
+          var totalAll = storyTot + colTot;
+          var youAll = youStory + youCol;
+          var frAll = frStory + frCol;
+
+          /* Order Co-op missing waypoints via nearest-neighbor across K'aresh zones */
+          var zBuckets = {};
+          ROUTE_ZONES.forEach(function (z) { zBuckets[z.id] = []; });
+          coopMissing.forEach(function (rec) {
+            if (!rec.item.way) return;
+            var coords = parseWayCoords(rec.item.way);
+            if (!coords) return;
+            var zid = classifyRouteZone(rec.item, coords);
+            var st = { item: rec.item, coords: coords };
+            if (!zBuckets[zid]) zBuckets.wastes.push(st);
+            else zBuckets[zid].push(st);
+          });
+          var ordStops = [];
+          ROUTE_ZONES.forEach(function (z) {
+            if (zBuckets[z.id].length) ordStops = ordStops.concat(orderNearestNeighbor(zBuckets[z.id], z.startX, z.startY));
+          });
+          var coopWays = dedupWays(ordStops);
+
+          var frName = (friendPayload && friendPayload.profile && friendPayload.profile.name)
+            ? friendPayload.profile.name
+            : "Friend's Warband";
+
+          return {
+            youName: getActiveProfileMeta().name,
+            friendName: frName,
+            youAll: youAll,
+            frAll: frAll,
+            totalAll: totalAll,
+            youPct: totalAll ? Math.round((youAll / totalAll) * 100) : 0,
+            frPct: totalAll ? Math.round((frAll / totalAll) * 100) : 0,
+            catRows: catRows,
+            coopMissing: coopMissing,
+            onlyYou: onlyYou,
+            onlyFriend: onlyFriend,
+            coopWays: coopWays
+          };
+        }
+
+        function renderComparePanel(host, friendPayload) {
+          if (!host) return;
+          host.innerHTML = "";
+          if (!friendPayload) {
+            host.hidden = true;
+            return;
+          }
+          host.hidden = false;
+          var diff = computeCompareDiff(friendPayload);
+
+          var head = document.createElement("div");
+          head.className = "bk-cmp-head";
+          var sYou = document.createElement("div");
+          sYou.className = "bk-cmp-side";
+          sYou.innerHTML = '<div class="bk-cmp-who">You</div>';
+          var scY = document.createElement("div");
+          scY.className = "bk-cmp-score";
+          scY.textContent = diff.youPct + "% (" + diff.youAll + " / " + diff.totalAll + ")";
+          sYou.appendChild(scY);
+
+          var sFr = document.createElement("div");
+          sFr.className = "bk-cmp-side friend";
+          var frLbl = document.createElement("div");
+          frLbl.className = "bk-cmp-who";
+          frLbl.textContent = diff.friendName;
+          var scF = document.createElement("div");
+          scF.className = "bk-cmp-score";
+          scF.textContent = diff.frPct + "% (" + diff.frAll + " / " + diff.totalAll + ")";
+          sFr.appendChild(frLbl);
+          sFr.appendChild(scF);
+          head.appendChild(sYou);
+          head.appendChild(sFr);
+          host.appendChild(head);
+
+          var cats = document.createElement("div");
+          cats.className = "bk-cmp-cats";
+          diff.catRows.forEach(function (c) {
+            var box = document.createElement("div");
+            box.className = "bk-cmp-cat";
+            var cl = document.createElement("span");
+            cl.className = "bk-cmp-cat-lbl";
+            cl.textContent = c.lbl;
+            var cv = document.createElement("span");
+            cv.className = "bk-cmp-cat-val";
+            cv.textContent = c.you + " vs " + c.friend + " / " + c.tot;
+            box.appendChild(cl);
+            box.appendChild(cv);
+            cats.appendChild(box);
+          });
+          host.appendChild(cats);
+
+          var tRow = document.createElement("div");
+          tRow.className = "bk-mode-row";
+          tRow.setAttribute("role", "group");
+          tRow.setAttribute("aria-label", "Compare filter");
+          [
+            { id: "coop", label: "Both Missing · Co-op (" + diff.coopMissing.length + ")" },
+            { id: "you", label: "Only You (" + diff.onlyYou.length + ")" },
+            { id: "friend", label: "Only Friend (" + diff.onlyFriend.length + ")" }
+          ].forEach(function (tb) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "bk-mode-btn";
+            btn.setAttribute("data-cmp-tab", tb.id);
+            btn.setAttribute("aria-pressed", bkCompareTab === tb.id ? "true" : "false");
+            btn.textContent = tb.label;
+            btn.addEventListener("click", function () {
+              bkCompareTab = tb.id;
+              renderComparePanel(host, friendPayload);
+            });
+            tRow.appendChild(btn);
+          });
+          host.appendChild(tRow);
+
+          if (bkCompareTab === "coop" && (diff.coopWays.length > 0 || diff.coopMissing.length > 0)) {
+            var actRow = document.createElement("div");
+            actRow.className = "bk-btn-row";
+            if (diff.coopWays.length > 0) {
+              var coopCopy = document.createElement("button");
+              coopCopy.type = "button";
+              coopCopy.className = "btn-primary";
+              coopCopy.id = "bk-compare-coop-way";
+              var coopLbl = "Copy Co-op " + diff.coopWays.length + " /way Route";
+              coopCopy.textContent = coopLbl;
+              coopCopy.addEventListener("click", function () {
+                copyTextFeedback(diff.coopWays.join("\n"), coopCopy, coopLbl);
+              });
+              actRow.appendChild(coopCopy);
+            }
+            var coopUnpinned = diff.coopMissing.filter(function (r) { return !isWatched(r.wid); }).slice(0, 10);
+            if (coopUnpinned.length > 0) {
+              var coopPin = document.createElement("button");
+              coopPin.type = "button";
+              coopPin.className = "btn-secondary";
+              coopPin.id = "bk-compare-pin-coop";
+              coopPin.textContent = "★ Pin Top " + coopUnpinned.length + " Co-op Targets";
+              coopPin.addEventListener("click", function () {
+                coopUnpinned.forEach(function (r) { watchlistState[r.wid] = true; });
+                saveWatchlist();
+                renderTracker(true);
+                renderComparePanel(host, friendPayload);
+              });
+              actRow.appendChild(coopPin);
+            }
+            host.appendChild(actRow);
+          }
+
+          var activeList = bkCompareTab === "you" ? diff.onlyYou : (bkCompareTab === "friend" ? diff.onlyFriend : diff.coopMissing);
+          var listEl = document.createElement("div");
+          listEl.className = "bk-cmp-list";
+          if (!activeList.length) {
+            var emp = document.createElement("div");
+            emp.className = "bk-cmp-row";
+            emp.textContent = "No items in this bucket!";
+            listEl.appendChild(emp);
+          } else {
+            activeList.slice(0, 30).forEach(function (rec) {
+              var r = document.createElement("div");
+              r.className = "bk-cmp-row";
+              var left = document.createElement("div");
+              var nm = document.createElement("div");
+              nm.className = "bk-cmp-row-name";
+              nm.textContent = rec.item.name;
+              var mt = document.createElement("div");
+              mt.className = "bk-cmp-row-meta";
+              mt.textContent = rec.catLabel + (rec.item.where ? (" · " + rec.item.where) : "");
+              left.appendChild(nm);
+              left.appendChild(mt);
+              r.appendChild(left);
+              if (rec.item.way) {
+                var wb = document.createElement("button");
+                wb.type = "button";
+                wb.className = "trk-way-btn";
+                wb.textContent = "/way";
+                wb.title = rec.item.way;
+                wb.addEventListener("click", function () { copyTextFeedback(rec.item.way, wb, "/way"); });
+                r.appendChild(wb);
+              }
+              listEl.appendChild(r);
+            });
+            if (activeList.length > 30) {
+              var more = document.createElement("div");
+              more.className = "bk-cmp-row-meta";
+              more.style.padding = "4px 6px";
+              more.textContent = "+ " + (activeList.length - 30) + " more matching items (all included in Copy Co-op /way Route)";
+              listEl.appendChild(more);
+            }
+          }
+          host.appendChild(listEl);
+        }
+
         function renderBackupSheetBody() {
           if (!bkBody) return;
           bkBody.innerHTML = "";
@@ -13178,28 +13983,38 @@
           head.className = "bk-head";
           var kick = document.createElement("span");
           kick.className = "bk-kicker";
-          kick.textContent = "Cross-Device Transfer & Share";
+          kick.textContent = "K'aresh Codex 2.0 · Trophy Card, Friend Compare & Backup";
           var tit = document.createElement("h3");
           tit.className = "bk-title";
           tit.id = "backup-sheet-title";
-          tit.textContent = "Backup, Restore & Progress Card";
+          tit.textContent = "Trophy Card, Compare & Backup";
           var sub = document.createElement("p");
           sub.className = "bk-sub";
-          sub.textContent = "Move your manual checkmarks and multi-alt roster between PC, phone, and the live web mirror — 100% private, nothing uploaded.";
+          sub.textContent = "Export a high-res Obsidian Trophy PNG, compare Warbands & build Co-op /way routes with friends, or transfer progress between devices — 100% offline & zero-server.";
           head.appendChild(kick);
           head.appendChild(tit);
           head.appendChild(sub);
           bkBody.appendChild(head);
 
-          /* Section 1: Shareable K'aresh Progress Card */
+          /* Section 1: Obsidian Trophy Card PNG + Shareable Progress Card */
           var s1 = document.createElement("div");
           s1.className = "bk-sec";
           var s1t = document.createElement("h4");
           s1t.className = "bk-sec-title";
-          s1t.textContent = "Shareable K'aresh Progress Card";
+          s1t.textContent = "Obsidian K'aresh Trophy Card (PNG & Discord)";
           var s1d = document.createElement("p");
           s1d.className = "bk-sec-desc";
-          s1d.textContent = "Spoiler-safe snapshot of your K'aresh completion ready to paste into Discord or notes.";
+          s1d.textContent = "Generated live in your browser at 1200×630 — download or copy straight into Discord, or copy a read-only #compare link for friends.";
+
+          var tWrap = document.createElement("div");
+          tWrap.className = "bk-trophy-wrap";
+          var tCanvas = document.createElement("canvas");
+          tCanvas.className = "bk-trophy-canvas";
+          tCanvas.id = "bk-trophy-canvas";
+          tCanvas.setAttribute("aria-label", "K'aresh Completion Trophy Card preview");
+          drawTrophyCanvas(tCanvas, stats, wk, coins);
+          tWrap.appendChild(tCanvas);
+
           var grid = document.createElement("div");
           grid.className = "bk-stat-grid";
           [
@@ -13224,22 +14039,152 @@
           });
           var s1row = document.createElement("div");
           s1row.className = "bk-btn-row";
+
+          var dlPngBtn = document.createElement("button");
+          dlPngBtn.type = "button";
+          dlPngBtn.className = "btn-primary";
+          dlPngBtn.id = "bk-download-png";
+          dlPngBtn.textContent = "Download Trophy PNG";
+          dlPngBtn.addEventListener("click", function () {
+            try {
+              var dataUrl = tCanvas.toDataURL("image/png");
+              var a = document.createElement("a");
+              a.href = dataUrl;
+              a.download = "karesh-trophy-" + new Date().toISOString().slice(0, 10) + ".png";
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+            } catch (err) {}
+          });
+
+          var copyPngBtn = document.createElement("button");
+          copyPngBtn.type = "button";
+          copyPngBtn.className = "btn-secondary";
+          copyPngBtn.id = "bk-copy-png";
+          copyPngBtn.textContent = "Copy Trophy Image";
+          copyPngBtn.addEventListener("click", function () {
+            if (tCanvas.toBlob && navigator.clipboard && typeof window.ClipboardItem === "function") {
+              tCanvas.toBlob(function (blob) {
+                if (!blob) return;
+                navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]).then(function () {
+                  copyPngBtn.textContent = "Copied PNG ✓";
+                  setTimeout(function () { copyPngBtn.textContent = "Copy Trophy Image"; }, 1600);
+                }).catch(function () {
+                  dlPngBtn.click();
+                });
+              }, "image/png");
+            } else {
+              dlPngBtn.click();
+            }
+          });
+
           var copySummaryBtn = document.createElement("button");
           copySummaryBtn.type = "button";
-          copySummaryBtn.className = "btn-primary";
+          copySummaryBtn.className = "btn-secondary";
           copySummaryBtn.id = "bk-copy-summary";
           copySummaryBtn.textContent = "Copy Discord / Text Summary";
           copySummaryBtn.addEventListener("click", function () {
             copyTextFeedback(buildProgressSummaryText(), copySummaryBtn, "Copy Discord / Text Summary");
           });
+
+          var copyCmpLinkBtn = document.createElement("button");
+          copyCmpLinkBtn.type = "button";
+          copyCmpLinkBtn.className = "btn-secondary";
+          copyCmpLinkBtn.id = "bk-copy-compare-link";
+          copyCmpLinkBtn.textContent = "Copy Friend Compare Link";
+          copyCmpLinkBtn.addEventListener("click", function () {
+            copyTextFeedback(buildCompareShareUrl(), copyCmpLinkBtn, "Copy Friend Compare Link");
+          });
+
+          s1row.appendChild(dlPngBtn);
+          s1row.appendChild(copyPngBtn);
           s1row.appendChild(copySummaryBtn);
+          s1row.appendChild(copyCmpLinkBtn);
           s1.appendChild(s1t);
           s1.appendChild(s1d);
+          s1.appendChild(tWrap);
           s1.appendChild(grid);
           s1.appendChild(s1row);
           bkBody.appendChild(s1);
 
-          /* Section 2: Export Backup (Sync Code + JSON Download) */
+          /* Section 2: Zero-Server Friend / Guild Compare & Co-op Route Builder */
+          var sCmp = document.createElement("div");
+          sCmp.className = "bk-sec";
+          sCmp.id = "bk-compare-sec";
+          var sCt = document.createElement("h4");
+          sCt.className = "bk-sec-title";
+          sCt.textContent = "Friend / Guild Compare & Co-op Route Builder";
+          var sCd = document.createElement("p");
+          sCd.className = "bk-sec-desc";
+          sCd.textContent = "Paste a friend's #compare link or KARESH1: code (read-only — never alters your progress) to diff Warbands and copy a shared Co-op /way route for items you both still need.";
+
+          var cmpTa = document.createElement("textarea");
+          cmpTa.className = "bk-textarea";
+          cmpTa.id = "bk-compare-input";
+          cmpTa.style.minHeight = "3.4rem";
+          cmpTa.placeholder = "Paste friend's Compare Link (#compare=...) or KARESH1:... code here";
+          cmpTa.setAttribute("aria-label", "Paste friend compare link or code");
+
+          var cmpMsg = document.createElement("p");
+          cmpMsg.className = "bk-msg";
+          cmpMsg.id = "bk-compare-msg";
+          cmpMsg.setAttribute("aria-live", "polite");
+
+          var cmpRow = document.createElement("div");
+          cmpRow.className = "bk-btn-row";
+          var cmpBtn = document.createElement("button");
+          cmpBtn.type = "button";
+          cmpBtn.className = "btn-primary";
+          cmpBtn.id = "bk-compare-btn";
+          cmpBtn.textContent = "Compare Warbands";
+
+          var cmpDemoBtn = document.createElement("button");
+          cmpDemoBtn.type = "button";
+          cmpDemoBtn.className = "btn-secondary";
+          cmpDemoBtn.id = "bk-compare-demo";
+          cmpDemoBtn.textContent = "Try Demo Comparison";
+
+          var cmpRes = document.createElement("div");
+          cmpRes.className = "bk-cmp-result";
+          cmpRes.id = "bk-compare-result";
+          cmpRes.hidden = true;
+
+          cmpBtn.addEventListener("click", function () {
+            try {
+              var extracted = extractCodeFromInput(cmpTa.value);
+              bkComparePayload = decodeSyncCode(extracted);
+              bkCompareTab = "coop";
+              cmpMsg.className = "bk-msg ok";
+              cmpMsg.textContent = "Loaded read-only comparison ✓";
+              renderComparePanel(cmpRes, bkComparePayload);
+            } catch (err) {
+              cmpMsg.className = "bk-msg err";
+              cmpMsg.textContent = err && err.message ? err.message : "Could not read friend code.";
+            }
+          });
+          cmpDemoBtn.addEventListener("click", function () {
+            bkComparePayload = buildDemoComparePayload();
+            bkCompareTab = "coop";
+            cmpMsg.className = "bk-msg ok";
+            cmpMsg.textContent = "Comparing against Aurelia-Stormrage (Demo Warband) ✓";
+            renderComparePanel(cmpRes, bkComparePayload);
+          });
+
+          cmpRow.appendChild(cmpBtn);
+          cmpRow.appendChild(cmpDemoBtn);
+          sCmp.appendChild(sCt);
+          sCmp.appendChild(sCd);
+          sCmp.appendChild(cmpTa);
+          sCmp.appendChild(cmpRow);
+          sCmp.appendChild(cmpMsg);
+          sCmp.appendChild(cmpRes);
+          bkBody.appendChild(sCmp);
+
+          if (bkComparePayload) {
+            renderComparePanel(cmpRes, bkComparePayload);
+          }
+
+          /* Section 3: Export Backup (Sync Code + JSON Download) */
           var s2 = document.createElement("div");
           s2.className = "bk-sec";
           var s2t = document.createElement("h4");
@@ -13282,7 +14227,7 @@
           s2.appendChild(s2row);
           bkBody.appendChild(s2);
 
-          /* Section 3: Restore / Import Backup (Merge vs Replace) */
+          /* Section 4: Restore / Import Backup (Merge vs Replace) */
           var s3 = document.createElement("div");
           s3.className = "bk-sec";
           var s3t = document.createElement("h4");
@@ -13394,6 +14339,25 @@
           if (bkScrim) bkScrim.classList.add("open");
           document.body.classList.add("sheet-open");
           if (bkClose) bkClose.focus();
+        }
+
+        function checkCompareHash() {
+          try {
+            var h = window.location && window.location.hash || "";
+            if (h.indexOf("#compare=") !== 0) return;
+            var rawCode = extractCodeFromInput(h);
+            var parsed = decodeSyncCode(rawCode);
+            bkComparePayload = parsed;
+            bkCompareTab = "coop";
+            openBackupSheet();
+            var cSec = document.getElementById("bk-compare-sec");
+            if (cSec && cSec.scrollIntoView) cSec.scrollIntoView({ behavior: "smooth", block: "start" });
+          } catch (err) {}
+        }
+        if (!window.__kareshCompareHashBound) {
+          window.__kareshCompareHashBound = true;
+          window.addEventListener("hashchange", checkCompareHash);
+          setTimeout(checkCompareHash, 120);
         }
 
         if (bkScrim && !bkScrim.__bound) {
