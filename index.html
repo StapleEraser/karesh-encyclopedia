@@ -6903,6 +6903,80 @@
           renderTracker();
         }
 
+        var trkQuickLayer = "all"; /* all | normal | phase */
+        function parseRequiredRenown(src) {
+          if (!src) return null;
+          var m = /Renown\s+(\d+)/i.exec(src);
+          if (!m) return null;
+          var lvl = parseInt(m[1], 10);
+          if (src.indexOf("K'aresh Trust") !== -1) return { factionId: 2658, req: lvl };
+          if (src.indexOf("Manaforge Vandals") !== -1) return { factionId: 2736, req: lvl };
+          return null;
+        }
+        function resolveQuickWins(layerFilter) {
+          var lf = layerFilter || "all";
+          var readyBuy = [];
+          var fastExp = [];
+          var treasures = [];
+          var keyMap = {};
+          var trustR = getSyncedRenown(2658);
+          var vandalR = getSyncedRenown(2736);
+
+          function passesLayer(it) {
+            if (lf === "all") return true;
+            var ph = isPhaseItem(it);
+            return lf === "phase" ? ph : !ph;
+          }
+          function addEntry(arr, bucket, it, tier, badge) {
+            if (!it || isColDone(bucket, it)) return;
+            if (companionCp >= 0 && companionCp < (it.shield || 0)) return;
+            if (!passesLayer(it)) return;
+            var wid = makeWatchId("col", bucket, it.key);
+            if (keyMap[wid]) return;
+            keyMap[wid] = true;
+            arr.push({ wid: wid, bucket: bucket, item: it, tier: tier, badge: badge || "" });
+          }
+
+          /* Tier 1: Ready to Buy Now (Renown already unlocked from sync/demo) */
+          if (trustR > 0 || vandalR > 0) {
+            ["mounts", "pets", "toys", "cosmetics"].forEach(function (bk) {
+              (COLLECTIBLES[bk] || []).forEach(function (it) {
+                var req = parseRequiredRenown(it.source || "");
+                if (!req) return;
+                var cur = req.factionId === 2658 ? trustR : vandalR;
+                if (cur >= req.req) {
+                  addEntry(readyBuy, bk, it, "ready", "Renown " + req.req + " Unlocked ✓");
+                }
+              });
+            });
+          }
+
+          /* Tier 2: Fast Zero-RNG Exploration (~1 min each: Glyphs, Purrkins, Lore Objects) */
+          (COLLECTIBLES.glyphs || []).forEach(function (it) { addEntry(fastExp, "glyphs", it, "fast", "Skyriding Glyph"); });
+          (COLLECTIBLES.prowlers || []).forEach(function (it) { addEntry(fastExp, "prowlers", it, "fast", "/pet Purrkin"); });
+          (COLLECTIBLES.loreObjects || []).forEach(function (it) { addEntry(fastExp, "loreObjects", it, "fast", "Lore Book"); });
+
+          /* Tier 3: Static Zone Treasures & Treasure-Guaranteed Collectibles */
+          ["pets", "toys"].forEach(function (bk) {
+            (COLLECTIBLES[bk] || []).forEach(function (it) {
+              if ((it.source || "").indexOf("Treasure") === 0) {
+                addEntry(treasures, bk, it, "treasure", bk === "toys" ? "Treasure Toy" : "Treasure Pet");
+              }
+            });
+          });
+          (COLLECTIBLES.treasures || []).forEach(function (it) { addEntry(treasures, "treasures", it, "treasure", "Static Cache"); });
+
+          var all = readyBuy.concat(fastExp).concat(treasures);
+          return {
+            readyBuy: readyBuy,
+            fastExp: fastExp,
+            treasures: treasures,
+            all: all,
+            total: all.length,
+            keyMap: keyMap
+          };
+        }
+
         var RESET_KEY = "karesh-reset-v1";
         var UNTETHERED_COIN_ITEMS = [
           { bucket: "mounts", key: "mnt-lavender-karroc", cost: 10 },
@@ -8289,6 +8363,48 @@
             });
           }
 
+          /* 5. Zero-RNG Quick Wins (Unlocked Renown Ready-to-Buy or Fast Exploration Sweep) */
+          var qwTonight = resolveQuickWins("all");
+          if (qwTonight.readyBuy.length > 0) {
+            var rbWays = [];
+            var rbSeen = {};
+            qwTonight.readyBuy.forEach(function (e) {
+              if (e.item.way && !rbSeen[e.item.way]) { rbSeen[e.item.way] = true; rbWays.push(e.item.way); }
+            });
+            picks.push({
+              score: 126,
+              mins: 3,
+              name: "⚡ Claim " + qwTonight.readyBuy.length + " Unlocked Renown Reward" + (qwTonight.readyBuy.length === 1 ? "" : "s"),
+              why: qwTonight.readyBuy.slice(0, 2).map(function (e) { return e.item.name; }).join(", ") + (qwTonight.readyBuy.length > 2 ? (" + " + (qwTonight.readyBuy.length - 2) + " more") : "") + " ready at Quartermaster now",
+              way: rbWays.join("\n"),
+              wayLabel: rbWays.length > 1 ? ("Copy " + rbWays.length + " /way") : "/way",
+              actionLabel: "Quick Wins",
+              onGo: function () {
+                trkScope = "quickwins";
+                trkCat = "all";
+                if (typeof setActiveView === "function") setActiveView("tracker");
+                renderTracker(true);
+              }
+            });
+          } else if (qwTonight.fastExp.length > 0) {
+            var feWays = qwTonight.fastExp.slice(0, 6).map(function (e) { return e.item.way; }).filter(Boolean);
+            picks.push({
+              score: 98,
+              mins: Math.min(12, qwTonight.fastExp.length * 2),
+              name: "⚡ Quick Wins: " + qwTonight.fastExp.length + " Zero-RNG Glyphs, Purrkins & Lore Books",
+              why: "100% guaranteed fly-and-click completion (+~" + ((qwTonight.total / 330) * 100).toFixed(1) + "% total Quick Wins)",
+              way: feWays.join("\n"),
+              wayLabel: feWays.length > 1 ? ("Copy " + feWays.length + " /way") : "/way",
+              actionLabel: "Quick Wins",
+              onGo: function () {
+                trkScope = "quickwins";
+                trkCat = "all";
+                if (typeof setActiveView === "function") setActiveView("tracker");
+                renderTracker(true);
+              }
+            });
+          }
+
           picks.sort(function (a, b) { return b.score - a.score; });
 
           /* Fit recommendations to selected time budget (15m / 30m / 60m) */
@@ -8933,8 +9049,9 @@
           trkDirty = false;
           renderChaseGoals(stats, wkStats, resetWin);
 
-          /* Scope pills: All · Story & Lore · Collectibles · Weekly Reset · Route Planner · Watchlist */
+          /* Scope pills: All · Story & Lore · Collectibles · Weekly Reset · Route Planner · Quick Wins · Watchlist */
           var wlInfo = resolveWatchlistItems(resetWin);
+          var qwInfo = resolveQuickWins("all");
           if (scopeEl) {
             scopeEl.innerHTML = "";
             [
@@ -8943,6 +9060,7 @@
               { id: "collectibles", label: "Collectibles (" + stats.colDone + "/" + stats.colTotal + ")" },
               { id: "weekly", label: "Weekly Reset (" + wkStats.weeklyDone + "/" + wkStats.weeklyTotal + ")" },
               { id: "route", label: "Route Planner" },
+              { id: "quickwins", label: "⚡ Quick Wins (" + qwInfo.total + ")" },
               { id: "watchlist", label: "★ Watchlist (" + wlInfo.total + ")" }
             ].forEach(function (sc) {
               var sb = document.createElement("button");
@@ -9057,7 +9175,7 @@
 
           if (trkScope === "weekly") {
             appendCatSection("Weekly & Daily Reset Routines", wkStats.weeklyDone + wkStats.dayDone, wkStats.weeklyTotal + wkStats.dayTotal, wkStats.resetCats, "reset-grid");
-          } else if (trkScope !== "route" && trkScope !== "watchlist") {
+          } else if (trkScope !== "route" && trkScope !== "watchlist" && trkScope !== "quickwins") {
             if (trkScope === "all" || trkScope === "story") {
               appendCatSection("Story & Lore", stats.storyDone, stats.storyTotal, stats.storyCats, "");
             }
@@ -9066,13 +9184,13 @@
             }
           }
 
-          /* Weekly Reset Dashboard Banner vs Route Planner / Watchlist Banner vs Up Next Spotlight */
+          /* Weekly Reset Dashboard Banner vs Route Planner / Quick Wins / Watchlist Banner vs Up Next Spotlight */
           if (bannerEl && upnextEl) {
             if (trkScope === "weekly") {
               bannerEl.hidden = false;
               upnextEl.hidden = true;
               renderResetBanner(bannerEl, resetWin, wkStats);
-            } else if (trkScope === "route" || trkScope === "watchlist") {
+            } else if (trkScope === "route" || trkScope === "watchlist" || trkScope === "quickwins") {
               bannerEl.hidden = false;
               upnextEl.hidden = true;
             } else {
@@ -10636,7 +10754,7 @@
               { bucket: "achievements", label: "Achievement" }
             ];
             var includeCol = trkRouteFilter !== "weekly";
-            var includeRout = trkRouteFilter !== "collectibles";
+            var includeRout = trkRouteFilter !== "collectibles" && trkRouteFilter !== "quickwins";
 
             if (includeCol) {
               colBuckets.forEach(function (b) {
@@ -10647,6 +10765,7 @@
                   if (companionCp >= 0 && companionCp < (it.shield || 0)) return;
                   var wid = makeWatchId("col", b.bucket, it.key);
                   if (trkRouteFilter === "watchlist" && !isWatched(wid)) return;
+                  if (trkRouteFilter === "quickwins" && !qwInfo.keyMap[wid]) return;
                   var coords = parseWayCoords(it.way);
                   if (!coords) return;
                   var phase = isPhaseItem(it);
@@ -10796,6 +10915,7 @@
               fBar.className = "trk-route-filters";
               [
                 { id: "all", label: "All Missing" },
+                { id: "quickwins", label: "⚡ Quick Wins Only" + (qwInfo.total > 0 ? (" (" + qwInfo.total + ")") : "") },
                 { id: "watchlist", label: "★ Watchlist Only" + (wlInfo.missing > 0 ? (" (" + wlInfo.missing + ")") : "") },
                 { id: "normal", label: "Normal Layer" },
                 { id: "phase", label: "Phase Diving Only" },
@@ -11761,6 +11881,339 @@
               if (wlDone.length > 0) {
                 makeGroup("wl-done", "✓ Completed Pins", wlDone.length, wlDone.length, wlMissing.length === 0, null, null, function () {
                   return buildWlRows(wlDone);
+                });
+              }
+            }
+          }
+
+          /* 16. Zero-RNG Quick Wins (trkScope === "quickwins") */
+          if (trkScope === "quickwins") {
+            var qwView = resolveQuickWins(trkQuickLayer);
+            function filterQwList(list) {
+              if (!trkQuery) return list;
+              return list.filter(function (entry) {
+                var it = entry.item;
+                var hay = [it.name, it.source, it.group, it.layer, it.where, it.how, it.reward, it.way, entry.badge].filter(Boolean).join(" ").toLowerCase();
+                return hay.indexOf(trkQuery) !== -1;
+              });
+            }
+            var qwReady = filterQwList(qwView.readyBuy);
+            var qwFast = filterQwList(qwView.fastExp);
+            var qwTreas = filterQwList(qwView.treasures);
+            var qwAllList = qwReady.concat(qwFast).concat(qwTreas);
+            var qwBoostPct = stats.total > 0 ? ((qwAllList.length / stats.total) * 100).toFixed(1) : "0.0";
+
+            /* Nearest-neighbor ordered /way route across K'aresh zones */
+            var qwZoneBuckets = {};
+            ROUTE_ZONES.forEach(function (z) { qwZoneBuckets[z.id] = []; });
+            qwAllList.forEach(function (entry) {
+              var it = entry.item;
+              if (!it.way) return;
+              var coords = parseWayCoords(it.way);
+              if (!coords) return;
+              var zid = classifyRouteZone(it, coords);
+              var stopObj = { item: it, coords: coords };
+              if (!qwZoneBuckets[zid]) qwZoneBuckets.wastes.push(stopObj);
+              else qwZoneBuckets[zid].push(stopObj);
+            });
+            var qwOrderedStops = [];
+            ROUTE_ZONES.forEach(function (z) {
+              var zs = qwZoneBuckets[z.id];
+              if (!zs.length) return;
+              qwOrderedStops = qwOrderedStops.concat(orderNearestNeighbor(zs, z.startX, z.startY));
+            });
+            var qwUniqueWays = dedupWays(qwOrderedStops);
+
+            var qwUnpinned = qwAllList.filter(function (e) { return !isWatched(e.wid); });
+            var qwPinBatch = qwUnpinned.slice(0, 10);
+
+            if (bannerEl) {
+              bannerEl.innerHTML = "";
+              var qTop = document.createElement("div");
+              qTop.className = "trk-reset-top";
+              var qHead = document.createElement("div");
+              var qKick = document.createElement("span");
+              qKick.className = "trk-reset-kicker";
+              qKick.textContent = "Zero-RNG Smart Hunt · 100% Guaranteed Progress";
+              var qTitle = document.createElement("h3");
+              qTitle.className = "trk-reset-title";
+              qTitle.id = "trk-qw-title";
+              qTitle.textContent = qwAllList.length > 0
+                ? (qwAllList.length + " Quick Wins left (+" + qwBoostPct + "% overall completion)")
+                : (trkQuickLayer !== "all" ? "No Quick Wins left in this layer" : "All unlocked Quick Wins complete!");
+              qHead.appendChild(qKick);
+              qHead.appendChild(qTitle);
+
+              var qCtrls = document.createElement("div");
+              qCtrls.className = "trk-reset-controls";
+              if (qwUniqueWays.length > 0) {
+                var qCopyBtn = document.createElement("button");
+                qCopyBtn.type = "button";
+                qCopyBtn.className = "btn-primary";
+                qCopyBtn.id = "trk-qw-copy-way";
+                var qCopyLbl = "Copy " + qwUniqueWays.length + " /way Route";
+                qCopyBtn.textContent = qCopyLbl;
+                qCopyBtn.addEventListener("click", function () {
+                  copyTextFeedback(qwUniqueWays.join("\n"), qCopyBtn, qCopyLbl);
+                });
+                qCtrls.appendChild(qCopyBtn);
+              }
+              if (qwPinBatch.length > 0) {
+                var qPinBtn = document.createElement("button");
+                qPinBtn.type = "button";
+                qPinBtn.className = "btn-secondary";
+                qPinBtn.id = "trk-qw-pin-top";
+                qPinBtn.textContent = "★ Pin Top " + qwPinBatch.length + " to Watchlist";
+                qPinBtn.addEventListener("click", function () {
+                  qwPinBatch.forEach(function (e) { watchlistState[e.wid] = true; });
+                  saveWatchlist();
+                  renderTracker(true);
+                });
+                qCtrls.appendChild(qPinBtn);
+              }
+              if (qwUniqueWays.length > 0) {
+                var qMapBtn = document.createElement("button");
+                qMapBtn.type = "button";
+                qMapBtn.className = "btn-secondary";
+                qMapBtn.id = "trk-qw-plot-map";
+                qMapBtn.textContent = "Plot on Route Map →";
+                qMapBtn.addEventListener("click", function () {
+                  trkScope = "route";
+                  trkRouteFilter = "quickwins";
+                  renderTracker();
+                });
+                qCtrls.appendChild(qMapBtn);
+              }
+              qTop.appendChild(qHead);
+              qTop.appendChild(qCtrls);
+              bannerEl.appendChild(qTop);
+
+              var qwNormN = qwInfo.all.filter(function (e) { return !isPhaseItem(e.item); }).length;
+              var qwPhaseN = qwInfo.all.filter(function (e) { return isPhaseItem(e.item); }).length;
+              var qBar = document.createElement("div");
+              qBar.className = "trk-route-filters";
+              qBar.id = "trk-qw-layers";
+              [
+                { id: "all", label: "All Layers (" + qwInfo.total + ")" },
+                { id: "normal", label: "Normal Layer (" + qwNormN + ")" },
+                { id: "phase", label: "Phase Diving Only (" + qwPhaseN + ")" }
+              ].forEach(function (lf) {
+                var lb = document.createElement("button");
+                lb.type = "button";
+                lb.className = "trk-route-fbtn";
+                lb.setAttribute("data-qw-layer", lf.id);
+                lb.textContent = lf.label;
+                lb.setAttribute("aria-pressed", trkQuickLayer === lf.id ? "true" : "false");
+                lb.addEventListener("click", function () {
+                  trkQuickLayer = lf.id;
+                  renderTracker();
+                });
+                qBar.appendChild(lb);
+              });
+              bannerEl.appendChild(qBar);
+
+              if (getSyncedRenown(2658) === 0 && getSyncedRenown(2736) === 0) {
+                var qHint = document.createElement("div");
+                qHint.className = "trk-reset-sub";
+                qHint.style.marginTop = "8px";
+                qHint.textContent = "Tip: Sync KareshSync (or launch Demo Preview in Sync) to also surface Ready-to-Buy Renown vendor rewards here.";
+                bannerEl.appendChild(qHint);
+              }
+            }
+
+            if (qwAllList.length === 0 && !trkQuery) {
+              var qEmp = document.createElement("div");
+              qEmp.className = "trk-wl-empty";
+              qEmp.id = "trk-qw-empty";
+              var qeh = document.createElement("h4");
+              qeh.textContent = trkQuickLayer !== "all" ? "All Quick Wins in this layer are done!" : "Every unlocked Zero-RNG Quick Win is complete!";
+              var qep = document.createElement("p");
+              qep.textContent = trkQuickLayer !== "all"
+                ? "Switch back to All Layers to sweep any remaining guaranteed items on the other plane."
+                : "You have cleared every guaranteed glyph, Purrkin, lore book, treasure, and unlocked Renown purchase. Switch to Collectibles or Weekly Reset for drop-rate hunts.";
+              var qActs = document.createElement("div");
+              qActs.className = "trk-wl-presets";
+              if (trkQuickLayer !== "all") {
+                var qAllBtn = document.createElement("button");
+                qAllBtn.type = "button";
+                qAllBtn.className = "btn-secondary";
+                qAllBtn.textContent = "Show All Layers";
+                qAllBtn.addEventListener("click", function () { trkQuickLayer = "all"; renderTracker(); });
+                qActs.appendChild(qAllBtn);
+              } else {
+                var qColBtn = document.createElement("button");
+                qColBtn.type = "button";
+                qColBtn.className = "btn-secondary";
+                qColBtn.textContent = "Browse All Collectibles →";
+                qColBtn.addEventListener("click", function () { trkScope = "collectibles"; trkCat = "all"; renderTracker(); });
+                qActs.appendChild(qColBtn);
+              }
+              qEmp.appendChild(qeh);
+              qEmp.appendChild(qep);
+              qEmp.appendChild(qActs);
+              groupsFrag.appendChild(qEmp);
+              groupsRendered++;
+            } else {
+              function buildQwRows(list) {
+                var rows = [];
+                list.forEach(function (entry) {
+                  var it = entry.item;
+                  var meta = BUCKET_META[entry.bucket] || BUCKET_META.mounts;
+                  var openDetail = function () {
+                    openCollectibleSheet({
+                      item: it,
+                      watchId: entry.wid,
+                      bucket: entry.bucket,
+                      iconKey: entry.bucket,
+                      isRoutine: false,
+                      isDone: function () { return isColDone(entry.bucket, it); },
+                      isSynced: function () { return isColSynced(entry.bucket, it); },
+                      toggle: function () {
+                        if (isColSynced(entry.bucket, it)) return;
+                        if (trkState[entry.bucket][it.key]) delete trkState[entry.bucket][it.key];
+                        else trkState[entry.bucket][it.key] = true;
+                        saveTracker();
+                        renderTracker();
+                      }
+                    });
+                  };
+
+                  var row = document.createElement("div");
+                  row.className = "trk-row clickable";
+                  row.setAttribute("role", "button");
+                  row.tabIndex = 0;
+                  row.addEventListener("click", function (ev) {
+                    if (ev.target.closest("input, button, a")) return;
+                    openDetail();
+                  });
+                  row.addEventListener("keydown", function (ev) {
+                    if ((ev.key === "Enter" || ev.key === " ") && !ev.target.closest("input, button, a")) {
+                      ev.preventDefault();
+                      openDetail();
+                    }
+                  });
+
+                  var cb = document.createElement("input");
+                  cb.type = "checkbox";
+                  cb.className = "trk-check";
+                  cb.checked = false;
+                  cb.setAttribute("aria-label", "Mark " + it.name + " collected");
+                  cb.addEventListener("change", function () {
+                    if (cb.checked) trkState[entry.bucket][it.key] = true;
+                    else delete trkState[entry.bucket][it.key];
+                    saveTracker();
+                    renderTracker();
+                  });
+
+                  var ico = document.createElement("span");
+                  ico.className = "trk-icon" + (meta.tone ? (" " + meta.tone) : "");
+                  ico.setAttribute("aria-hidden", "true");
+                  ico.appendChild(cloneSvg(meta.svg));
+
+                  var main = document.createElement("div");
+                  main.className = "trk-row-main";
+                  var top = document.createElement("div");
+                  top.className = "trk-row-top";
+                  var ttl = document.createElement("span");
+                  ttl.className = "trk-row-title";
+                  ttl.textContent = it.name;
+                  top.appendChild(ttl);
+
+                  if (entry.badge) {
+                    var tb = document.createElement("span");
+                    tb.className = entry.tier === "ready" ? "trk-badge synced" : "trk-badge reward";
+                    tb.textContent = entry.badge;
+                    top.appendChild(tb);
+                  }
+                  if (it.reward) {
+                    var rb = document.createElement("span");
+                    rb.className = "trk-badge reward";
+                    rb.textContent = it.reward;
+                    top.appendChild(rb);
+                  }
+                  main.appendChild(top);
+
+                  var srcLbl = it.source || it.group || it.layer || "";
+                  if (srcLbl || it.where) {
+                    var mp = document.createElement("div");
+                    mp.className = "trk-meta-pills";
+                    if (srcLbl) {
+                      var sc = document.createElement("span");
+                      var st = getSourceTone(srcLbl);
+                      sc.className = "trk-src-chip" + (st ? (" " + st) : "");
+                      sc.textContent = srcLbl;
+                      mp.appendChild(sc);
+                    }
+                    if (it.where) {
+                      var lc = document.createElement("span");
+                      lc.className = "trk-loc-chip";
+                      lc.appendChild(cloneSvg(PIN_SVG));
+                      lc.appendChild(document.createTextNode(it.where));
+                      mp.appendChild(lc);
+                    }
+                    main.appendChild(mp);
+                  }
+
+                  row.appendChild(cb);
+                  row.appendChild(ico);
+                  row.appendChild(main);
+
+                  var acts = document.createElement("div");
+                  acts.className = "trk-row-actions";
+                  if (it.way) {
+                    var wbtn = document.createElement("button");
+                    wbtn.type = "button";
+                    wbtn.className = "trk-way-btn";
+                    wbtn.appendChild(cloneSvg(PIN_SVG));
+                    var ws = document.createElement("span");
+                    ws.textContent = "/way";
+                    wbtn.appendChild(ws);
+                    wbtn.title = it.way;
+                    wbtn.addEventListener("click", function (ev) {
+                      ev.stopPropagation();
+                      copyTextFeedback(it.way, wbtn, "/way");
+                    });
+                    acts.appendChild(wbtn);
+                  }
+                  var whs = getWowheadLinks(it, entry.bucket);
+                  if (whs.length) {
+                    var wha = document.createElement("a");
+                    wha.className = "trk-wh-link";
+                    wha.href = whs[0].url;
+                    wha.target = "_blank";
+                    wha.rel = "noopener noreferrer";
+                    var whsLbl = document.createElement("span");
+                    whsLbl.textContent = "Wowhead";
+                    wha.appendChild(whsLbl);
+                    wha.appendChild(cloneSvg(EXT_SVG));
+                    wha.addEventListener("click", function (ev) { ev.stopPropagation(); });
+                    acts.appendChild(wha);
+                  }
+                  acts.appendChild(makePinButton(entry.wid, it.name));
+                  var chev = document.createElement("span");
+                  chev.className = "trk-row-chev";
+                  chev.setAttribute("aria-hidden", "true");
+                  chev.textContent = "›";
+                  acts.appendChild(chev);
+                  row.appendChild(acts);
+                  rows.push(row);
+                });
+                return rows;
+              }
+
+              if (qwReady.length > 0) {
+                makeGroup("qw-ready", "✓ Ready to Buy Now · Unlocked Renown", 0, qwReady.length, true, null, null, function () {
+                  return buildQwRows(qwReady);
+                });
+              }
+              if (qwFast.length > 0) {
+                makeGroup("qw-fast", "⚡ Fast Exploration · Glyphs, Purrkins & Lore Books (~1 min each)", 0, qwFast.length, true, null, null, function () {
+                  return buildQwRows(qwFast);
+                });
+              }
+              if (qwTreas.length > 0) {
+                makeGroup("qw-treasures", "◆ Static Zone Treasures & Treasure Collectibles", 0, qwTreas.length, true, null, null, function () {
+                  return buildQwRows(qwTreas);
                 });
               }
             }
