@@ -1068,6 +1068,148 @@
       .conn-list button { font-size: .9rem; border: 1px solid var(--line-strong); background: var(--arcane-soft); color: var(--ink); border-radius: 999px; padding: .35rem .85rem; cursor: pointer; min-height: 2.4rem; }
       .conn-list button:hover { border-color: var(--arcane); color: var(--arcane); }
 
+      /* Guided Lore Reading Trails & Focus Reader Mode (v1.4) */
+      .lore-trails-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: .65rem;
+        margin-bottom: 1.05rem;
+      }
+      .lore-trail-card {
+        text-align: left;
+        background: var(--bg-raise);
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: .75rem .9rem;
+        cursor: pointer;
+        color: var(--ink);
+        display: flex;
+        flex-direction: column;
+        gap: .32rem;
+        transition: border-color .15s ease, background .15s ease, transform .14s ease;
+      }
+      .lore-trail-card:hover { border-color: var(--line-strong); background: var(--bg-raise-hover); transform: translateY(-1px); }
+      .lore-trail-card[aria-pressed="true"] {
+        border-color: color-mix(in srgb, var(--gold) 60%, transparent);
+        background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 10%, var(--bg-raise)), var(--bg-raise));
+      }
+      .lore-trail-kicker {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .4rem;
+        font-size: .68rem;
+        font-weight: 700;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .lore-trail-meta { color: var(--ink-faint); font-weight: 600; text-transform: none; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+      .lore-trail-title { margin: 0; font-size: .92rem; font-weight: 600; color: var(--ink); line-height: 1.25; }
+      .lore-trail-bar { height: 4px; border-radius: 999px; background: var(--bg-sink); overflow: hidden; margin-top: .2rem; }
+      .lore-trail-fill { height: 100%; background: var(--gold); border-radius: 999px; transition: width .25s ease; }
+      .lore-trail-card.is-done .lore-trail-fill { background: var(--ok); }
+      .lore-trail-card.is-done .lore-trail-kicker { color: var(--ok); }
+
+      .reader-toolbar {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .38rem;
+        margin-left: auto;
+      }
+      .reader-time-pill {
+        font-size: .74rem;
+        font-weight: 600;
+        color: var(--ink-faint);
+        background: var(--bg-sink);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: .22rem .62rem;
+        white-space: nowrap;
+      }
+      .reader-ctrl-btn {
+        font-size: .78rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+        background: var(--bg-sink);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: .26rem .58rem;
+        min-height: 2rem;
+        cursor: pointer;
+        transition: border-color .14s ease, color .14s ease, background .14s ease;
+      }
+      .reader-ctrl-btn:hover { border-color: var(--line-strong); color: var(--ink); background: var(--bg-raise-hover); }
+      .reader-ctrl-btn[aria-pressed="true"] {
+        border-color: color-mix(in srgb, var(--gold) 55%, transparent);
+        background: var(--gold-soft);
+        color: var(--gold);
+      }
+
+      .trail-stepper {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem .85rem;
+        background: color-mix(in srgb, var(--gold) 8%, var(--bg-sink));
+        border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--line));
+        border-radius: 10px;
+        padding: .58rem .85rem;
+        margin-bottom: 1.05rem;
+      }
+      .trail-stepper.bot { margin-top: 1.45rem; margin-bottom: 0; }
+      .trail-stepper[hidden] { display: none; }
+      .trail-step-info { font-size: .8rem; font-weight: 600; color: var(--gold); }
+      .trail-step-btns { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+      .trail-step-btn {
+        font-size: .78rem;
+        font-weight: 600;
+        color: var(--ink);
+        background: var(--bg-raise);
+        border: 1px solid var(--line-strong);
+        border-radius: 8px;
+        padding: .3rem .72rem;
+        min-height: 2rem;
+        cursor: pointer;
+      }
+      .trail-step-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+      .trail-step-btn:disabled { opacity: .4; cursor: default; }
+      .trail-ch-badge {
+        display: inline-block;
+        font-size: .66rem;
+        font-weight: 700;
+        letter-spacing: .05em;
+        text-transform: uppercase;
+        color: var(--gold);
+        background: var(--gold-soft);
+        border-radius: 999px;
+        padding: .05rem .42rem;
+        margin-right: .35rem;
+        flex: 0 0 auto;
+      }
+
+      .codex-workspace.focus-mode { grid-template-columns: 1fr; }
+      .codex-workspace.focus-mode .codex-index { display: none; }
+      .codex-workspace.focus-mode .codex-article {
+        max-width: 780px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 2rem 2.35rem 2.4rem;
+      }
+      .codex-article[data-reader-scale="sm"] .codex-block p { font-size: .94rem; }
+      .codex-article[data-reader-scale="md"] .codex-block p { font-size: 1.04rem; }
+      .codex-article[data-reader-scale="lg"] .codex-block p { font-size: 1.16rem; line-height: 1.78; }
+      .codex-article[data-reader-scale="xl"] .codex-block p { font-size: 1.28rem; line-height: 1.82; }
+
+      @media (max-width: 1080px) {
+        .lore-trails-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 640px) {
+        .lore-trails-strip { grid-template-columns: 1fr; }
+      }
+
       /* Mobile visual card grid inside Encyclopedia */
       .ex-mobile-grid { display: none; gap: .8rem; grid-template-columns: 1fr; }
       .card { text-align: left; background: var(--bg-raise); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.05rem; cursor: pointer; color: var(--ink); display: block; width: 100%; line-height: 1.55; }
@@ -2485,6 +2627,7 @@
                 <p>31 cross-linked people, factions, places, and artifacts — select any entry to read its full dossier, official plate, and connections.</p>
               </div>
             </div>
+            <div class="lore-trails-strip" id="lore-trails-strip" role="group" aria-label="Guided K'aresh Lore Reading Trails"></div>
             <div class="codex-workspace" id="explorer">
               <div class="codex-index">
                 <div class="codex-search-row">
@@ -2504,7 +2647,14 @@
               <article class="codex-article" id="codex-article" aria-live="polite">
                 <div class="article-nav-row">
                   <button type="button" class="sheet-back" id="codex-back" hidden></button>
+                  <div class="reader-toolbar" id="reader-toolbar">
+                    <span class="reader-time-pill" id="codex-readtime">~1 min read</span>
+                    <button type="button" class="reader-ctrl-btn" id="reader-size-dec" title="Decrease reading text size" aria-label="Decrease reading text size">A−</button>
+                    <button type="button" class="reader-ctrl-btn" id="reader-size-inc" title="Increase reading text size" aria-label="Increase reading text size">A+</button>
+                    <button type="button" class="reader-ctrl-btn" id="reader-focus-btn" aria-pressed="false" title="Toggle distraction-free Focus Reader mode">Focus</button>
+                  </div>
                 </div>
+                <div class="trail-stepper" id="codex-trail-stepper" hidden></div>
                 <div class="codex-badges">
                   <span class="kind" id="codex-kind"></span>
                   <span class="src-tag" id="codex-src-tag" hidden></span>
@@ -2519,6 +2669,7 @@
                   <div class="codex-block"><h4>Source</h4><p id="codex-src"></p></div>
                   <div class="codex-block"><h4>Connected to</h4><div class="conn-list" id="codex-conn"></div></div>
                 </div>
+                <div class="trail-stepper bot" id="codex-trail-stepper-bot" hidden></div>
               </article>
             </div>
           </div>
@@ -3638,6 +3789,9 @@
           if (btn.getAttribute("data-id") === id) btn.setAttribute("aria-current", "true");
           else btn.removeAttribute("aria-current");
         });
+        if (typeof updateCodexReadTime === "function") updateCodexReadTime(id);
+        if (typeof renderTrailStepper === "function") renderTrailStepper(id);
+        if (typeof renderLoreTrails === "function") renderLoreTrails();
       }
       if (codexBack) {
         codexBack.addEventListener("click", function () {
@@ -4048,11 +4202,248 @@
           renderExplorer();
         });
       }
+      /* ---------- Guided Lore Reading Trails & Focus Reader Mode (v1.4) ---------- */
+      var LORE_TRAILS = [
+        {
+          id: "fall",
+          kicker: "Trail 1",
+          title: "The Fall of K'aresh",
+          ids: ["karesh", "worldsoul", "ravel", "reshii", "dimensius", "ecodomes"]
+        },
+        {
+          id: "harbinger",
+          kicker: "Trail 2",
+          title: "Alleria, Xal'atath & Dark Heart",
+          ids: ["alleria", "locus", "lura", "xalatath", "darkheart", "gallywix"]
+        },
+        {
+          id: "brokers",
+          kicker: "Trail 3",
+          title: "Brokers, Ethereals & Tazavesh",
+          ids: ["tazavesh", "brokers", "venari", "trust", "consortium", "untethered"]
+        },
+        {
+          id: "omega",
+          kicker: "Trail 4",
+          title: "Shadowguard & Manaforge Omega",
+          ids: ["salhadaar", "shadowguard", "ethereum", "soulscribe", "manaforge", "arator"]
+        }
+      ];
+      var exTrail = null;
+      var READER_SCALES = ["sm", "md", "lg", "xl"];
+      var READER_SIZE_KEY = "karesh-reader-size-v1";
+      var readerScaleIdx = 1;
+      try {
+        var savedScale = localStorage.getItem(READER_SIZE_KEY);
+        var sIdx = READER_SCALES.indexOf(savedScale);
+        if (sIdx >= 0) readerScaleIdx = sIdx;
+      } catch (e) {}
+
+      var codexWorkspaceEl = document.getElementById("explorer");
+      var codexArticleEl = document.getElementById("codex-article");
+      var codexReadTimeEl = document.getElementById("codex-readtime");
+      var readerDecBtn = document.getElementById("reader-size-dec");
+      var readerIncBtn = document.getElementById("reader-size-inc");
+      var readerFocusBtn = document.getElementById("reader-focus-btn");
+      var trailsStripEl = document.getElementById("lore-trails-strip");
+      var trailStepperTopEl = document.getElementById("codex-trail-stepper");
+      var trailStepperBotEl = document.getElementById("codex-trail-stepper-bot");
+
+      function applyReaderScale() {
+        if (codexArticleEl) codexArticleEl.setAttribute("data-reader-scale", READER_SCALES[readerScaleIdx]);
+        if (readerDecBtn) readerDecBtn.disabled = readerScaleIdx <= 0;
+        if (readerIncBtn) readerIncBtn.disabled = readerScaleIdx >= READER_SCALES.length - 1;
+        try { localStorage.setItem(READER_SIZE_KEY, READER_SCALES[readerScaleIdx]); } catch (e) {}
+      }
+      applyReaderScale();
+
+      if (readerDecBtn) {
+        readerDecBtn.addEventListener("click", function () {
+          if (readerScaleIdx > 0) { readerScaleIdx--; applyReaderScale(); }
+        });
+      }
+      if (readerIncBtn) {
+        readerIncBtn.addEventListener("click", function () {
+          if (readerScaleIdx < READER_SCALES.length - 1) { readerScaleIdx++; applyReaderScale(); }
+        });
+      }
+      function setReaderFocus(on) {
+        if (!codexWorkspaceEl || !readerFocusBtn) return;
+        codexWorkspaceEl.classList.toggle("focus-mode", !!on);
+        readerFocusBtn.setAttribute("aria-pressed", on ? "true" : "false");
+        readerFocusBtn.textContent = on ? "Exit Focus" : "Focus";
+      }
+      if (readerFocusBtn) {
+        readerFocusBtn.addEventListener("click", function () {
+          var isOn = codexWorkspaceEl && codexWorkspaceEl.classList.contains("focus-mode");
+          setReaderFocus(!isOn);
+        });
+      }
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && codexWorkspaceEl && codexWorkspaceEl.classList.contains("focus-mode") && !(sheet && sheet.classList.contains("open"))) {
+          setReaderFocus(false);
+        }
+      });
+
+      function estimateEntryReadMins(e) {
+        if (!e) return 1;
+        var txt = [e.sub, e.who, e.why, entryGated(e.id) ? "" : e.last].filter(Boolean).join(" ");
+        var words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+        return Math.max(1, Math.round(words / 180));
+      }
+      function updateCodexReadTime(id) {
+        if (!codexReadTimeEl) return;
+        var e = byId[id];
+        codexReadTimeEl.textContent = "~" + estimateEntryReadMins(e) + " min read";
+      }
+      function getActiveTrailObj() {
+        if (!exTrail) return null;
+        for (var i = 0; i < LORE_TRAILS.length; i++) {
+          if (LORE_TRAILS[i].id === exTrail) return LORE_TRAILS[i];
+        }
+        return null;
+      }
+      function renderTrailStepper(id) {
+        var tr = getActiveTrailObj();
+        var targets = [trailStepperTopEl, trailStepperBotEl];
+        if (!tr) {
+          targets.forEach(function (el) { if (el) { el.hidden = true; el.innerHTML = ""; } });
+          return;
+        }
+        var idx = tr.ids.indexOf(id);
+        if (idx < 0) {
+          targets.forEach(function (el) { if (el) { el.hidden = true; el.innerHTML = ""; } });
+          return;
+        }
+        targets.forEach(function (el) {
+          if (!el) return;
+          el.hidden = false;
+          el.innerHTML = "";
+          var info = document.createElement("span");
+          info.className = "trail-step-info";
+          info.textContent = tr.title + " · Chapter " + (idx + 1) + " of " + tr.ids.length;
+
+          var btns = document.createElement("div");
+          btns.className = "trail-step-btns";
+
+          var prevBtn = document.createElement("button");
+          prevBtn.type = "button";
+          prevBtn.className = "trail-step-btn";
+          prevBtn.textContent = "← Prev";
+          prevBtn.disabled = idx <= 0;
+          prevBtn.addEventListener("click", function () {
+            if (idx > 0) {
+              selectCodexEntry(tr.ids[idx - 1], { userAction: true });
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          });
+
+          var nextBtn = document.createElement("button");
+          nextBtn.type = "button";
+          nextBtn.className = "trail-step-btn";
+          nextBtn.textContent = idx < tr.ids.length - 1 ? "Next Chapter →" : "Trail Complete ✓";
+          nextBtn.disabled = idx >= tr.ids.length - 1;
+          nextBtn.addEventListener("click", function () {
+            if (idx < tr.ids.length - 1) {
+              selectCodexEntry(tr.ids[idx + 1], { userAction: true });
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          });
+
+          var exitBtn = document.createElement("button");
+          exitBtn.type = "button";
+          exitBtn.className = "trail-step-btn";
+          exitBtn.textContent = "Exit Trail";
+          exitBtn.addEventListener("click", function () {
+            exTrail = null;
+            renderExplorer();
+          });
+
+          btns.appendChild(prevBtn);
+          btns.appendChild(nextBtn);
+          btns.appendChild(exitBtn);
+          el.appendChild(info);
+          el.appendChild(btns);
+        });
+      }
+      function renderLoreTrails() {
+        if (!trailsStripEl) return;
+        trailsStripEl.innerHTML = "";
+        LORE_TRAILS.forEach(function (tr) {
+          var readN = 0;
+          var totalMins = 0;
+          tr.ids.forEach(function (cid) {
+            var e = byId[cid];
+            if (!e) return;
+            if (isEntryRead(cid)) readN++;
+            totalMins += estimateEntryReadMins(e);
+          });
+          var pct = tr.ids.length ? Math.round((readN / tr.ids.length) * 100) : 0;
+          var card = document.createElement("button");
+          card.type = "button";
+          card.className = "lore-trail-card" + (readN === tr.ids.length ? " is-done" : "");
+          card.setAttribute("data-trail", tr.id);
+          card.setAttribute("aria-pressed", exTrail === tr.id ? "true" : "false");
+
+          var kick = document.createElement("div");
+          kick.className = "lore-trail-kicker";
+          var kl = document.createElement("span");
+          kl.textContent = readN === tr.ids.length ? ("✓ " + tr.kicker + " Complete") : tr.kicker;
+          var km = document.createElement("span");
+          km.className = "lore-trail-meta";
+          km.textContent = readN + "/" + tr.ids.length + " · ~" + totalMins + "m";
+          kick.appendChild(kl);
+          kick.appendChild(km);
+
+          var ttl = document.createElement("div");
+          ttl.className = "lore-trail-title";
+          ttl.textContent = tr.title;
+
+          var bar = document.createElement("div");
+          bar.className = "lore-trail-bar";
+          var fill = document.createElement("div");
+          fill.className = "lore-trail-fill";
+          fill.style.width = pct + "%";
+          bar.appendChild(fill);
+
+          card.appendChild(kick);
+          card.appendChild(ttl);
+          card.appendChild(bar);
+          card.addEventListener("click", function () {
+            if (exTrail === tr.id) {
+              exTrail = null;
+              renderExplorer();
+              return;
+            }
+            exTrail = tr.id;
+            exKind = "all";
+            exMode = "all";
+            exQuery = "";
+            if (exSearchInput) exSearchInput.value = "";
+            exFilters.querySelectorAll(".chip").forEach(function (c, ci) {
+              c.setAttribute("aria-pressed", ci === 0 ? "true" : "false");
+            });
+            /* Pick first unread unlocked chapter in this trail */
+            var startId = tr.ids[0];
+            for (var i = 0; i < tr.ids.length; i++) {
+              if (!isEntryRead(tr.ids[i]) && !entryGated(tr.ids[i])) { startId = tr.ids[i]; break; }
+            }
+            codexSelectedId = startId;
+            renderExplorer();
+            if (window.innerWidth >= 960) {
+              selectCodexEntry(startId, { userAction: true });
+            }
+          });
+          trailsStripEl.appendChild(card);
+        });
+      }
+
       if (exClear) {
         exClear.addEventListener("click", function () {
           exKind = "all";
           exMode = "all";
           exQuery = "";
+          exTrail = null;
           if (exSearchInput) exSearchInput.value = "";
           exFilters.querySelectorAll(".chip").forEach(function (c, ci) {
             c.setAttribute("aria-pressed", ci === 0 ? "true" : "false");
@@ -4062,6 +4453,7 @@
       }
 
       function renderExplorer() {
+        renderLoreTrails();
         renderExModeFilters();
         var list = document.getElementById("codex-list");
         var grid = document.getElementById("ex-grid");
@@ -4071,7 +4463,12 @@
         var firstVisibleId = null;
         var firstUnlockedPlateId = null;
         var selectedStillVisible = false;
-        ENTRIES.forEach(function (e) {
+        var activeTrailObj = getActiveTrailObj();
+        var sourceList = activeTrailObj
+          ? activeTrailObj.ids.map(function (cid) { return byId[cid]; }).filter(Boolean)
+          : ENTRIES;
+
+        sourceList.forEach(function (e, idxInList) {
           if (exKind !== "all" && e.kind !== exKind) return;
           var gated = entryGated(e.id);
           var cardPlate = PLATES[e.id];
@@ -4116,6 +4513,12 @@
           ibody.className = "codex-item-body";
           var itop = document.createElement("span");
           itop.className = "codex-item-top";
+          if (activeTrailObj) {
+            var chb = document.createElement("span");
+            chb.className = "trail-ch-badge";
+            chb.textContent = "Ch. " + (idxInList + 1);
+            itop.appendChild(chb);
+          }
           var ih = document.createElement("h3");
           ih.textContent = e.name;
           itop.appendChild(ih);
@@ -4165,6 +4568,12 @@
               card.appendChild(pwrap);
             }
           }
+          if (activeTrailObj) {
+            var mch = document.createElement("span");
+            mch.className = "trail-ch-badge";
+            mch.textContent = "Ch. " + (idxInList + 1);
+            card.appendChild(mch);
+          }
           var k = document.createElement("span");
           k.className = "kind " + e.kind;
           k.textContent = KIND_LABEL[e.kind];
@@ -4197,7 +4606,7 @@
           p.textContent = e.sub;
           var st = document.createElement("div");
           st.className = "status";
-          st.textContent = gated ? "Tap for who · why — latest is past your marker" : "Tap for full dossier";
+          st.textContent = gated ? "Tap for who · why — latest is past your marker" : ("Tap for full dossier · ~" + estimateEntryReadMins(e) + " min read");
           card.appendChild(h);
           card.appendChild(p);
           card.appendChild(st);
@@ -4206,12 +4615,18 @@
         });
         document.getElementById("ex-empty").hidden = shown > 0;
         if (exMeta && exStatus) {
-          var filtered = exKind !== "all" || exMode !== "all" || !!exQuery;
+          var filtered = exKind !== "all" || exMode !== "all" || !!exQuery || !!activeTrailObj;
           exMeta.hidden = !filtered;
-          if (filtered) exStatus.textContent = "Showing " + shown + " of " + ENTRIES.length + " entries";
+          if (filtered) {
+            exStatus.textContent = activeTrailObj
+              ? ("Trail: " + activeTrailObj.title + " · " + shown + " chapters")
+              : ("Showing " + shown + " of " + ENTRIES.length + " entries");
+          }
         }
-        if (selectedStillVisible && codexSelectedId && !(entryGated(codexSelectedId) && firstUnlockedPlateId && !exQuery && codexHistory.length === 0)) {
+        if (selectedStillVisible && codexSelectedId && !(entryGated(codexSelectedId) && firstUnlockedPlateId && !exQuery && !activeTrailObj && codexHistory.length === 0)) {
           selectCodexEntry(codexSelectedId, { keepHistory: true });
+        } else if (activeTrailObj && firstVisibleId) {
+          selectCodexEntry(firstVisibleId);
         } else if (firstUnlockedPlateId) {
           selectCodexEntry(firstUnlockedPlateId);
         } else if (firstVisibleId) {
