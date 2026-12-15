@@ -7,7 +7,12 @@
     <meta name="description" content="Interactive K'aresh lore encyclopedia for World of Warcraft Patch 11.2 (Ghosts of K'aresh): Play-Along Chronicle, 31-entry Codex, 23-event Timeline, Decoders, and Quiz." />
     <meta name="theme-color" content="#0c0e12" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)" />
-    <link rel="icon" href="data:," />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="K'aresh Codex" />
     <title>K'aresh Lore Encyclopedia — Timeline + Codex</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -793,6 +798,42 @@
       }
       .quiz-lore-btn:hover { border-color: var(--arcane); color: var(--ink); background: var(--arcane-soft); }
       .quiz-empty-filter { margin: .75rem 0; font-size: .88rem; color: var(--ink-faint); text-align: center; padding: 1.2rem; border-radius: 10px; background: var(--bg-sink); border: 1px dashed var(--line); }
+
+      /* Time-to-100% Weekly Time-Gate ETA Calculator */
+      .trk-eta-strip { margin-top: .85rem; padding: .82rem .92rem .9rem; border-radius: 12px; background: var(--bg-sink); border: 1px solid var(--line); }
+      .trk-eta-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem .8rem; margin-bottom: .62rem; }
+      .trk-eta-kicker { font-size: .68rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--gold); }
+      .trk-eta-bottleneck { font-size: .79rem; font-weight: 600; color: var(--arcane); }
+      .trk-eta-bottleneck.done { color: var(--good); }
+      .trk-eta-grid { display: grid; gap: .52rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      @media (max-width: 780px) { .trk-eta-grid { grid-template-columns: 1fr; } }
+      .trk-eta-card { padding: .62rem .72rem; border-radius: 9px; background: var(--bg-raise); border: 1px solid var(--line); display: flex; flex-direction: column; gap: .24rem; }
+      .trk-eta-card.is-done { border-color: color-mix(in srgb, var(--good) 32%, var(--line)); }
+      .trk-eta-top { display: flex; align-items: center; justify-content: space-between; gap: .4rem; }
+      .trk-eta-name { font-size: .77rem; font-weight: 700; color: var(--ink); }
+      .trk-eta-wks { font-size: .74rem; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .trk-eta-card.is-done .trk-eta-wks { color: var(--good); }
+      .trk-eta-sub { font-size: .74rem; color: var(--ink-faint); line-height: 1.35; }
+      .trk-pod-ctrl { display: inline-flex; align-items: center; gap: .3rem; margin-top: .18rem; }
+      .trk-pod-btn {
+        width: 1.65rem;
+        height: 1.65rem;
+        border-radius: 6px;
+        border: 1px solid var(--line-strong);
+        background: var(--bg-sink);
+        color: var(--ink);
+        font-size: .92rem;
+        font-weight: 700;
+        line-height: 1;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: border-color .14s ease, color .14s ease;
+      }
+      .trk-pod-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+      .trk-pod-btn:disabled { opacity: .4; cursor: default; }
+      .trk-pod-val { font-size: .78rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; min-width: 3.1rem; text-align: center; }
 
       .chronicle-panel {
         background: var(--bg-raise);
@@ -5877,6 +5918,11 @@
           s.src = "https://wow.zamimg.com/js/tooltips.js";
           s.async = true;
           document.head.appendChild(s);
+          if ("serviceWorker" in navigator) {
+            window.addEventListener("load", function () {
+              navigator.serviceWorker.register("./sw.js").catch(function () {});
+            });
+          }
         })();
         function refreshWhTooltips() {
           if (window.$WowheadPower && typeof window.$WowheadPower.refreshLinks === "function") {
@@ -6277,8 +6323,14 @@
         }
         function setRoutineManualForChar(item, cadence, charId, val) {
           if (isWarbandRoutine(item)) {
+            var wasDone = !!(resetState.warbandWeekly && resetState.warbandWeekly[item.key]);
             if (val) resetState.warbandWeekly[item.key] = true;
             else delete resetState.warbandWeekly[item.key];
+            if (val && !wasDone) {
+              resetState.devPods = Math.min(20, (Number(resetState.devPods) || 0) + 1);
+            } else if (!val && wasDone) {
+              resetState.devPods = Math.max(0, (Number(resetState.devPods) || 0) - 1);
+            }
             return;
           }
           var cid = charId || getActiveCharId();
@@ -6871,6 +6923,116 @@
           grid.appendChild(coinCard);
 
           bannerEl.appendChild(grid);
+
+          /* Live Time-to-100% Weekly Time-Gate ETA Calculator */
+          (function renderEtaStrip() {
+            var oasisPets = (COLLECTIBLES.pets || []).filter(function (p) { return (p.source || "").indexOf("Ecological Succession") !== -1; });
+            var oasisLeft = oasisPets.filter(function (p) { return !isColDone("pets", p); }).length;
+            var gorgerOwned = isColKeyDone("mounts", "mnt-translocated-gorger");
+            var podsOwned = gorgerOwned ? 20 : Math.max(0, Math.min(20, Number(resetState.devPods) || 0));
+            var podsLeft = Math.max(0, 20 - podsOwned);
+            var podWeeks = podsLeft > 0 ? Math.ceil(podsLeft / 4) : 0;
+            var maxWeeks = Math.max(coins.weeks || 0, oasisLeft, podWeeks);
+
+            var eta = document.createElement("div");
+            eta.className = "trk-eta-strip";
+            eta.id = "trk-eta-strip";
+
+            var eh = document.createElement("div");
+            eh.className = "trk-eta-head";
+            var ek = document.createElement("span");
+            ek.className = "trk-eta-kicker";
+            ek.textContent = "Time-to-100% Weekly Time-Gates";
+            var eb = document.createElement("span");
+            eb.className = "trk-eta-bottleneck" + (maxWeeks === 0 ? " done" : "");
+            eb.id = "trk-eta-bottleneck";
+            eb.textContent = maxWeeks === 0
+              ? "✓ All 3 weekly time-gates complete!"
+              : ("Bottleneck: ~" + maxWeeks + " wk" + (maxWeeks === 1 ? "" : "s") + " to clear all 3 weekly time-gates");
+            eh.appendChild(ek);
+            eh.appendChild(eb);
+            eta.appendChild(eh);
+
+            var eg = document.createElement("div");
+            eg.className = "trk-eta-grid";
+
+            /* 1. Shad'anis Untethered Coins */
+            var c1 = document.createElement("div");
+            c1.className = "trk-eta-card" + (coins.need === 0 ? " is-done" : "");
+            c1.innerHTML = '<div class="trk-eta-top"><span class="trk-eta-name">Shad&#39;anis Coins</span><span class="trk-eta-wks">' + (coins.need === 0 ? "Done ✓" : ("~" + coins.weeks + " wk" + (coins.weeks === 1 ? "" : "s"))) + '</span></div>'
+              + '<div class="trk-eta-sub">' + (coins.need === 0 ? "All 14 items owned" : (coins.need + " / 66 coins left at 7/wk")) + '</div>';
+            eg.appendChild(c1);
+
+            /* 2. Oasis Guaranteed Weekly Pets */
+            var c2 = document.createElement("div");
+            c2.className = "trk-eta-card" + (oasisLeft === 0 ? " is-done" : "");
+            c2.innerHTML = '<div class="trk-eta-top"><span class="trk-eta-name">Oasis Weekly Pets</span><span class="trk-eta-wks">' + (oasisLeft === 0 ? "Done ✓" : (oasisLeft + " wk" + (oasisLeft === 1 ? "" : "s"))) + '</span></div>'
+              + '<div class="trk-eta-sub">' + (oasisLeft === 0 ? "All 12 Oasis pets collected" : (oasisLeft + " / 12 left (1st weekly cache guaranteed)")) + '</div>';
+            eg.appendChild(c2);
+
+            /* 3. Devourer Energy-Pods (Translocated Gorger) with manual -/+ stepper */
+            var c3 = document.createElement("div");
+            c3.className = "trk-eta-card" + (podsLeft === 0 ? " is-done" : "");
+            c3.id = "trk-eta-pods-card";
+            var c3Top = document.createElement("div");
+            c3Top.className = "trk-eta-top";
+            var c3Nm = document.createElement("span");
+            c3Nm.className = "trk-eta-name";
+            c3Nm.textContent = "Devourer Pods (Gorger)";
+            var c3Wk = document.createElement("span");
+            c3Wk.className = "trk-eta-wks";
+            c3Wk.id = "trk-eta-pods-wks";
+            c3Wk.textContent = gorgerOwned ? "Owned ✓" : (podsLeft === 0 ? "20/20 ✓" : ("~" + podWeeks + " wk" + (podWeeks === 1 ? "" : "s")));
+            c3Top.appendChild(c3Nm);
+            c3Top.appendChild(c3Wk);
+            c3.appendChild(c3Top);
+
+            var c3Sub = document.createElement("div");
+            c3Sub.className = "trk-eta-sub";
+            c3Sub.textContent = gorgerOwned ? "Translocated Gorger mount collected" : (podsLeft + " left at 4/wk · auto-ticks on boss checkoff");
+            c3.appendChild(c3Sub);
+
+            if (!gorgerOwned) {
+              var pCtrl = document.createElement("div");
+              pCtrl.className = "trk-pod-ctrl";
+              var minusBtn = document.createElement("button");
+              minusBtn.type = "button";
+              minusBtn.className = "trk-pod-btn";
+              minusBtn.id = "trk-pod-minus";
+              minusBtn.textContent = "−";
+              minusBtn.disabled = podsOwned <= 0;
+              minusBtn.setAttribute("aria-label", "Decrease Devourer Energy-Pods owned");
+              minusBtn.addEventListener("click", function () {
+                resetState.devPods = Math.max(0, (Number(resetState.devPods) || 0) - 1);
+                saveResetState();
+                renderTracker(true);
+              });
+              var pVal = document.createElement("span");
+              pVal.className = "trk-pod-val";
+              pVal.id = "trk-pod-val";
+              pVal.textContent = podsOwned + " / 20";
+              var plusBtn = document.createElement("button");
+              plusBtn.type = "button";
+              plusBtn.className = "trk-pod-btn";
+              plusBtn.id = "trk-pod-plus";
+              plusBtn.textContent = "+";
+              plusBtn.disabled = podsOwned >= 20;
+              plusBtn.setAttribute("aria-label", "Increase Devourer Energy-Pods owned");
+              plusBtn.addEventListener("click", function () {
+                resetState.devPods = Math.min(20, (Number(resetState.devPods) || 0) + 1);
+                saveResetState();
+                renderTracker(true);
+              });
+              pCtrl.appendChild(minusBtn);
+              pCtrl.appendChild(pVal);
+              pCtrl.appendChild(plusBtn);
+              c3.appendChild(pCtrl);
+            }
+            eg.appendChild(c3);
+
+            eta.appendChild(eg);
+            bannerEl.appendChild(eta);
+          })();
 
           renderCharSwitcher(bannerEl, win);
           renderAltMatrix(bannerEl, win);
@@ -10574,6 +10736,7 @@
             var rIn = payload.reset;
             if (mode === "replace") {
               resetState.region = rIn.region === "EU" ? "EU" : "US";
+              resetState.devPods = Math.max(0, Math.min(20, Number(rIn.devPods) || 0));
               resetState.warbandWeekly = Object.assign({}, rIn.warbandWeekly || {});
               resetState.chars = {};
               if (rIn.chars && typeof rIn.chars === "object") {
@@ -10594,6 +10757,9 @@
               }
               if (rIn.activeChar && resetState.chars[rIn.activeChar]) resetState.activeChar = rIn.activeChar;
             } else {
+              if (typeof rIn.devPods === "number") {
+                resetState.devPods = Math.max(Number(resetState.devPods) || 0, Math.min(20, Math.max(0, rIn.devPods)));
+              }
               if (rIn.warbandWeekly && typeof rIn.warbandWeekly === "object") {
                 Object.keys(rIn.warbandWeekly).forEach(function (k) {
                   if (rIn.warbandWeekly[k]) resetState.warbandWeekly[k] = true;

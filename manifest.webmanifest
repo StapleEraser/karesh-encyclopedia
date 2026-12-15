@@ -1,0 +1,18 @@
+{
+  "name": "K'aresh Lore Encyclopedia & Tracker",
+  "short_name": "K'aresh Codex",
+  "description": "Play-along Patch 11.2 K'aresh lore encyclopedia, AllTheThings-style completion tracker, route planner, and interactive zone map.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c0e12",
+  "theme_color": "#0c0e12",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
