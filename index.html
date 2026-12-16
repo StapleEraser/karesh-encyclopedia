@@ -1243,6 +1243,234 @@
       .sync-diag.stale .sync-diag-badge, .sync-diag.demo .sync-diag-badge { background: var(--gold-soft); color: var(--gold); }
       .sync-diag.warn .sync-diag-badge { background: var(--danger-soft); color: var(--danger); }
       .sync-diag-meta { color: var(--ink-soft); }
+
+      /* ================= SESSION RECAP BANNER & WARBAND ADVENTURE LOG (v2.5) ================= */
+      .session-recap {
+        margin: 0 0 1.25rem;
+        border-radius: var(--radius);
+        border: 1px solid rgba(212, 168, 83, .45);
+        background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 11%, var(--bg-raise)) 0%, var(--bg-raise) 58%, color-mix(in srgb, var(--arcane) 8%, var(--bg-raise)) 100%);
+        padding: 1rem 1.15rem 1.05rem;
+        box-shadow: var(--surface-sheen);
+        display: flex;
+        flex-direction: column;
+        gap: .68rem;
+      }
+      .session-recap[hidden] { display: none; }
+      .sr-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem .8rem;
+      }
+      .sr-title-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .48rem;
+      }
+      .sr-kicker {
+        font-size: .7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .07em;
+        padding: .16rem .54rem;
+        border-radius: 999px;
+        background: var(--gold-soft);
+        color: var(--gold);
+        border: 1px solid rgba(212, 168, 83, .42);
+      }
+      .sr-kicker.manual {
+        background: var(--arcane-soft);
+        color: var(--arcane);
+        border-color: rgba(45, 212, 191, .38);
+      }
+      .sr-title {
+        margin: 0;
+        font-family: "Cinzel", Georgia, serif;
+        font-size: 1.05rem;
+        color: var(--ink);
+        line-height: 1.25;
+      }
+      .sr-meta {
+        font-size: .8rem;
+        color: var(--ink-faint);
+      }
+      .sr-actions {
+        display: flex;
+        align-items: center;
+        gap: .42rem;
+        flex-wrap: wrap;
+      }
+      .sr-btn {
+        font-family: inherit;
+        font-size: .76rem;
+        font-weight: 600;
+        padding: .3rem .66rem;
+        border-radius: 8px;
+        border: 1px solid var(--line-strong);
+        background: var(--bg-sink);
+        color: var(--ink);
+        cursor: pointer;
+        transition: border-color .14s, color .14s, background .14s;
+      }
+      .sr-btn:hover, .sr-btn:focus-visible { border-color: var(--gold); color: var(--gold); }
+      .sr-btn.primary {
+        background: var(--gold-soft);
+        border-color: rgba(212, 168, 83, .55);
+        color: var(--gold);
+      }
+      .sr-btn.primary:hover, .sr-btn.primary:focus-visible {
+        background: var(--gold);
+        color: var(--gold-ink);
+        border-color: var(--gold);
+      }
+      .sr-btn.copied {
+        border-color: var(--good);
+        color: var(--good);
+        background: var(--good-soft);
+      }
+      .sr-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .42rem;
+      }
+      .sr-stat-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: .3rem;
+        font-size: .78rem;
+        font-weight: 600;
+        padding: .22rem .6rem;
+        border-radius: 999px;
+        background: var(--bg-sink);
+        border: 1px solid var(--line);
+        color: var(--ink);
+      }
+      .sr-stat-pill.renown {
+        border-color: rgba(212, 168, 83, .5);
+        color: var(--gold);
+        background: var(--gold-soft);
+      }
+      .sr-stat-pill.shield {
+        border-color: var(--line);
+        color: var(--ink-faint);
+        font-style: italic;
+      }
+      .sr-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .38rem;
+      }
+      .sr-item-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: .32rem;
+        font-family: inherit;
+        font-size: .77rem;
+        font-weight: 500;
+        padding: .24rem .6rem;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: var(--bg-sink);
+        color: var(--ink-soft);
+        cursor: pointer;
+        transition: border-color .14s, color .14s, background .14s;
+      }
+      .sr-item-chip:hover, .sr-item-chip:focus-visible {
+        border-color: var(--gold);
+        color: var(--gold);
+        background: var(--gold-soft);
+      }
+      .sr-item-chip.static { cursor: default; }
+      .sr-item-chip.static:hover { border-color: var(--line); color: var(--ink-soft); background: var(--bg-sink); }
+      .sr-chip-cat {
+        font-size: .67rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+        color: var(--arcane);
+      }
+      .sr-item-chip[data-cat="mounts"] .sr-chip-cat,
+      .sr-item-chip[data-cat="achievements"] .sr-chip-cat { color: var(--gold); }
+
+      .sync-log-details {
+        margin-top: .78rem;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--bg-sink);
+        overflow: hidden;
+      }
+      .sync-log-details > summary {
+        cursor: pointer;
+        padding: .58rem .82rem;
+        font-size: .83rem;
+        font-weight: 600;
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem;
+        list-style: none;
+        user-select: none;
+      }
+      .sync-log-details > summary::-webkit-details-marker { display: none; }
+      .sync-log-details > summary::after {
+        content: "▾";
+        font-size: .82rem;
+        color: var(--ink-faint);
+        transition: transform .16s ease;
+      }
+      .sync-log-details[open] > summary::after { transform: rotate(180deg); }
+      .sync-log-details[open] > summary { border-bottom: 1px solid var(--line); }
+      .sync-log-body {
+        padding: .72rem .82rem;
+        display: flex;
+        flex-direction: column;
+        gap: .65rem;
+      }
+      .sync-log-empty {
+        margin: 0;
+        font-size: .8rem;
+        color: var(--ink-faint);
+        line-height: 1.5;
+      }
+      .sync-log-entry {
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--bg-raise);
+        padding: .62rem .75rem;
+        display: flex;
+        flex-direction: column;
+        gap: .42rem;
+      }
+      .sync-log-entry-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .35rem .55rem;
+        font-size: .78rem;
+      }
+      .sync-log-entry-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .4rem;
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .sync-log-time { color: var(--ink-faint); font-weight: 400; font-size: .75rem; }
+      .sync-log-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem;
+        padding-top: .25rem;
+        font-size: .75rem;
+        color: var(--ink-faint);
+      }
       @media (max-width: 640px) {
         .sync-steps { grid-template-columns: 1fr; }
       }
@@ -3085,7 +3313,7 @@
         :root, :root[data-theme="dark"] { --bg: #fff; --bg-rail: #fff; --bg-raise: #fff; --bg-sink: #f6f4ef; --ink: #111; --ink-soft: #2b2b2b; --ink-faint: #555; --line: #ccc; --line-strong: #999; --gold: #5e3b00; --gold-soft: #f7ebd0; --gold-ink: #fff; --arcane: #075e6b; --arcane-soft: #eef7f6; --sand: #7d5510; --sand-soft: #faf3e0; --danger: #8f2340; --danger-soft: #fceef2; --good: #245c2a; --good-soft: #edf6ec; --shadow: none; color-scheme: light; }
         body { background: #fff; color: #111; font-size: 10.5pt; }
         .app-shell { display: block; }
-        .sidebar, .topbar, .bottom-nav, .skip-link, .scrim, .sheet, .lore-hover-card, .chron-copy, .quick-actions, .comp-actions, .deck-split, .filters, .tl-tools, .tl-toggle, .subtabs, .quiz-actions, .ex-meta, .codex-index, .trk-toolbar, .trk-upnext-actions, .trk-bulk-btn, .trk-reset-controls { display: none !important; }
+        .sidebar, .topbar, .bottom-nav, .skip-link, .scrim, .sheet, .lore-hover-card, .session-recap, .sync-log-details, .chron-copy, .quick-actions, .comp-actions, .deck-split, .filters, .tl-tools, .tl-toggle, .subtabs, .quiz-actions, .ex-meta, .codex-index, .trk-toolbar, .trk-upnext-actions, .trk-bulk-btn, .trk-reset-controls { display: none !important; }
         .lore-link { border-bottom: none !important; background: none !important; color: inherit !important; }
         .stage { max-width: none; padding: 0; }
         .view-panel.active, .subpanel.active { display: block !important; }
@@ -3185,6 +3413,8 @@
                 <span class="hub-cta">Browse Encyclopedia →</span>
               </button>
             </div>
+
+            <section class="session-recap" id="home-session-recap" aria-label="Session progress recap" hidden></section>
 
             <section class="home-tonight" id="home-tonight" aria-label="What should I do tonight?" hidden></section>
 
@@ -3292,6 +3522,10 @@
                   <button type="button" class="btn-secondary" id="sync-demo-btn">Try Demo Character</button>
                   <button type="button" class="btn-secondary" id="sync-backup-btn">Backup / Share Progress</button>
                 </div>
+                <details class="sync-log-details" id="sync-adventure-log">
+                  <summary id="sync-log-summary">Warband Adventure Log (0 sessions)</summary>
+                  <div class="sync-log-body" id="sync-log-body"></div>
+                </details>
               </div>
             </section>
           </div>
@@ -7710,6 +7944,7 @@
             renown: v4RenownTxt ? parseNumTbl(v4RenownTxt) : {},
             exportedAt: exportedAt
           };
+          window.__kareshPendingSyncDiff = true;
 
           chronicleSyncInfo = characterRaw ? { character: character, realm: realm } : null;
           setCompanion(idx);
@@ -8249,6 +8484,7 @@
         function saveTracker() {
           if (window.__kareshDemoActive) return;
           try { if (window.localStorage) localStorage.setItem(TRK_KEY, JSON.stringify(trkState)); } catch (e) {}
+          if (typeof recordManualSessionDiff === "function") recordManualSessionDiff();
         }
 
         function copyTextFeedback(text, btn, idleLabel) {
@@ -11162,6 +11398,11 @@
           renderGrudgeGraph();
           renderUnlockMilestones();
           if (typeof renderSyncDiagnostics === "function") renderSyncDiagnostics(resetWin);
+          if (window.__kareshPendingSyncDiff && typeof recordSyncSessionDiff === "function") {
+            window.__kareshPendingSyncDiff = false;
+            recordSyncSessionDiff();
+          }
+          if (typeof renderSessionRecap === "function") renderSessionRecap();
           if (typeof renderBossDecoder === "function") renderBossDecoder(resetWin);
 
           var trkPanel = document.getElementById("view-tracker");
@@ -15117,8 +15358,8 @@
         var bkLastFocus = null;
         var bkRestoreMode = "merge";
 
-        function buildBackupPayload() {
-          return {
+        function buildBackupPayload(includeHistory) {
+          var out = {
             v: 1,
             app: "karesh-codex",
             exportedAt: new Date().toISOString(),
@@ -15127,6 +15368,13 @@
             watchlist: watchlistState,
             theme: document.documentElement.getAttribute("data-theme") || "dark"
           };
+          if (includeHistory && typeof syncHistoryState !== "undefined" && syncHistoryState && Array.isArray(syncHistoryState.log)) {
+            out.syncHistory = {
+              log: syncHistoryState.log.slice(0, 20),
+              dismissedId: syncHistoryState.dismissedId || null
+            };
+          }
+          return out;
         }
         function encodeSyncCode(payload) {
           var json = JSON.stringify(payload);
@@ -15161,6 +15409,7 @@
         }
         function applyBackupPayload(payload, mode) {
           var TRK_BUCKETS = ["quests", "catchup", "bosses", "codex", "quiz", "mounts", "pets", "toys", "cosmetics", "achievements", "rares", "treasures", "loreObjects", "prowlers", "glyphs"];
+          if (typeof suppressHistoryDiff !== "undefined") suppressHistoryDiff = true;
           if (payload.tracker && typeof payload.tracker === "object") {
             if (mode === "replace") {
               var fresh = blankTrackerState();
@@ -15254,6 +15503,10 @@
             watchlistState = {};
             saveWatchlist();
           }
+          if (typeof restoreSyncHistoryFromBackup === "function") {
+            restoreSyncHistoryFromBackup(payload.syncHistory, mode);
+          }
+          if (typeof suppressHistoryDiff !== "undefined") suppressHistoryDiff = false;
           renderTracker(true);
           if (typeof window.__kareshRenderExplorer === "function") window.__kareshRenderExplorer();
           var charCount = Object.keys(resetState.chars || {}).length;
@@ -16067,7 +16320,7 @@
           dlBtn.id = "bk-download-json";
           dlBtn.textContent = "Download .json Backup";
           dlBtn.addEventListener("click", function () {
-            var blob = new Blob([JSON.stringify(buildBackupPayload(), null, 2)], { type: "application/json" });
+            var blob = new Blob([JSON.stringify(buildBackupPayload(true), null, 2)], { type: "application/json" });
             var url = URL.createObjectURL(blob);
             var a = document.createElement("a");
             a.href = url;
@@ -16377,6 +16630,7 @@
           };
         }
 
+        var demoSessionState = null;
         function enterDemoMode() {
           if (window.__kareshDemoActive) return;
           syncDiagWarnMsg = "";
@@ -16385,12 +16639,14 @@
           demoSavedTrkState = JSON.parse(JSON.stringify(trkState));
           window.__kareshDemoActive = true;
           window.__kareshSyncedRaw = buildDemoSyncedRaw();
+          demoSessionState = buildDemoSessionState();
           renderTracker(true);
           if (typeof window.__kareshRenderExplorer === "function") window.__kareshRenderExplorer();
         }
         function exitDemoMode() {
           if (!window.__kareshDemoActive) return;
           window.__kareshDemoActive = false;
+          demoSessionState = null;
           window.__kareshSyncedRaw = demoSavedSyncedRaw;
           if (demoSavedResetState) resetState = demoSavedResetState;
           if (demoSavedTrkState) trkState = demoSavedTrkState;
@@ -16405,6 +16661,638 @@
             if (window.__kareshDemoActive) exitDemoMode();
             else enterDemoMode();
           });
+        }
+
+        /* ---------- "Since Your Last Sync" Session Recap & Warband Adventure Log (v2.5) ---------- */
+        var SYNC_HIST_KEY = "karesh-sync-history-v1";
+        var suppressHistoryDiff = false;
+        var HIST_COL_BUCKETS = ["mounts", "pets", "toys", "cosmetics", "achievements", "treasures", "rares", "loreObjects", "prowlers", "glyphs"];
+        var HIST_CAT_LABELS = {
+          mounts: { s: "Mount", p: "Mounts", tag: "Mount" },
+          pets: { s: "Pet", p: "Pets", tag: "Pet" },
+          toys: { s: "Toy", p: "Toys", tag: "Toy" },
+          cosmetics: { s: "Cosmetic", p: "Cosmetics", tag: "Cosmetic" },
+          achievements: { s: "Achievement", p: "Achievements", tag: "Achiev" },
+          treasures: { s: "Treasure", p: "Treasures", tag: "Treasure" },
+          rares: { s: "Rare", p: "Rares", tag: "Rare" },
+          loreObjects: { s: "Lore Book", p: "Lore Books", tag: "Lore" },
+          prowlers: { s: "Purrkin", p: "Purrkins", tag: "Purrkin" },
+          glyphs: { s: "Glyph", p: "Glyphs", tag: "Glyph" },
+          quests: { s: "Quest", p: "Quests", tag: "Quest" },
+          bosses: { s: "Boss", p: "Bosses", tag: "Boss" },
+          catchup: { s: "Milestone", p: "Milestones", tag: "Story" },
+          codex: { s: "Codex Entry", p: "Codex Entries", tag: "Codex" },
+          quiz: { s: "Quiz Q", p: "Quiz Qs", tag: "Quiz" }
+        };
+
+        var syncHistoryState = { baseline: null, log: [], dismissedId: null };
+        try {
+          var rawHist = window.localStorage && localStorage.getItem(SYNC_HIST_KEY);
+          if (rawHist) {
+            var pHist = JSON.parse(rawHist);
+            if (pHist && typeof pHist === "object") {
+              syncHistoryState.baseline = pHist.baseline || null;
+              syncHistoryState.log = Array.isArray(pHist.log) ? pHist.log.slice(0, 20) : [];
+              syncHistoryState.dismissedId = pHist.dismissedId || null;
+            }
+          }
+        } catch (e) {}
+
+        function saveSyncHistory() {
+          if (window.__kareshDemoActive) return;
+          try {
+            if (window.localStorage) localStorage.setItem(SYNC_HIST_KEY, JSON.stringify(syncHistoryState));
+          } catch (e) {}
+        }
+
+        function lookupHistoryItemMeta(bucket, key) {
+          if (bucket === "quests") {
+            for (var qi = 0; qi < QUEST_MAP.length; qi++) {
+              if (String(QUEST_MAP[qi].id) === String(key)) {
+                return { name: QUEST_MAP[qi].name, shield: CHAPTER_GATE[QUEST_MAP[qi].chapter] || 0, obj: QUEST_MAP[qi] };
+              }
+            }
+            return { name: "Campaign Quest #" + key, shield: 0, obj: null };
+          }
+          if (bucket === "bosses") {
+            for (var bi = 0; bi < BOSS_ITEMS.length; bi++) {
+              if (BOSS_ITEMS[bi].key === key) return { name: BOSS_ITEMS[bi].name, shield: BOSS_ITEMS[bi].shield || 0, obj: BOSS_ITEMS[bi] };
+            }
+          }
+          if (bucket === "catchup") {
+            for (var ci = 0; ci < CATCHUP_ITEMS.length; ci++) {
+              if (CATCHUP_ITEMS[ci].key === key) return { name: CATCHUP_ITEMS[ci].name, shield: CATCHUP_ITEMS[ci].shield || 0, obj: CATCHUP_ITEMS[ci] };
+            }
+          }
+          if (bucket === "codex") {
+            var ce = byId[key];
+            if (ce) return { name: ce.name, shield: (typeof ENTRY_REVEAL !== "undefined" && typeof ENTRY_REVEAL[key] === "number") ? ENTRY_REVEAL[key] : 0, obj: ce };
+          }
+          if (bucket === "quiz") {
+            return { name: "Lore Quiz #" + (Number(key) + 1), shield: 0, obj: null };
+          }
+          var colList = COLLECTIBLES[bucket];
+          if (colList) {
+            for (var i = 0; i < colList.length; i++) {
+              if (colList[i].key === key) return { name: colList[i].name, shield: colList[i].shield || 0, obj: colList[i] };
+            }
+          }
+          return { name: String(key), shield: 0, obj: null };
+        }
+
+        function isHistoryItemGated(it) {
+          if (companionCp < 0) return false;
+          if (!it) return false;
+          if (it.bucket === "codex") return entryGated(it.key);
+          var meta = lookupHistoryItemMeta(it.bucket, it.key);
+          var need = typeof meta.shield === "number" ? meta.shield : (typeof it.shield === "number" ? it.shield : 0);
+          return need > 0 && companionCp < need;
+        }
+
+        function captureProgressSnapshot() {
+          var doneKeys = {};
+          QUEST_MAP.forEach(function (qm) { if (isQuestDone(qm.id)) doneKeys["quests:" + qm.id] = true; });
+          CATCHUP_ITEMS.forEach(function (it) { if (isCatchupDone(it)) doneKeys["catchup:" + it.key] = true; });
+          BOSS_ITEMS.forEach(function (it) { if (isBossDone(it)) doneKeys["bosses:" + it.key] = true; });
+          ENTRIES.forEach(function (e) { if (isCodexDone(e.id)) doneKeys["codex:" + e.id] = true; });
+          QUIZ.forEach(function (_, qi) { if (isQuizDone(qi)) doneKeys["quiz:" + qi] = true; });
+          HIST_COL_BUCKETS.forEach(function (bk) {
+            (COLLECTIBLES[bk] || []).forEach(function (it) {
+              if (isColDone(bk, it)) doneKeys[bk + ":" + it.key] = true;
+            });
+          });
+          var raw = window.__kareshSyncedRaw;
+          var renown = {};
+          if (raw && raw.renown) {
+            if (raw.renown["2658"]) renown["2658"] = Number(raw.renown["2658"]) || 0;
+            if (raw.renown["2736"]) renown["2736"] = Number(raw.renown["2736"]) || 0;
+          }
+          var charLabel = "";
+          if (raw && raw.character) {
+            charLabel = raw.realm ? (raw.character + "-" + raw.realm) : raw.character;
+          } else {
+            var ac = resetState.chars && resetState.chars[getActiveCharId()];
+            charLabel = ac ? (ac.realm ? (ac.name + "-" + ac.realm) : ac.name) : "Warband";
+          }
+          return {
+            at: (raw && raw.exportedAt) ? (raw.exportedAt * 1000) : Date.now(),
+            doneKeys: doneKeys,
+            renown: renown,
+            charLabel: charLabel
+          };
+        }
+
+        /* Initialize in-memory baseline silently (0 localStorage writes on fresh visit) */
+        if (!syncHistoryState.baseline) {
+          syncHistoryState.baseline = captureProgressSnapshot();
+        }
+
+        function diffSnapshots(prevSnap, nextSnap) {
+          var prevDone = (prevSnap && prevSnap.doneKeys) || {};
+          var nextDone = (nextSnap && nextSnap.doneKeys) || {};
+          var added = [];
+          var removed = [];
+          Object.keys(nextDone).forEach(function (ck) {
+            if (!prevDone[ck]) {
+              var sep = ck.indexOf(":");
+              var bk = ck.slice(0, sep);
+              var key = ck.slice(sep + 1);
+              var meta = lookupHistoryItemMeta(bk, key);
+              added.push({ bucket: bk, key: key, name: meta.name, shield: meta.shield || 0 });
+            }
+          });
+          Object.keys(prevDone).forEach(function (ck) {
+            if (!nextDone[ck]) removed.push(ck);
+          });
+          var renownGains = [];
+          var pR = (prevSnap && prevSnap.renown) || {};
+          var nR = (nextSnap && nextSnap.renown) || {};
+          [
+            { id: "2658", name: "The K'aresh Trust", shield: 0 },
+            { id: "2736", name: "Manaforge Vandals", shield: 5 }
+          ].forEach(function (f) {
+            var fromLvl = Number(pR[f.id]) || 0;
+            var toLvl = Number(nR[f.id]) || 0;
+            if (toLvl > fromLvl) renownGains.push({ id: f.id, name: f.name, from: fromLvl, to: toLvl, shield: f.shield });
+          });
+          /* Prioritize Mounts, Pets, Toys, Cosmetics, Achievements, Rares, Treasures, Secrets, Bosses, Quests */
+          var rankOrder = { mounts: 1, pets: 2, toys: 3, cosmetics: 4, achievements: 5, bosses: 6, rares: 7, treasures: 8, loreObjects: 9, prowlers: 10, glyphs: 11, quests: 12, catchup: 13, codex: 14, quiz: 15 };
+          added.sort(function (a, b) { return (rankOrder[a.bucket] || 99) - (rankOrder[b.bucket] || 99); });
+          return { added: added, removed: removed, renownGains: renownGains };
+        }
+
+        function buildCountsMap(items) {
+          var counts = {};
+          (items || []).forEach(function (it) {
+            counts[it.bucket] = (counts[it.bucket] || 0) + 1;
+          });
+          return counts;
+        }
+
+        function recordSyncSessionDiff() {
+          if (window.__kareshDemoActive || suppressHistoryDiff) return;
+          var prev = syncHistoryState.baseline || { at: 0, doneKeys: {}, renown: {}, charLabel: "" };
+          var next = captureProgressSnapshot();
+          var prevCount = Object.keys(prev.doneKeys || {}).length;
+          var diff = diffSnapshots(prev, next);
+          if (!diff.added.length && !diff.renownGains.length) {
+            syncHistoryState.baseline = next;
+            saveSyncHistory();
+            return;
+          }
+          var isInitial = prevCount === 0 && diff.added.length >= 12;
+          var entry = {
+            id: "sync-" + Date.now(),
+            kind: "sync",
+            isInitial: isInitial,
+            at: Date.now(),
+            prevAt: prev.at || null,
+            charLabel: next.charLabel || "Warband",
+            items: isInitial ? diff.added.slice(0, 12) : diff.added.slice(0, 60),
+            totalAdded: diff.added.length,
+            renownGains: diff.renownGains,
+            counts: buildCountsMap(diff.added)
+          };
+          syncHistoryState.log.unshift(entry);
+          if (syncHistoryState.log.length > 20) syncHistoryState.log = syncHistoryState.log.slice(0, 20);
+          syncHistoryState.dismissedId = null;
+          syncHistoryState.baseline = next;
+          saveSyncHistory();
+        }
+
+        function recordManualSessionDiff() {
+          if (window.__kareshDemoActive || suppressHistoryDiff) return;
+          var prev = syncHistoryState.baseline || captureProgressSnapshot();
+          var next = captureProgressSnapshot();
+          var diff = diffSnapshots(prev, next);
+          syncHistoryState.baseline = next;
+          if (!diff.added.length && !diff.removed.length) return;
+          var todayId = "day-" + new Date().toISOString().slice(0, 10);
+          var existingIdx = -1;
+          for (var i = 0; i < syncHistoryState.log.length; i++) {
+            if (syncHistoryState.log[i].id === todayId) { existingIdx = i; break; }
+          }
+          if (diff.added.length) {
+            var target;
+            if (existingIdx >= 0) {
+              target = syncHistoryState.log.splice(existingIdx, 1)[0];
+            } else {
+              target = { id: todayId, kind: "manual", isInitial: false, at: Date.now(), prevAt: null, charLabel: next.charLabel || "Manual", items: [], totalAdded: 0, renownGains: [], counts: {} };
+            }
+            var have = {};
+            target.items.forEach(function (it) { have[it.bucket + ":" + it.key] = true; });
+            diff.added.forEach(function (it) {
+              var ck = it.bucket + ":" + it.key;
+              if (!have[ck]) {
+                have[ck] = true;
+                target.items.unshift(it);
+              }
+            });
+            if (target.items.length > 60) target.items = target.items.slice(0, 60);
+            target.totalAdded = target.items.length;
+            target.counts = buildCountsMap(target.items);
+            target.at = Date.now();
+            syncHistoryState.log.unshift(target);
+            if (syncHistoryState.log.length > 20) syncHistoryState.log = syncHistoryState.log.slice(0, 20);
+            syncHistoryState.dismissedId = null;
+          } else if (diff.removed.length && existingIdx >= 0) {
+            var rmSet = {};
+            diff.removed.forEach(function (ck) { rmSet[ck] = true; });
+            var cur = syncHistoryState.log[existingIdx];
+            cur.items = cur.items.filter(function (it) { return !rmSet[it.bucket + ":" + it.key]; });
+            cur.totalAdded = cur.items.length;
+            cur.counts = buildCountsMap(cur.items);
+            if (!cur.items.length && !(cur.renownGains && cur.renownGains.length)) {
+              syncHistoryState.log.splice(existingIdx, 1);
+            }
+          }
+          saveSyncHistory();
+          renderSessionRecap();
+        }
+
+        function restoreSyncHistoryFromBackup(inHist, mode) {
+          if (mode === "replace") {
+            syncHistoryState.log = (inHist && Array.isArray(inHist.log)) ? inHist.log.slice(0, 20) : [];
+            syncHistoryState.dismissedId = (inHist && inHist.dismissedId) || null;
+          } else if (inHist && Array.isArray(inHist.log)) {
+            var byIdMap = {};
+            syncHistoryState.log.forEach(function (e) { if (e && e.id) byIdMap[e.id] = e; });
+            inHist.log.forEach(function (e) { if (e && e.id && !byIdMap[e.id]) byIdMap[e.id] = e; });
+            syncHistoryState.log = Object.keys(byIdMap).map(function (k) { return byIdMap[k]; })
+              .sort(function (a, b) { return (b.at || 0) - (a.at || 0); })
+              .slice(0, 20);
+          }
+          syncHistoryState.baseline = captureProgressSnapshot();
+          saveSyncHistory();
+        }
+
+        function buildDemoSessionState() {
+          var nowMs = Date.now();
+          var demoItems = [];
+          function pickCol(bk, itemId) {
+            var list = COLLECTIBLES[bk] || [];
+            for (var i = 0; i < list.length; i++) {
+              if (list[i].itemId === itemId) return { bucket: bk, key: list[i].key, name: list[i].name, shield: list[i].shield || 0 };
+            }
+            return list[0] ? { bucket: bk, key: list[0].key, name: list[0].name, shield: list[0].shield || 0 } : null;
+          }
+          var m1 = pickCol("mounts", 242733); if (m1) demoItems.push(m1);
+          var p1 = pickCol("pets", 244910); if (p1) demoItems.push(p1);
+          var t1 = pickCol("toys", 246903); if (t1) demoItems.push(t1);
+          if (COLLECTIBLES.treasures && COLLECTIBLES.treasures[0]) {
+            demoItems.push({ bucket: "treasures", key: COLLECTIBLES.treasures[0].key, name: COLLECTIBLES.treasures[0].name, shield: COLLECTIBLES.treasures[0].shield || 0 });
+          }
+          if (QUEST_MAP[32]) demoItems.push({ bucket: "quests", key: String(QUEST_MAP[32].id), name: QUEST_MAP[32].name, shield: CHAPTER_GATE[QUEST_MAP[32].chapter] || 0 });
+          if (QUEST_MAP[33]) demoItems.push({ bucket: "quests", key: String(QUEST_MAP[33].id), name: QUEST_MAP[33].name, shield: CHAPTER_GATE[QUEST_MAP[33].chapter] || 0 });
+
+          var prevItems = [];
+          var m2 = pickCol("mounts", 242729); if (m2) prevItems.push(m2);
+          if (COLLECTIBLES.glyphs && COLLECTIBLES.glyphs[0]) {
+            prevItems.push({ bucket: "glyphs", key: COLLECTIBLES.glyphs[0].key, name: COLLECTIBLES.glyphs[0].name, shield: COLLECTIBLES.glyphs[0].shield || 0 });
+          }
+          return {
+            dismissedId: null,
+            log: [
+              {
+                id: "demo-latest",
+                kind: "sync",
+                isDemo: true,
+                at: nowMs - 600000,
+                prevAt: nowMs - 86400000,
+                charLabel: "Aurelia-Stormrage",
+                items: demoItems,
+                totalAdded: demoItems.length,
+                renownGains: [{ id: "2658", name: "The K'aresh Trust", from: 13, to: 14, shield: 0 }],
+                counts: buildCountsMap(demoItems)
+              },
+              {
+                id: "demo-prev",
+                kind: "sync",
+                isDemo: true,
+                at: nowMs - 86400000,
+                prevAt: nowMs - 259200000,
+                charLabel: "Vaelis-Stormrage",
+                items: prevItems,
+                totalAdded: prevItems.length,
+                renownGains: [],
+                counts: buildCountsMap(prevItems)
+              }
+            ]
+          };
+        }
+
+        function openHistoryItem(it) {
+          if (!it || isHistoryItemGated(it)) return;
+          if (it.bucket === "codex") {
+            if (typeof openEntry === "function") openEntry(it.key, { forceSheet: true });
+            return;
+          }
+          if (COLLECTIBLES[it.bucket]) {
+            var meta = lookupHistoryItemMeta(it.bucket, it.key);
+            if (meta && meta.obj) {
+              if (!openColSheetRef) renderTracker(true);
+              if (openColSheetRef) {
+                openColSheetRef({
+                  item: meta.obj,
+                  bucket: it.bucket,
+                  iconKey: it.bucket,
+                  isRoutine: false,
+                  isDone: function () { return isColDone(it.bucket, meta.obj); },
+                  isSynced: function () { return isColSynced(it.bucket, meta.obj); },
+                  onToggle: function (checked) {
+                    if (checked) trkState[it.bucket][meta.obj.key] = true;
+                    else delete trkState[it.bucket][meta.obj.key];
+                    saveTracker();
+                    renderTracker(true);
+                  }
+                });
+              }
+            }
+            return;
+          }
+          if (it.bucket === "quests" || it.bucket === "bosses" || it.bucket === "catchup") {
+            if (typeof window.setActiveView === "function") window.setActiveView("tracker");
+            trkScope = "story";
+            trkCat = "all";
+            renderTracker(true);
+          }
+        }
+
+        function summarizeEntryVisible(entry) {
+          var visibleItems = [];
+          var gatedCount = 0;
+          (entry.items || []).forEach(function (it) {
+            if (isHistoryItemGated(it)) gatedCount++;
+            else visibleItems.push(it);
+          });
+          var visibleRenown = (entry.renownGains || []).filter(function (rg) {
+            return !(companionCp >= 0 && typeof rg.shield === "number" && rg.shield > 0 && companionCp < rg.shield);
+          });
+          return { visibleItems: visibleItems, gatedCount: gatedCount, visibleRenown: visibleRenown };
+        }
+
+        function buildSessionRecapDiscord(entry) {
+          var vis = summarizeEntryVisible(entry);
+          var header = entry.isInitial
+            ? "**K'aresh Codex — Initial Warband Sync** (" + (entry.charLabel || "Warband") + ")"
+            : (entry.kind === "manual"
+                ? "**K'aresh Codex — Today's Session** (" + new Date(entry.at).toLocaleDateString() + ")"
+                : "**K'aresh Codex — Since Last Sync** (" + (entry.charLabel || "Warband") + ")");
+          var lines = [header];
+          var counts = buildCountsMap(vis.visibleItems);
+          var statParts = [];
+          Object.keys(counts).forEach(function (bk) {
+            var n = counts[bk];
+            var lbl = HIST_CAT_LABELS[bk] || { s: bk, p: bk };
+            statParts.push("+" + n + " " + (n === 1 ? lbl.s : lbl.p));
+          });
+          vis.visibleRenown.forEach(function (rg) {
+            statParts.push(rg.name + " Renown " + rg.from + " -> " + rg.to);
+          });
+          if (vis.gatedCount > 0) statParts.push("+" + vis.gatedCount + " spoiler-shielded");
+          if (statParts.length) lines.push("• " + statParts.join(" · "));
+          if (vis.visibleItems.length) {
+            lines.push("Highlights: " + vis.visibleItems.slice(0, 8).map(function (it) { return it.name; }).join(", ") + (vis.visibleItems.length > 8 ? " (+" + (vis.visibleItems.length - 8) + " more)" : ""));
+          }
+          var stats = computeStats();
+          lines.push("Warband Total: " + stats.done + "/" + stats.total + " (" + stats.pct + "%)");
+          return lines.join("\n");
+        }
+
+        function renderStatPillsInto(container, entry, vis) {
+          var counts = entry.isInitial ? (entry.counts || {}) : buildCountsMap(vis.visibleItems);
+          if (entry.isInitial && entry.totalAdded) {
+            var tot = document.createElement("span");
+            tot.className = "sr-stat-pill";
+            tot.textContent = entry.totalAdded + " items synced";
+            container.appendChild(tot);
+          } else {
+            Object.keys(counts).forEach(function (bk) {
+              var n = counts[bk];
+              if (!n) return;
+              var lbl = HIST_CAT_LABELS[bk] || { s: bk, p: bk };
+              var sp = document.createElement("span");
+              sp.className = "sr-stat-pill";
+              sp.textContent = "+" + n + " " + (n === 1 ? lbl.s : lbl.p);
+              container.appendChild(sp);
+            });
+          }
+          vis.visibleRenown.forEach(function (rg) {
+            var rp = document.createElement("span");
+            rp.className = "sr-stat-pill renown";
+            rp.textContent = rg.name + " Renown " + rg.from + " → " + rg.to;
+            container.appendChild(rp);
+          });
+          if (vis.gatedCount > 0) {
+            var gp = document.createElement("span");
+            gp.className = "sr-stat-pill shield";
+            gp.textContent = "+" + vis.gatedCount + " ahead of Spoiler Shield";
+            container.appendChild(gp);
+          }
+        }
+
+        function renderItemChipsInto(container, visItems, limit) {
+          var shown = visItems.slice(0, limit);
+          shown.forEach(function (it) {
+            var clickable = !!(COLLECTIBLES[it.bucket] || it.bucket === "codex" || it.bucket === "quests" || it.bucket === "bosses" || it.bucket === "catchup");
+            var chip = document.createElement(clickable ? "button" : "span");
+            if (clickable) chip.type = "button";
+            chip.className = "sr-item-chip" + (clickable ? "" : " static");
+            chip.setAttribute("data-cat", it.bucket);
+            chip.setAttribute("data-item-key", it.bucket + ":" + it.key);
+            var tag = document.createElement("span");
+            tag.className = "sr-chip-cat";
+            tag.textContent = (HIST_CAT_LABELS[it.bucket] && HIST_CAT_LABELS[it.bucket].tag) || it.bucket;
+            chip.appendChild(tag);
+            chip.appendChild(document.createTextNode(it.name));
+            if (clickable) {
+              chip.addEventListener("click", function () { openHistoryItem(it); });
+            }
+            container.appendChild(chip);
+          });
+          if (visItems.length > limit) {
+            var moreBtn = document.createElement("button");
+            moreBtn.type = "button";
+            moreBtn.className = "sr-item-chip";
+            moreBtn.textContent = "+" + (visItems.length - limit) + " more";
+            moreBtn.addEventListener("click", function () {
+              container.innerHTML = "";
+              renderItemChipsInto(container, visItems, visItems.length);
+            });
+            container.appendChild(moreBtn);
+          }
+        }
+
+        var clearLogArmed = false;
+        var clearLogTimer = null;
+
+        function renderSessionRecap() {
+          var banner = document.getElementById("home-session-recap");
+          var logSummary = document.getElementById("sync-log-summary");
+          var logBody = document.getElementById("sync-log-body");
+          var activeStore = (window.__kareshDemoActive && demoSessionState) ? demoSessionState : syncHistoryState;
+          var log = (activeStore && activeStore.log) || [];
+          var latest = log.length ? log[0] : null;
+
+          /* 1. Home/Chronicle Dismissible Session Recap Banner */
+          if (banner) {
+            if (!latest || activeStore.dismissedId === latest.id) {
+              banner.hidden = true;
+              banner.innerHTML = "";
+            } else {
+              var vis = summarizeEntryVisible(latest);
+              banner.hidden = false;
+              banner.innerHTML = "";
+
+              var head = document.createElement("div");
+              head.className = "sr-head";
+              var tw = document.createElement("div");
+              tw.className = "sr-title-wrap";
+              var kicker = document.createElement("span");
+              kicker.className = "sr-kicker" + (latest.kind === "manual" ? " manual" : "");
+              kicker.textContent = latest.isDemo
+                ? "Demo Session Preview"
+                : (latest.isInitial ? "Initial Warband Sync" : (latest.kind === "manual" ? "Today's Session" : "Since Your Last Sync"));
+              var h3 = document.createElement("h3");
+              h3.className = "sr-title";
+              h3.id = "sr-banner-title";
+              h3.textContent = latest.isInitial
+                ? ("Welcome aboard, " + (latest.charLabel || "Warband"))
+                : (latest.kind === "manual" ? "Session Progress Logged" : ("Nice haul, " + (latest.charLabel || "Warband") + "!"));
+              var meta = document.createElement("span");
+              meta.className = "sr-meta";
+              meta.textContent = formatRelativeAge(Math.floor((latest.at || Date.now()) / 1000));
+              tw.appendChild(kicker);
+              tw.appendChild(h3);
+              tw.appendChild(meta);
+
+              var acts = document.createElement("div");
+              acts.className = "sr-actions";
+              var copyBtn = document.createElement("button");
+              copyBtn.type = "button";
+              copyBtn.className = "sr-btn primary";
+              copyBtn.id = "sr-copy-discord";
+              copyBtn.textContent = "Copy Discord Recap";
+              copyBtn.addEventListener("click", function () {
+                copyTextFeedback(buildSessionRecapDiscord(latest), copyBtn, "Copy Discord Recap");
+              });
+              var disBtn = document.createElement("button");
+              disBtn.type = "button";
+              disBtn.className = "sr-btn";
+              disBtn.id = "sr-dismiss";
+              disBtn.textContent = "Dismiss";
+              disBtn.addEventListener("click", function () {
+                activeStore.dismissedId = latest.id;
+                if (!window.__kareshDemoActive) saveSyncHistory();
+                renderSessionRecap();
+              });
+              acts.appendChild(copyBtn);
+              acts.appendChild(disBtn);
+              head.appendChild(tw);
+              head.appendChild(acts);
+              banner.appendChild(head);
+
+              var statsRow = document.createElement("div");
+              statsRow.className = "sr-stats";
+              renderStatPillsInto(statsRow, latest, vis);
+              banner.appendChild(statsRow);
+
+              if (vis.visibleItems.length) {
+                var chipsRow = document.createElement("div");
+                chipsRow.className = "sr-chips";
+                renderItemChipsInto(chipsRow, vis.visibleItems, 8);
+                banner.appendChild(chipsRow);
+              }
+            }
+          }
+
+          /* 2. Collapsible Warband Adventure Log inside Chronicle Sync Deck */
+          if (logSummary) {
+            logSummary.textContent = "Warband Adventure Log (" + log.length + " " + (log.length === 1 ? "session" : "sessions") + (window.__kareshDemoActive ? " · Demo" : "") + ")";
+          }
+          if (logBody) {
+            logBody.innerHTML = "";
+            if (!log.length) {
+              var emp = document.createElement("p");
+              emp.className = "sync-log-empty";
+              emp.textContent = "No sessions logged yet. Drop a KareshSync.lua export or check off any K'aresh collectible/quest in the Tracker to start your Warband Adventure Log (stores your last 20 sessions locally).";
+              logBody.appendChild(emp);
+            } else {
+              log.forEach(function (entry) {
+                var visE = summarizeEntryVisible(entry);
+                var row = document.createElement("div");
+                row.className = "sync-log-entry";
+                var top = document.createElement("div");
+                top.className = "sync-log-entry-top";
+                var meta = document.createElement("div");
+                meta.className = "sync-log-entry-meta";
+                var badge = document.createElement("span");
+                badge.className = "sr-kicker" + (entry.kind === "manual" ? " manual" : "");
+                badge.textContent = entry.isDemo ? "Demo" : (entry.isInitial ? "Initial Sync" : (entry.kind === "manual" ? "Manual" : "WoW Sync"));
+                meta.appendChild(badge);
+                meta.appendChild(document.createTextNode(entry.charLabel || "Warband"));
+                var dt = document.createElement("span");
+                dt.className = "sync-log-time";
+                dt.textContent = new Date(entry.at).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+                meta.appendChild(dt);
+
+                var cBtn = document.createElement("button");
+                cBtn.type = "button";
+                cBtn.className = "sr-btn";
+                cBtn.textContent = "Copy Discord";
+                cBtn.addEventListener("click", function () {
+                  copyTextFeedback(buildSessionRecapDiscord(entry), cBtn, "Copy Discord");
+                });
+                top.appendChild(meta);
+                top.appendChild(cBtn);
+                row.appendChild(top);
+
+                var stR = document.createElement("div");
+                stR.className = "sr-stats";
+                renderStatPillsInto(stR, entry, visE);
+                row.appendChild(stR);
+
+                if (visE.visibleItems.length) {
+                  var chR = document.createElement("div");
+                  chR.className = "sr-chips";
+                  renderItemChipsInto(chR, visE.visibleItems, 6);
+                  row.appendChild(chR);
+                }
+                logBody.appendChild(row);
+              });
+
+              if (!window.__kareshDemoActive) {
+                var foot = document.createElement("div");
+                foot.className = "sync-log-foot";
+                var note = document.createElement("span");
+                note.textContent = "Keeping last 20 sessions locally · included in .json backups";
+                var clrBtn = document.createElement("button");
+                clrBtn.type = "button";
+                clrBtn.className = "sr-btn";
+                clrBtn.id = "sync-log-clear";
+                clrBtn.textContent = clearLogArmed ? "Click again to clear log" : "Clear Log";
+                clrBtn.addEventListener("click", function () {
+                  if (!clearLogArmed) {
+                    clearLogArmed = true;
+                    clrBtn.textContent = "Click again to clear log";
+                    clearTimeout(clearLogTimer);
+                    clearLogTimer = setTimeout(function () { clearLogArmed = false; renderSessionRecap(); }, 3200);
+                    return;
+                  }
+                  clearTimeout(clearLogTimer);
+                  clearLogArmed = false;
+                  syncHistoryState.log = [];
+                  syncHistoryState.dismissedId = null;
+                  syncHistoryState.baseline = captureProgressSnapshot();
+                  saveSyncHistory();
+                  renderSessionRecap();
+                });
+                foot.appendChild(note);
+                foot.appendChild(clrBtn);
+                logBody.appendChild(foot);
+              }
+            }
+          }
         }
 
         window.__kareshMarkCodexRead = function (id) {
