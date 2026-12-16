@@ -2310,6 +2310,382 @@
       .btn.ghost:hover { border-color: var(--gold); background: var(--gold-soft); }
       .score { font-weight: 600; font-size: 1.02rem; color: var(--ink); }
 
+      /* ================= DYNAMIC LORE ARENA (FLASHCARDS & TIMELINE CHALLENGE v2.7) ================= */
+      .arena-shell {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .arena-bar {
+        background: var(--bg-raise);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: .95rem 1.1rem;
+        display: flex;
+        flex-direction: column;
+        gap: .68rem;
+      }
+      .arena-bar-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .55rem .85rem;
+      }
+      .arena-stats {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .45rem;
+      }
+      .arena-stat-pill {
+        font-size: .8rem;
+        font-weight: 600;
+        padding: .24rem .62rem;
+        border-radius: 999px;
+        background: var(--bg-sink);
+        border: 1px solid var(--line);
+        color: var(--ink);
+      }
+      .arena-stat-pill.gold {
+        background: var(--gold-soft);
+        border-color: rgba(212, 168, 83, .5);
+        color: var(--gold);
+      }
+      .arena-stat-pill.teal {
+        background: var(--arcane-soft);
+        border-color: rgba(45, 212, 191, .4);
+        color: var(--arcane);
+      }
+      .arena-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .42rem;
+      }
+      .arena-btn {
+        font-family: inherit;
+        font-size: .79rem;
+        font-weight: 600;
+        padding: .36rem .72rem;
+        border-radius: 8px;
+        border: 1px solid var(--line-strong);
+        background: var(--bg-sink);
+        color: var(--ink-soft);
+        cursor: pointer;
+        transition: border-color .14s, color .14s, background .14s;
+      }
+      .arena-btn:hover, .arena-btn:focus-visible { border-color: var(--gold); color: var(--gold); }
+      .arena-btn[aria-pressed="true"], .arena-btn.active {
+        background: var(--gold-soft);
+        border-color: rgba(212, 168, 83, .58);
+        color: var(--gold);
+      }
+      .arena-btn.primary {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: var(--gold-ink);
+      }
+      .arena-btn.primary:hover { filter: brightness(1.06); color: var(--gold-ink); }
+      .arena-btn.good {
+        background: var(--good-soft);
+        border-color: var(--good);
+        color: var(--good);
+      }
+      .arena-btn.good:hover { background: var(--good); color: #fff; }
+      .arena-btn.warn {
+        background: var(--danger-soft);
+        border-color: var(--danger);
+        color: var(--danger);
+      }
+      .arena-prog-track {
+        height: 6px;
+        border-radius: 999px;
+        background: var(--bg-sink);
+        border: 1px solid var(--line);
+        overflow: hidden;
+      }
+      .arena-prog-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--gold), var(--arcane));
+        transition: width .24s ease;
+      }
+      .arena-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .4rem;
+      }
+
+      /* Flashcard Stage */
+      .fc-stage {
+        max-width: 720px;
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: .85rem;
+      }
+      .fc-card {
+        background: var(--bg-raise);
+        border: 1px solid var(--line-strong);
+        border-radius: 16px;
+        box-shadow: var(--surface-sheen);
+        overflow: hidden;
+        cursor: pointer;
+        transition: border-color .16s ease, transform .14s ease;
+      }
+      .fc-card:hover { border-color: rgba(212, 168, 83, .65); }
+      .fc-card.flipped {
+        border-color: rgba(45, 212, 191, .55);
+        cursor: default;
+      }
+      .fc-plate {
+        width: 100%;
+        height: 176px;
+        background: var(--bg-sink);
+        border-bottom: 1px solid var(--line);
+        overflow: hidden;
+      }
+      .fc-plate img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .fc-inner {
+        padding: 1.45rem 1.55rem 1.35rem;
+        display: flex;
+        flex-direction: column;
+        gap: .7rem;
+        min-height: 210px;
+      }
+      .fc-meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .45rem;
+      }
+      .fc-meta-left {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .42rem;
+      }
+      .fc-count { font-size: .78rem; color: var(--ink-faint); font-weight: 600; }
+      .fc-mastered-tag {
+        font-size: .72rem;
+        font-weight: 700;
+        padding: .15rem .52rem;
+        border-radius: 999px;
+        background: var(--good-soft);
+        color: var(--good);
+        border: 1px solid color-mix(in srgb, var(--good) 40%, transparent);
+      }
+      .fc-prompt-title {
+        margin: .35rem 0 0;
+        font-family: "Cinzel", Georgia, serif;
+        font-size: 1.55rem;
+        line-height: 1.25;
+        color: var(--ink);
+      }
+      .fc-prompt-clue {
+        margin: .2rem 0 0;
+        font-family: "Spectral", Georgia, serif;
+        font-size: 1.08rem;
+        line-height: 1.65;
+        color: var(--ink);
+      }
+      .fc-sub {
+        margin: 0;
+        font-size: .9rem;
+        color: var(--gold);
+        font-weight: 500;
+      }
+      .fc-answer-body {
+        margin: 0;
+        font-family: "Spectral", Georgia, serif;
+        font-size: 1.02rem;
+        line-height: 1.68;
+        color: var(--ink-soft);
+      }
+      .fc-hint {
+        margin-top: auto;
+        padding-top: .75rem;
+        border-top: 1px dashed var(--line);
+        font-size: .8rem;
+        color: var(--ink-faint);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem;
+      }
+      .fc-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: .6rem;
+      }
+      .fc-actions .arena-btn {
+        min-height: 2.65rem;
+        padding: .5rem 1.15rem;
+        font-size: .88rem;
+      }
+
+      /* Timeline Chronological Order Challenge */
+      .ord-stage {
+        max-width: 780px;
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: .85rem;
+      }
+      .ord-banner {
+        padding: .72rem .95rem;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: var(--bg-sink);
+        font-size: .88rem;
+        color: var(--ink-soft);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem;
+      }
+      .ord-banner.win {
+        border-color: var(--good);
+        background: var(--good-soft);
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .ord-banner.partial {
+        border-color: rgba(212, 168, 83, .55);
+        background: var(--gold-soft);
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .ord-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: .62rem;
+      }
+      .ord-card {
+        background: var(--bg-raise);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: .85rem 1rem;
+        display: flex;
+        align-items: flex-start;
+        gap: .8rem;
+        cursor: pointer;
+        transition: border-color .15s, background .15s, box-shadow .15s;
+      }
+      .ord-card:hover { border-color: rgba(212, 168, 83, .55); }
+      .ord-card.selected {
+        border-color: var(--gold);
+        background: var(--gold-soft);
+        box-shadow: 0 0 0 2px rgba(212, 168, 83, .22);
+      }
+      .ord-card.right { border-color: var(--good); background: var(--good-soft); cursor: default; }
+      .ord-card.wrong { border-color: var(--danger); background: var(--danger-soft); cursor: default; }
+      .ord-slot {
+        flex: none;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 999px;
+        background: var(--bg-sink);
+        border: 1px solid var(--line-strong);
+        color: var(--gold);
+        font-family: "Cinzel", Georgia, serif;
+        font-weight: 700;
+        font-size: .92rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: .1rem;
+      }
+      .ord-card.right .ord-slot { border-color: var(--good); color: var(--good); }
+      .ord-card.wrong .ord-slot { border-color: var(--danger); color: var(--danger); }
+      .ord-body { flex: 1; min-width: 0; }
+      .ord-title {
+        margin: 0 0 .25rem;
+        font-family: "Cinzel", Georgia, serif;
+        font-size: 1rem;
+        line-height: 1.3;
+        color: var(--ink);
+      }
+      .ord-desc {
+        margin: 0;
+        font-size: .88rem;
+        line-height: 1.5;
+        color: var(--ink-soft);
+      }
+      .ord-reveal-row {
+        margin-top: .48rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .42rem;
+      }
+      .ord-era-chip {
+        font-size: .74rem;
+        font-weight: 700;
+        padding: .16rem .52rem;
+        border-radius: 999px;
+        background: var(--bg-sink);
+        border: 1px solid var(--line);
+        color: var(--gold);
+      }
+      .ord-verdict {
+        font-size: .76rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+      }
+      .ord-card.right .ord-verdict { color: var(--good); }
+      .ord-card.wrong .ord-verdict { color: var(--danger); }
+      .ord-move-col {
+        flex: none;
+        display: flex;
+        flex-direction: column;
+        gap: .28rem;
+      }
+      .ord-move-btn {
+        width: 2rem;
+        height: 1.75rem;
+        border-radius: 7px;
+        border: 1px solid var(--line-strong);
+        background: var(--bg-sink);
+        color: var(--ink);
+        cursor: pointer;
+        font-size: .82rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .ord-move-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+      .ord-move-btn:disabled { opacity: .35; cursor: not-allowed; }
+      .ord-foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .6rem;
+      }
+      @media (max-width: 600px) {
+        .fc-inner { padding: 1.1rem 1.05rem; }
+        .fc-prompt-title { font-size: 1.28rem; }
+        .ord-card { padding: .75rem .8rem; gap: .6rem; }
+      }
+
       /* ================= QUICK-PEEK CODEX SHEET (MODAL) ================= */
       .scrim { position: fixed; inset: 0; background: rgba(6, 7, 10, .78); display: none; z-index: 80; }
       .scrim.open { display: block; }
@@ -3957,17 +4333,30 @@
       </footer></div>
           </div>
 
-          <!-- ==================== VIEW 6: LORE QUIZ ==================== -->
+          <!-- ==================== VIEW 6: LORE QUIZ & ARENA ==================== -->
           <div class="view-panel" id="view-quiz" data-panel="quiz">
             <div class="view-head">
               <div>
-                <h2>Lore Quiz</h2>
-                <p>Twelve questions — respects your spoiler shield so questions past your checkpoint stay locked until you reach them.</p>
+                <h2>Lore Quiz &amp; Arena</h2>
+                <p>Test your K'aresh mastery with the 12-question quiz, Codex &amp; Glossary Flashcards, and the Chronological Timeline Challenge — all Spoiler-Shield-safe.</p>
               </div>
             </div>
-            <section id="quiz">
-              <div class="quiz" id="quiz-box"></div>
-            </section>
+            <div class="subtabs" role="tablist" aria-label="Lore Arena modes" data-subtabs="quiz">
+              <button type="button" class="subtab-btn" role="tab" data-sub="classic" aria-selected="true">Lore Quiz (12)</button>
+              <button type="button" class="subtab-btn" role="tab" data-sub="flashcards" aria-selected="false">Codex Flashcards</button>
+              <button type="button" class="subtab-btn" role="tab" data-sub="order" aria-selected="false">Timeline Challenge</button>
+            </div>
+            <div class="subpanel active" data-subpanel="quiz:classic">
+              <section id="quiz">
+                <div class="quiz" id="quiz-box"></div>
+              </section>
+            </div>
+            <div class="subpanel" data-subpanel="quiz:flashcards">
+              <div class="arena-shell" id="arena-flash-wrap"></div>
+            </div>
+            <div class="subpanel" data-subpanel="quiz:order">
+              <div class="arena-shell" id="arena-order-wrap"></div>
+            </div>
           </div>
         </main>
       </div>
@@ -7073,6 +7462,810 @@
         }
       }
       updateScore();
+
+      /* ---------- Dynamic Lore Arena: Codex Flashcards & Timeline Order Challenge (v2.7) ---------- */
+      var ARENA_KEY = "karesh-arena-v1";
+      var arenaState = { mastered: {}, orderStreak: 0, orderBest: 0, orderRounds: 0 };
+      try {
+        var rawArena = window.localStorage && localStorage.getItem(ARENA_KEY);
+        if (rawArena) {
+          var pArena = JSON.parse(rawArena);
+          if (pArena && typeof pArena === "object") {
+            if (pArena.mastered && typeof pArena.mastered === "object") arenaState.mastered = pArena.mastered;
+            arenaState.orderStreak = Number(pArena.orderStreak) || 0;
+            arenaState.orderBest = Number(pArena.orderBest) || 0;
+            arenaState.orderRounds = Number(pArena.orderRounds) || 0;
+          }
+        }
+      } catch (e) {}
+      function saveArenaState() {
+        try {
+          if (window.localStorage) localStorage.setItem(ARENA_KEY, JSON.stringify(arenaState));
+        } catch (e) {}
+      }
+
+      /* --- Mode 2: Codex & Glossary Flashcards --- */
+      var fcFilter = "all";
+      var fcReverse = false;
+      var fcFlipped = false;
+      var fcDeck = [];
+      var fcPos = 0;
+      var fcResetArmed = false;
+      var fcResetTimer = null;
+
+      function redactNameForClue(text, title) {
+        if (!text || !title) return text || "";
+        var out = text;
+        var base = title.split(",")[0].replace(/^(The|Nexus-King|Nexus-Prince|Phase-Thief|Commander|Jastor)\s+/i, "").trim();
+        var candidates = [title];
+        if (base && base.length >= 4 && candidates.indexOf(base) === -1) candidates.push(base);
+        var metaChars = ".*+?^$()|[]\\{}";
+        candidates.forEach(function (cand) {
+          var esc = "";
+          for (var ci = 0; ci < cand.length; ci++) {
+            var ch = cand.charAt(ci);
+            esc += (metaChars.indexOf(ch) !== -1 ? ("\\" + ch) : ch);
+          }
+          try {
+            out = out.replace(new RegExp(esc, "gi"), "██████");
+          } catch (e) {}
+        });
+        return out;
+      }
+
+      function getAllUnlockedFlashCards() {
+        var all = [];
+        var gatedCount = 0;
+        ENTRIES.forEach(function (e) {
+          if (entryGated(e.id)) { gatedCount++; return; }
+          all.push({
+            key: "codex:" + e.id,
+            type: "codex",
+            id: e.id,
+            kind: e.kind,
+            catGroup: (e.kind === "place" || e.kind === "thing") ? "place_thing" : e.kind,
+            badgeLabel: KIND_LABEL[e.kind] || e.kind,
+            title: e.name,
+            sub: e.sub || "",
+            summary: e.who || "",
+            why: e.why || "",
+            plate: PLATES[e.id] || null
+          });
+        });
+        Object.keys(GLOSS_CATALOG || {}).forEach(function (gKey) {
+          var g = GLOSS_CATALOG[gKey];
+          if (!g) return;
+          if (companionCp >= 0 && typeof g.shield === "number" && companionCp < g.shield) {
+            gatedCount++;
+            return;
+          }
+          all.push({
+            key: "gloss:" + gKey,
+            type: "gloss",
+            id: gKey,
+            kind: "gloss",
+            catGroup: "gloss",
+            badgeLabel: "Glossary Term",
+            title: g.title,
+            sub: "K'aresh Lexicon",
+            summary: g.def || "",
+            why: "",
+            plate: null
+          });
+        });
+        return { cards: all, gatedCount: gatedCount };
+      }
+
+      function shuffleArray(arr) {
+        var out = arr.slice();
+        for (var i = out.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = out[i]; out[i] = out[j]; out[j] = tmp;
+        }
+        return out;
+      }
+
+      function rebuildFlashDeck(doShuffle) {
+        var pool = getAllUnlockedFlashCards().cards;
+        var filtered = pool.filter(function (c) {
+          if (fcFilter === "all") return true;
+          if (fcFilter === "review") return !arenaState.mastered[c.key];
+          return c.catGroup === fcFilter;
+        });
+        fcDeck = doShuffle ? shuffleArray(filtered) : filtered;
+        fcPos = 0;
+        fcFlipped = false;
+      }
+
+      function advanceFlashCard(requeueCurrent) {
+        if (!fcDeck.length) return;
+        var cur = fcDeck[fcPos];
+        if (requeueCurrent && cur) {
+          if (arenaState.mastered[cur.key]) {
+            delete arenaState.mastered[cur.key];
+            saveArenaState();
+          }
+          var insertAt = Math.min(fcDeck.length, fcPos + 4);
+          fcDeck.splice(insertAt, 0, cur);
+        }
+        fcPos++;
+        if (fcPos >= fcDeck.length) {
+          rebuildFlashDeck(false);
+        }
+        fcFlipped = false;
+        renderFlashcards();
+      }
+
+      function markFlashGotIt() {
+        if (!fcDeck.length) return;
+        var cur = fcDeck[fcPos];
+        if (cur) {
+          arenaState.mastered[cur.key] = true;
+          saveArenaState();
+        }
+        if (fcFilter === "review") {
+          fcDeck.splice(fcPos, 1);
+          if (fcPos >= fcDeck.length) fcPos = 0;
+          fcFlipped = false;
+          renderFlashcards();
+        } else {
+          advanceFlashCard(false);
+        }
+      }
+
+      function renderFlashcards() {
+        var host = document.getElementById("arena-flash-wrap");
+        if (!host) return;
+        var poolInfo = getAllUnlockedFlashCards();
+        var pool = poolInfo.cards;
+        var masteredTotal = 0;
+        pool.forEach(function (c) { if (arenaState.mastered[c.key]) masteredTotal++; });
+        var pct = pool.length ? Math.round((masteredTotal / pool.length) * 100) : 0;
+
+        /* Ensure deck stays valid if Spoiler Shield changed */
+        var validMap = {};
+        pool.forEach(function (c) { validMap[c.key] = c; });
+        fcDeck = fcDeck.map(function (c) { return validMap[c.key]; }).filter(Boolean);
+        if (fcFilter === "review") {
+          fcDeck = fcDeck.filter(function (c) { return !arenaState.mastered[c.key]; });
+        }
+        if (!fcDeck.length && pool.length) {
+          var initList = pool.filter(function (c) {
+            if (fcFilter === "all") return true;
+            if (fcFilter === "review") return !arenaState.mastered[c.key];
+            return c.catGroup === fcFilter;
+          });
+          fcDeck = initList;
+          fcPos = 0;
+        }
+        if (fcPos >= fcDeck.length) fcPos = 0;
+
+        host.innerHTML = "";
+
+        /* Top Mastery & Filter Bar */
+        var bar = document.createElement("div");
+        bar.className = "arena-bar";
+        var top = document.createElement("div");
+        top.className = "arena-bar-top";
+
+        var stats = document.createElement("div");
+        stats.className = "arena-stats";
+        var mPill = document.createElement("span");
+        mPill.className = "arena-stat-pill gold";
+        mPill.id = "fc-mastery-pill";
+        mPill.textContent = "Mastered " + masteredTotal + " / " + pool.length + " (" + pct + "%)";
+        stats.appendChild(mPill);
+        if (poolInfo.gatedCount > 0) {
+          var sPill = document.createElement("span");
+          sPill.className = "arena-stat-pill";
+          sPill.id = "fc-shield-pill";
+          sPill.textContent = poolInfo.gatedCount + " hidden by Spoiler Shield";
+          stats.appendChild(sPill);
+        }
+
+        var ctrls = document.createElement("div");
+        ctrls.className = "arena-controls";
+        var revBtn = document.createElement("button");
+        revBtn.type = "button";
+        revBtn.className = "arena-btn";
+        revBtn.id = "fc-reverse-btn";
+        revBtn.setAttribute("aria-pressed", fcReverse ? "true" : "false");
+        revBtn.textContent = fcReverse ? "Mode: Clue → Name" : "Mode: Name → Lore";
+        revBtn.addEventListener("click", function () {
+          fcReverse = !fcReverse;
+          fcFlipped = false;
+          renderFlashcards();
+        });
+        var shufBtn = document.createElement("button");
+        shufBtn.type = "button";
+        shufBtn.className = "arena-btn";
+        shufBtn.id = "fc-shuffle-btn";
+        shufBtn.textContent = "Shuffle Deck";
+        shufBtn.addEventListener("click", function () {
+          rebuildFlashDeck(true);
+          renderFlashcards();
+        });
+        var rstBtn = document.createElement("button");
+        rstBtn.type = "button";
+        rstBtn.className = "arena-btn" + (fcResetArmed ? " warn" : "");
+        rstBtn.id = "fc-reset-btn";
+        rstBtn.textContent = fcResetArmed ? "Click again to reset" : "Reset Mastery";
+        rstBtn.addEventListener("click", function () {
+          if (!fcResetArmed) {
+            fcResetArmed = true;
+            renderFlashcards();
+            clearTimeout(fcResetTimer);
+            fcResetTimer = setTimeout(function () { fcResetArmed = false; renderFlashcards(); }, 3000);
+            return;
+          }
+          clearTimeout(fcResetTimer);
+          fcResetArmed = false;
+          arenaState.mastered = {};
+          saveArenaState();
+          rebuildFlashDeck(false);
+          renderFlashcards();
+        });
+        ctrls.appendChild(revBtn);
+        ctrls.appendChild(shufBtn);
+        ctrls.appendChild(rstBtn);
+        top.appendChild(stats);
+        top.appendChild(ctrls);
+        bar.appendChild(top);
+
+        var track = document.createElement("div");
+        track.className = "arena-prog-track";
+        var fill = document.createElement("div");
+        fill.className = "arena-prog-fill";
+        fill.style.width = pct + "%";
+        track.appendChild(fill);
+        bar.appendChild(track);
+
+        var fRow = document.createElement("div");
+        fRow.className = "arena-filters";
+        var counts = { all: pool.length, person: 0, faction: 0, place_thing: 0, gloss: 0, review: 0 };
+        pool.forEach(function (c) {
+          counts[c.catGroup] = (counts[c.catGroup] || 0) + 1;
+          if (!arenaState.mastered[c.key]) counts.review++;
+        });
+        [
+          { id: "all", label: "All (" + counts.all + ")" },
+          { id: "person", label: "People (" + counts.person + ")" },
+          { id: "faction", label: "Factions (" + counts.faction + ")" },
+          { id: "place_thing", label: "Places & Artifacts (" + counts.place_thing + ")" },
+          { id: "gloss", label: "Glossary (" + counts.gloss + ")" },
+          { id: "review", label: "Needs Review (" + counts.review + ")" }
+        ].forEach(function (f) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "arena-btn";
+          b.setAttribute("data-fc-filter", f.id);
+          b.setAttribute("aria-pressed", fcFilter === f.id ? "true" : "false");
+          b.textContent = f.label;
+          b.addEventListener("click", function () {
+            fcFilter = f.id;
+            rebuildFlashDeck(false);
+            renderFlashcards();
+          });
+          fRow.appendChild(b);
+        });
+        bar.appendChild(fRow);
+        host.appendChild(bar);
+
+        /* Flashcard Stage */
+        var stage = document.createElement("div");
+        stage.className = "fc-stage";
+
+        if (!fcDeck.length) {
+          var doneCard = document.createElement("div");
+          doneCard.className = "fc-card flipped";
+          var di = document.createElement("div");
+          di.className = "fc-inner";
+          var dh = document.createElement("h3");
+          dh.className = "fc-prompt-title";
+          dh.textContent = fcFilter === "review" ? "✦ Deck Mastered!" : "No unlocked cards in this filter";
+          var dp = document.createElement("p");
+          dp.className = "fc-answer-body";
+          dp.textContent = fcFilter === "review"
+            ? "You've marked every unlocked K'aresh card as Got It. Switch back to All, try Reverse (Clue → Name) mode, or Reset Mastery for a fresh run."
+            : "Advance your Spoiler Shield checkpoint in Chronicle or pick another filter to study more K'aresh lore.";
+          di.appendChild(dh);
+          di.appendChild(dp);
+          doneCard.appendChild(di);
+          stage.appendChild(doneCard);
+          host.appendChild(stage);
+          return;
+        }
+
+        var cur = fcDeck[fcPos];
+        var isMastered = !!arenaState.mastered[cur.key];
+
+        var card = document.createElement("div");
+        card.className = "fc-card" + (fcFlipped ? " flipped" : "");
+        card.id = "fc-card";
+        card.setAttribute("data-card-key", cur.key);
+        if (!fcFlipped) {
+          card.addEventListener("click", function () {
+            fcFlipped = true;
+            renderFlashcards();
+          });
+        }
+
+        /* Official Blizzard plate on back only (and strictly when unlocked) */
+        if (fcFlipped && cur.type === "codex" && cur.plate && !entryGated(cur.id)) {
+          var pWrap = document.createElement("div");
+          pWrap.className = "fc-plate";
+          var img = document.createElement("img");
+          img.src = cur.plate.src;
+          img.alt = cur.plate.alt || "";
+          img.loading = "eager";
+          img.decoding = "async";
+          if (cur.plate.pos) img.style.objectPosition = cur.plate.pos;
+          pWrap.appendChild(img);
+          card.appendChild(pWrap);
+        }
+
+        var inner = document.createElement("div");
+        inner.className = "fc-inner";
+
+        var metaRow = document.createElement("div");
+        metaRow.className = "fc-meta-row";
+        var metaLeft = document.createElement("div");
+        metaLeft.className = "fc-meta-left";
+        var badge = document.createElement("span");
+        badge.className = cur.type === "codex" ? ("kind " + cur.kind) : "lore-hc-gloss-badge";
+        badge.textContent = cur.badgeLabel;
+        metaLeft.appendChild(badge);
+        if (isMastered) {
+          var mTag = document.createElement("span");
+          mTag.className = "fc-mastered-tag";
+          mTag.textContent = "✓ Mastered";
+          metaLeft.appendChild(mTag);
+        }
+        var cCount = document.createElement("span");
+        cCount.className = "fc-count";
+        cCount.textContent = "Card " + (fcPos + 1) + " of " + fcDeck.length;
+        metaRow.appendChild(metaLeft);
+        metaRow.appendChild(cCount);
+        inner.appendChild(metaRow);
+
+        if (!fcFlipped) {
+          if (!fcReverse) {
+            var ft = document.createElement("h3");
+            ft.className = "fc-prompt-title";
+            ft.id = "fc-prompt-title";
+            ft.textContent = cur.title;
+            inner.appendChild(ft);
+            if (cur.sub && cur.type === "codex") {
+              var fs = document.createElement("p");
+              fs.className = "fc-sub";
+              fs.textContent = "What is their role in the story of K'aresh?";
+              inner.appendChild(fs);
+            }
+          } else {
+            var clueLabel = document.createElement("p");
+            clueLabel.className = "fc-sub";
+            clueLabel.textContent = "Who or what is this?";
+            var clueBody = document.createElement("p");
+            clueBody.className = "fc-prompt-clue";
+            clueBody.id = "fc-prompt-title";
+            clueBody.textContent = redactNameForClue(cur.summary, cur.title);
+            inner.appendChild(clueLabel);
+            inner.appendChild(clueBody);
+          }
+          var hint = document.createElement("div");
+          hint.className = "fc-hint";
+          hint.innerHTML = "<span>Tap card or press <strong>Space</strong> to reveal answer</span><span>Shortcuts: Space · ← Review · → Got It</span>";
+          inner.appendChild(hint);
+        } else {
+          var bt = document.createElement("h3");
+          bt.className = "fc-prompt-title";
+          bt.id = "fc-answer-title";
+          bt.textContent = cur.title;
+          inner.appendChild(bt);
+          if (cur.sub) {
+            var bs = document.createElement("p");
+            bs.className = "fc-sub";
+            bs.textContent = cur.sub;
+            inner.appendChild(bs);
+          }
+          var bb = document.createElement("p");
+          bb.className = "fc-answer-body";
+          bb.textContent = cur.summary;
+          inner.appendChild(bb);
+          if (cur.why) {
+            var bw = document.createElement("p");
+            bw.className = "fc-answer-body";
+            bw.textContent = cur.why;
+            inner.appendChild(bw);
+          }
+          var backFoot = document.createElement("div");
+          backFoot.className = "fc-hint";
+          var openDoss = document.createElement("button");
+          openDoss.type = "button";
+          openDoss.className = "arena-btn";
+          openDoss.id = "fc-open-source";
+          openDoss.textContent = cur.type === "codex" ? "Open Full Dossier →" : "View in Glossary →";
+          openDoss.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            if (cur.type === "codex") openEntry(cur.id, { forceSheet: true });
+            else openGlossaryFromSmartLink(cur.id);
+          });
+          backFoot.appendChild(openDoss);
+          inner.appendChild(backFoot);
+        }
+
+        card.appendChild(inner);
+        stage.appendChild(card);
+
+        /* Action Row */
+        var acts = document.createElement("div");
+        acts.className = "fc-actions";
+        if (!fcFlipped) {
+          var flipBtn = document.createElement("button");
+          flipBtn.type = "button";
+          flipBtn.className = "arena-btn primary";
+          flipBtn.id = "fc-flip-btn";
+          flipBtn.textContent = "Reveal Answer (Space)";
+          flipBtn.addEventListener("click", function () {
+            fcFlipped = true;
+            renderFlashcards();
+          });
+          var skipBtn = document.createElement("button");
+          skipBtn.type = "button";
+          skipBtn.className = "arena-btn";
+          skipBtn.id = "fc-skip-btn";
+          skipBtn.textContent = "Skip →";
+          skipBtn.addEventListener("click", function () { advanceFlashCard(false); });
+          acts.appendChild(flipBtn);
+          acts.appendChild(skipBtn);
+        } else {
+          var againBtn = document.createElement("button");
+          againBtn.type = "button";
+          againBtn.className = "arena-btn";
+          againBtn.id = "fc-again-btn";
+          againBtn.textContent = "↺ Review Again (←)";
+          againBtn.addEventListener("click", function () { advanceFlashCard(true); });
+          var gotBtn = document.createElement("button");
+          gotBtn.type = "button";
+          gotBtn.className = "arena-btn good";
+          gotBtn.id = "fc-gotit-btn";
+          gotBtn.textContent = "✓ Got It (→)";
+          gotBtn.addEventListener("click", markFlashGotIt);
+          acts.appendChild(againBtn);
+          acts.appendChild(gotBtn);
+        }
+        stage.appendChild(acts);
+        host.appendChild(stage);
+      }
+
+      document.addEventListener("keydown", function (ev) {
+        if (activeView !== "quiz") return;
+        var panel = document.querySelector('[data-subpanel="quiz:flashcards"]');
+        if (!panel || !panel.classList.contains("active")) return;
+        if (sheet && sheet.classList.contains("open")) return;
+        var tag = document.activeElement && document.activeElement.tagName ? document.activeElement.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+        if (ev.key === " " || ev.code === "Space") {
+          if (!fcFlipped && fcDeck.length) {
+            ev.preventDefault();
+            fcFlipped = true;
+            renderFlashcards();
+          }
+        } else if (ev.key === "ArrowRight" && fcDeck.length) {
+          ev.preventDefault();
+          if (fcFlipped) markFlashGotIt();
+          else advanceFlashCard(false);
+        } else if (ev.key === "ArrowLeft" && fcFlipped && fcDeck.length) {
+          ev.preventDefault();
+          advanceFlashCard(true);
+        }
+      });
+
+      /* --- Mode 3: Chronological Timeline Order Challenge --- */
+      var ordCount = 4;
+      var ordSlots = [];
+      var ordSelectedPos = -1;
+      var ordChecked = false;
+      var ordLastPerfect = false;
+      var ordLastRightCount = 0;
+
+      function getUnlockedTimelineOrderPool() {
+        var cut = companionCp >= 0 ? companionCutoff() : TIMELINE.length - 1;
+        var pool = [];
+        var hiddenCount = 0;
+        TIMELINE.forEach(function (t, ti) {
+          if (ti > cut) { hiddenCount++; return; }
+          if (companionCp >= 0 && t.spoiler) { hiddenCount++; return; }
+          pool.push(ti);
+        });
+        return { pool: pool, hiddenCount: hiddenCount };
+      }
+
+      function dealOrderRound() {
+        var info = getUnlockedTimelineOrderPool();
+        var pool = info.pool;
+        var n = Math.min(ordCount, pool.length);
+        var picked = shuffleArray(pool).slice(0, n);
+        /* Ensure initial deal isn't already sorted chronologically */
+        var sorted = picked.slice().sort(function (a, b) { return a - b; });
+        var isAlreadySorted = picked.length > 1 && picked.every(function (v, idx) { return v === sorted[idx]; });
+        if (isAlreadySorted) {
+          var tmp = picked[0]; picked[0] = picked[picked.length - 1]; picked[picked.length - 1] = tmp;
+        }
+        ordSlots = picked;
+        ordSelectedPos = -1;
+        ordChecked = false;
+        ordLastPerfect = false;
+        ordLastRightCount = 0;
+      }
+
+      function openStoryAtlasForEvent(ti) {
+        if (typeof stopTlAtlasPlay === "function") stopTlAtlasPlay();
+        tlEra = "all";
+        tlAtlasIdx = ti;
+        setView("timeline", { keepScroll: true });
+        renderTimeline();
+        var atlasEl = document.getElementById("tl-atlas-card");
+        if (atlasEl && atlasEl.scrollIntoView) atlasEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function renderOrderChallenge() {
+        var host = document.getElementById("arena-order-wrap");
+        if (!host) return;
+        var info = getUnlockedTimelineOrderPool();
+        var allowedSet = {};
+        info.pool.forEach(function (ti) { allowedSet[ti] = true; });
+        var needRedeal = !ordSlots.length || ordSlots.some(function (ti) { return !allowedSet[ti]; });
+        if (needRedeal) dealOrderRound();
+
+        host.innerHTML = "";
+
+        /* Top Streak & Difficulty Bar */
+        var bar = document.createElement("div");
+        bar.className = "arena-bar";
+        var top = document.createElement("div");
+        top.className = "arena-bar-top";
+
+        var stats = document.createElement("div");
+        stats.className = "arena-stats";
+        var stPill = document.createElement("span");
+        stPill.className = "arena-stat-pill gold";
+        stPill.id = "ord-streak-pill";
+        stPill.textContent = "Streak: " + arenaState.orderStreak;
+        var bestPill = document.createElement("span");
+        bestPill.className = "arena-stat-pill teal";
+        bestPill.id = "ord-best-pill";
+        bestPill.textContent = "Best: " + arenaState.orderBest;
+        var rndPill = document.createElement("span");
+        rndPill.className = "arena-stat-pill";
+        rndPill.textContent = "Rounds: " + arenaState.orderRounds;
+        stats.appendChild(stPill);
+        stats.appendChild(bestPill);
+        stats.appendChild(rndPill);
+        if (info.hiddenCount > 0) {
+          var shPill = document.createElement("span");
+          shPill.className = "arena-stat-pill";
+          shPill.id = "ord-shield-pill";
+          shPill.textContent = info.hiddenCount + " events hidden by Spoiler Shield";
+          stats.appendChild(shPill);
+        }
+
+        var ctrls = document.createElement("div");
+        ctrls.className = "arena-controls";
+        var normBtn = document.createElement("button");
+        normBtn.type = "button";
+        normBtn.className = "arena-btn";
+        normBtn.id = "ord-mode-normal";
+        normBtn.setAttribute("aria-pressed", ordCount === 4 ? "true" : "false");
+        normBtn.textContent = "Normal (4)";
+        normBtn.addEventListener("click", function () {
+          if (ordCount !== 4) { ordCount = 4; dealOrderRound(); renderOrderChallenge(); }
+        });
+        var hardBtn = document.createElement("button");
+        hardBtn.type = "button";
+        hardBtn.className = "arena-btn";
+        hardBtn.id = "ord-mode-hard";
+        hardBtn.setAttribute("aria-pressed", ordCount === 5 ? "true" : "false");
+        hardBtn.textContent = "Hard (5)";
+        hardBtn.addEventListener("click", function () {
+          if (ordCount !== 5) { ordCount = 5; dealOrderRound(); renderOrderChallenge(); }
+        });
+        var newBtn = document.createElement("button");
+        newBtn.type = "button";
+        newBtn.className = "arena-btn";
+        newBtn.id = "ord-new-btn";
+        newBtn.textContent = "New Round";
+        newBtn.addEventListener("click", function () {
+          dealOrderRound();
+          renderOrderChallenge();
+        });
+        ctrls.appendChild(normBtn);
+        ctrls.appendChild(hardBtn);
+        ctrls.appendChild(newBtn);
+        top.appendChild(stats);
+        top.appendChild(ctrls);
+        bar.appendChild(top);
+        host.appendChild(bar);
+
+        var stage = document.createElement("div");
+        stage.className = "ord-stage";
+
+        var banner = document.createElement("div");
+        banner.className = "ord-banner" + (ordChecked ? (ordLastPerfect ? " win" : " partial") : "");
+        banner.id = "ord-status-banner";
+        if (!ordChecked) {
+          banner.textContent = "Arrange from Earliest (1) to Latest (" + ordSlots.length + ") — tap any two cards to swap, or use the ↑ / ↓ buttons.";
+        } else if (ordLastPerfect) {
+          banner.textContent = "✦ Flawless Chronology! All " + ordSlots.length + " events in exact order — Streak " + arenaState.orderStreak + "!";
+        } else {
+          banner.textContent = ordLastRightCount + " of " + ordSlots.length + " in the exact slot. True chronological positions & eras revealed below.";
+        }
+        stage.appendChild(banner);
+
+        var sortedTrue = ordSlots.slice().sort(function (a, b) { return a - b; });
+        var ol = document.createElement("ol");
+        ol.className = "ord-list";
+        ol.id = "ord-board";
+
+        ordSlots.forEach(function (ti, idx) {
+          var ev = TIMELINE[ti];
+          var trueRank = sortedTrue.indexOf(ti) + 1;
+          var isRight = ordChecked && (trueRank === idx + 1);
+          var li = document.createElement("li");
+          li.className = "ord-card" +
+            (!ordChecked && ordSelectedPos === idx ? " selected" : "") +
+            (ordChecked ? (isRight ? " right" : " wrong") : "");
+          li.setAttribute("data-tl-idx", String(ti));
+          li.setAttribute("data-slot-idx", String(idx));
+
+          if (!ordChecked) {
+            li.addEventListener("click", function (e) {
+              if (e.target && e.target.closest && e.target.closest("button")) return;
+              if (ordSelectedPos === -1) {
+                ordSelectedPos = idx;
+              } else if (ordSelectedPos === idx) {
+                ordSelectedPos = -1;
+              } else {
+                var t = ordSlots[ordSelectedPos];
+                ordSlots[ordSelectedPos] = ordSlots[idx];
+                ordSlots[idx] = t;
+                ordSelectedPos = -1;
+              }
+              renderOrderChallenge();
+            });
+          }
+
+          var slot = document.createElement("span");
+          slot.className = "ord-slot";
+          slot.textContent = String(idx + 1);
+          li.appendChild(slot);
+
+          var body = document.createElement("div");
+          body.className = "ord-body";
+          var h = document.createElement("h3");
+          h.className = "ord-title";
+          h.textContent = ev.title;
+          var p = document.createElement("p");
+          p.className = "ord-desc";
+          p.textContent = trimLoreSnippet(ev.body, 145);
+          body.appendChild(h);
+          body.appendChild(p);
+
+          if (ordChecked) {
+            var rev = document.createElement("div");
+            rev.className = "ord-reveal-row";
+            var eraChip = document.createElement("span");
+            eraChip.className = "ord-era-chip";
+            eraChip.textContent = "Event #" + (ti + 1) + " · " + ev.when;
+            var verd = document.createElement("span");
+            verd.className = "ord-verdict";
+            verd.textContent = isRight ? "✓ Exact spot" : ("True position: #" + trueRank + " of " + ordSlots.length);
+            var atlasBtn = document.createElement("button");
+            atlasBtn.type = "button";
+            atlasBtn.className = "arena-btn";
+            atlasBtn.textContent = "◎ View on Story Atlas";
+            atlasBtn.addEventListener("click", function () { openStoryAtlasForEvent(ti); });
+            rev.appendChild(eraChip);
+            rev.appendChild(verd);
+            rev.appendChild(atlasBtn);
+            body.appendChild(rev);
+          }
+          li.appendChild(body);
+
+          if (!ordChecked) {
+            var mCol = document.createElement("div");
+            mCol.className = "ord-move-col";
+            var upBtn = document.createElement("button");
+            upBtn.type = "button";
+            upBtn.className = "ord-move-btn";
+            upBtn.setAttribute("aria-label", "Move earlier");
+            upBtn.textContent = "↑";
+            upBtn.disabled = idx === 0;
+            upBtn.addEventListener("click", function (e) {
+              e.stopPropagation();
+              if (idx > 0) {
+                var tmp = ordSlots[idx - 1]; ordSlots[idx - 1] = ordSlots[idx]; ordSlots[idx] = tmp;
+                ordSelectedPos = -1;
+                renderOrderChallenge();
+              }
+            });
+            var dnBtn = document.createElement("button");
+            dnBtn.type = "button";
+            dnBtn.className = "ord-move-btn";
+            dnBtn.setAttribute("aria-label", "Move later");
+            dnBtn.textContent = "↓";
+            dnBtn.disabled = idx === ordSlots.length - 1;
+            dnBtn.addEventListener("click", function (e) {
+              e.stopPropagation();
+              if (idx < ordSlots.length - 1) {
+                var tmp = ordSlots[idx + 1]; ordSlots[idx + 1] = ordSlots[idx]; ordSlots[idx] = tmp;
+                ordSelectedPos = -1;
+                renderOrderChallenge();
+              }
+            });
+            mCol.appendChild(upBtn);
+            mCol.appendChild(dnBtn);
+            li.appendChild(mCol);
+          }
+
+          ol.appendChild(li);
+        });
+        stage.appendChild(ol);
+
+        var foot = document.createElement("div");
+        foot.className = "ord-foot";
+        if (!ordChecked) {
+          var tip = document.createElement("span");
+          tip.className = "fc-count";
+          tip.textContent = ordSelectedPos >= 0 ? ("Slot #" + (ordSelectedPos + 1) + " selected — tap another card to swap") : "Earliest at top (#1) → Latest at bottom (#" + ordSlots.length + ")";
+          var chkBtn = document.createElement("button");
+          chkBtn.type = "button";
+          chkBtn.className = "arena-btn primary";
+          chkBtn.id = "ord-check-btn";
+          chkBtn.textContent = "Check Order";
+          chkBtn.addEventListener("click", function () {
+            var sTrue = ordSlots.slice().sort(function (a, b) { return a - b; });
+            var rightCnt = 0;
+            ordSlots.forEach(function (v, k) { if (v === sTrue[k]) rightCnt++; });
+            ordChecked = true;
+            ordSelectedPos = -1;
+            ordLastRightCount = rightCnt;
+            ordLastPerfect = rightCnt === ordSlots.length;
+            arenaState.orderRounds = (arenaState.orderRounds || 0) + 1;
+            if (ordLastPerfect) {
+              arenaState.orderStreak = (arenaState.orderStreak || 0) + 1;
+              if (arenaState.orderStreak > (arenaState.orderBest || 0)) arenaState.orderBest = arenaState.orderStreak;
+            } else {
+              arenaState.orderStreak = 0;
+            }
+            saveArenaState();
+            renderOrderChallenge();
+          });
+          foot.appendChild(tip);
+          foot.appendChild(chkBtn);
+        } else {
+          var nextBtn = document.createElement("button");
+          nextBtn.type = "button";
+          nextBtn.className = "arena-btn primary";
+          nextBtn.id = "ord-next-btn";
+          nextBtn.textContent = "Next Round →";
+          nextBtn.addEventListener("click", function () {
+            dealOrderRound();
+            renderOrderChallenge();
+          });
+          foot.appendChild(nextBtn);
+        }
+        stage.appendChild(foot);
+        host.appendChild(stage);
+      }
+
+      function refreshLoreArena() {
+        renderFlashcards();
+        renderOrderChallenge();
+      }
+      rebuildFlashDeck(false);
+      dealOrderRound();
+      refreshLoreArena();
     </script>
     <script>
       /* ---------- Name buttons & Chronicle Quick Actions ---------- */
@@ -7676,6 +8869,7 @@
           stripSmartLinks(sheet);
         }
         if (typeof updateScore === "function") updateScore();
+        if (typeof refreshLoreArena === "function") refreshLoreArena();
         renderChronicle();
         if (typeof window.__kareshRenderTracker === "function") window.__kareshRenderTracker();
         if (typeof runSearch === "function" && typeof gsInput !== "undefined" && gsInput && gsInput.value.trim()) runSearch();
