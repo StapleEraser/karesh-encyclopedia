@@ -1553,6 +1553,96 @@
       .card .status { margin-top: .55rem; font-size: .84rem; color: var(--ink-faint); }
 
       /* ================= TIMELINE (VIEW 3) ================= */
+      .tl-atlas-card {
+        background: var(--bg-raise);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--surface-sheen), var(--shadow-sm);
+        padding: 1rem 1.15rem 1.1rem;
+        margin-bottom: 1.25rem;
+      }
+      .tl-atlas-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .55rem 1rem;
+        margin-bottom: .75rem;
+      }
+      .tl-atlas-kicker { display: block; font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--arcane); }
+      .tl-atlas-title { margin: .1rem 0 0; font-family: var(--font-display); font-size: clamp(1rem, 1.8vw, 1.22rem); color: var(--ink); }
+      .tl-atlas-ctrls { display: flex; flex-wrap: wrap; align-items: center; gap: .38rem; }
+      .tl-atlas-btn {
+        font-size: .76rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+        background: var(--bg-sink);
+        border: 1px solid var(--line-strong);
+        border-radius: 8px;
+        padding: .3rem .68rem;
+        min-height: 2rem;
+        cursor: pointer;
+        transition: border-color .14s ease, color .14s ease, background .14s ease;
+      }
+      .tl-atlas-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--ink); }
+      .tl-atlas-btn:disabled { opacity: .42; cursor: default; }
+      .tl-atlas-btn.primary { border-color: color-mix(in srgb, var(--gold) 55%, transparent); background: var(--gold-soft); color: var(--gold); }
+      .tl-atlas-pill {
+        font-size: .72rem;
+        font-weight: 600;
+        color: var(--ink-faint);
+        background: var(--bg-sink);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: .2rem .6rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .tl-atlas-stage {
+        position: relative;
+        border-radius: 11px;
+        overflow: hidden;
+        border: 1px solid color-mix(in srgb, var(--gold) 22%, var(--line));
+        background: radial-gradient(circle at 50% 50%, #151b2a 0%, #0b0e15 72%, #07090e 100%);
+        margin-bottom: .82rem;
+      }
+      html[data-theme="light"] .tl-atlas-stage {
+        background: radial-gradient(circle at 50% 50%, #f7f1e3 0%, #ebe1cb 74%, #dfd2b6 100%);
+      }
+      .tl-atlas-svg { width: 100%; height: auto; display: block; aspect-ratio: 920 / 430; }
+      .tl-atlas-node { cursor: pointer; }
+      .tl-atlas-node:focus { outline: none; }
+      .tl-atlas-node:hover circle.core { filter: brightness(1.18); }
+      .tl-atlas-spot {
+        padding: .85rem .98rem;
+        border-radius: 10px;
+        background: var(--bg-sink);
+        border: 1px solid var(--line);
+        border-left: 3px solid var(--gold);
+      }
+      .tl-spot-top { display: flex; flex-wrap: wrap; align-items: center; gap: .38rem .58rem; margin-bottom: .35rem; }
+      .tl-spot-loc { font-size: .73rem; font-weight: 700; color: var(--arcane); }
+      .tl-spot-when { font-size: .73rem; font-weight: 600; color: var(--gold); }
+      .tl-spot-title { margin: 0 0 .35rem; font-family: var(--font-display); font-size: 1.06rem; color: var(--ink); line-height: 1.3; }
+      .tl-spot-body { margin: 0 0 .5rem; font-size: .88rem; color: var(--ink-soft); line-height: 1.56; max-width: 78ch; }
+      .tl-spot-acts { display: flex; flex-wrap: wrap; align-items: center; gap: .42rem; margin-top: .45rem; }
+      .tl-locate-btn {
+        font-size: .72rem;
+        font-weight: 600;
+        color: var(--arcane);
+        background: var(--arcane-soft);
+        border: 1px solid color-mix(in srgb, var(--arcane) 36%, transparent);
+        border-radius: 999px;
+        padding: .16rem .56rem;
+        cursor: pointer;
+        margin-left: auto;
+        transition: background .14s ease, color .14s ease;
+      }
+      .tl-locate-btn:hover { background: color-mix(in srgb, var(--arcane) 22%, transparent); color: var(--ink); }
+      .tl-item.atlas-active .tl-card {
+        border-color: color-mix(in srgb, var(--gold) 65%, transparent);
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 35%, transparent);
+      }
+
       .tl-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin-bottom: 1.15rem; }
       .tl-bar .filters { margin: 0; }
       .tl-tools[hidden] { display: none; }
@@ -3145,6 +3235,7 @@
                 <div class="filters" id="tl-filters" role="group" aria-label="Filter timeline by era"></div>
                 <div class="tl-tools" id="tl-tools"><button type="button" class="tl-all-btn" id="tl-expand-all" aria-pressed="false">Expand all details</button></div>
               </div>
+              <div class="tl-atlas-card" id="tl-atlas-card"></div>
               <ol class="timeline" id="tl-list"></ol>
               <p class="empty-note" id="tl-empty" hidden>No events in this era.</p>
             </section>
@@ -4414,8 +4505,391 @@
         return div;
       }
 
+      /* ---------- Interactive Timeline Story Atlas (v2.3) ---------- */
+      var TL_ATLAS_META = [
+        { x: 452, y: 280, loc: "Ancient K'aresh · Tazavesh", color: "#e5bc67" },
+        { x: 478, y: 224, loc: "Ancient K'aresh · Worldsoul", color: "#e5bc67" },
+        { x: 392, y: 148, loc: "K'aresh Skies · Dimensius Arrives", color: "#f07b8f" },
+        { x: 424, y: 206, loc: "K'aresh · Barrier Fracture", color: "#f07b8f" },
+        { x: 522, y: 210, loc: "K'aresh · The Ravel", color: "#e5bc67" },
+        { x: 332, y: 266, loc: "K'aresh · The Great Exodus", color: "#d6a45e" },
+        { x: 152, y: 304, cosmic: true, loc: "Twisting Nether · Diaspora", color: "#d6b984" },
+        { x: 92,  y: 232, cosmic: true, loc: "Outland · Netherstorm", color: "#f0a25a" },
+        { x: 98,  y: 182, cosmic: true, loc: "Outland · Ethereum Staging Grounds", color: "#f0a25a" },
+        { x: 148, y: 118, cosmic: true, loc: "Azeroth · Northrend (Coldarra)", color: "#f0a25a" },
+        { x: 276, y: 58,  cosmic: true, loc: "Argus · Mac'Aree", color: "#a78bfa" },
+        { x: 460, y: 42,  cosmic: true, loc: "Telogrus Rift · Void Elves", color: "#a78bfa" },
+        { x: 644, y: 58,  cosmic: true, loc: "Azeroth · Crucible of Storms", color: "#a78bfa" },
+        { x: 780, y: 122, cosmic: true, loc: "The In-Between · Tazavesh", color: "#a78bfa" },
+        { x: 830, y: 214, cosmic: true, loc: "Azeroth · Khaz Algar", color: "#4fd1d9" },
+        { x: 778, y: 314, cosmic: true, loc: "Azeroth · Undermine", color: "#4fd1d9" },
+        { x: 456, y: 304, loc: "K'aresh · Tazavesh (#2472)", color: "#4fd1d9", way: "/way #2472 48.6 57.8 Tazavesh", jump: { label: "Campaign Tracker →", view: "tracker", scope: "story" } },
+        { x: 444, y: 168, loc: "K'aresh · Overlook Zo'Shuul", color: "#4fd1d9", way: "/way #2371 50.4 36.3 Overlook Zo'Shuul", jump: { label: "Campaign Tracker →", view: "tracker", scope: "story" } },
+        { x: 348, y: 146, loc: "K'aresh · Shadow Point", color: "#4fd1d9", way: "/way #2371 43.9 17.0 Shadow Point", jump: { label: "Boss Decoder →", view: "guide", sub: "bosses" } },
+        { x: 368, y: 112, loc: "K'aresh · Manaforge Omega", color: "#4fd1d9", way: "/way #2371 42.0 22.4 Manaforge Omega", jump: { label: "Manaforge Bosses →", view: "guide", sub: "bosses" } },
+        { x: 590, y: 180, loc: "K'aresh · Eco-Dome Al'dani / The Oasis", color: "#4fd1d9", way: "/way #2371 74.1 32.6 The Oasis", jump: { label: "Al'dani Bosses →", view: "guide", sub: "bosses" } },
+        { x: 576, y: 354, cosmic: true, loc: "The Warning · Bridge to Midnight", color: "#4fd1d9", jump: { label: "Campaign Tracker →", view: "tracker", scope: "story" } },
+        { x: 672, y: 382, cosmic: true, loc: "Azeroth · Quel'Danas (Midnight)", color: "#f07b8f", jump: { label: "Into Midnight →", view: "lore", sub: "midnight" } }
+      ];
+      var tlAtlasIdx = 0;
+      var tlAtlasPlayTimer = null;
+      var tlAtlasSpoilersRevealed = {};
+
+      function stopTlAtlasPlay() {
+        if (tlAtlasPlayTimer) {
+          clearInterval(tlAtlasPlayTimer);
+          tlAtlasPlayTimer = null;
+        }
+        var pbtn = document.getElementById("tl-atlas-play");
+        if (pbtn) {
+          pbtn.textContent = "▶ Play Story";
+          pbtn.setAttribute("aria-pressed", "false");
+        }
+      }
+
+      function getUnlockedAtlasIndices() {
+        var cut = companionCp >= 0 ? companionCutoff() : TIMELINE.length;
+        var out = [];
+        TIMELINE.forEach(function (t, ti) {
+          if (tlEra !== "all" && t.era !== tlEra) return;
+          if (companionCp >= 0 && ti > cut) return;
+          out.push(ti);
+        });
+        return out;
+      }
+
+      function syncTlListHighlight() {
+        document.querySelectorAll("#tl-list .tl-item").forEach(function (li) {
+          var idx = parseInt(li.getAttribute("data-tl-idx"), 10);
+          li.classList.toggle("atlas-active", idx === tlAtlasIdx);
+        });
+      }
+
+      function renderTimelineAtlas() {
+        var host = document.getElementById("tl-atlas-card");
+        if (!host) return;
+        var cut = companionCp >= 0 ? companionCutoff() : TIMELINE.length;
+        var unlockedAll = 0;
+        TIMELINE.forEach(function (_, ti) { if (companionCp < 0 || ti <= cut) unlockedAll++; });
+        var lockedAll = TIMELINE.length - unlockedAll;
+
+        var visibleIdx = getUnlockedAtlasIndices();
+        host.innerHTML = "";
+        if (!visibleIdx.length) {
+          stopTlAtlasPlay();
+          host.hidden = true;
+          return;
+        }
+        host.hidden = false;
+        if (visibleIdx.indexOf(tlAtlasIdx) === -1) {
+          tlAtlasIdx = visibleIdx[0];
+        }
+        var posInVis = visibleIdx.indexOf(tlAtlasIdx);
+
+        /* Header + Stepper Controls */
+        var head = document.createElement("div");
+        head.className = "tl-atlas-head";
+        var hLeft = document.createElement("div");
+        var kick = document.createElement("span");
+        kick.className = "tl-atlas-kicker";
+        kick.textContent = "Cosmic & K'aresh Star-Chart · Story Atlas";
+        var tit = document.createElement("h3");
+        tit.className = "tl-atlas-title";
+        tit.textContent = "Follow the Shattered World Across Space & Time";
+        hLeft.appendChild(kick);
+        hLeft.appendChild(tit);
+
+        var ctrls = document.createElement("div");
+        ctrls.className = "tl-atlas-ctrls";
+
+        var shieldPill = document.createElement("span");
+        shieldPill.className = "tl-atlas-pill";
+        shieldPill.id = "tl-atlas-count";
+        shieldPill.textContent = lockedAll > 0
+          ? ("Showing " + visibleIdx.length + " · " + lockedAll + " ahead of Spoiler Shield")
+          : ("Event " + (posInVis + 1) + " of " + visibleIdx.length);
+        ctrls.appendChild(shieldPill);
+
+        var prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "tl-atlas-btn";
+        prevBtn.id = "tl-atlas-prev";
+        prevBtn.textContent = "← Prev";
+        prevBtn.disabled = posInVis <= 0;
+        prevBtn.addEventListener("click", function () {
+          stopTlAtlasPlay();
+          if (posInVis > 0) {
+            tlAtlasIdx = visibleIdx[posInVis - 1];
+            renderTimelineAtlas();
+            syncTlListHighlight();
+          }
+        });
+
+        var playBtn = document.createElement("button");
+        playBtn.type = "button";
+        playBtn.className = "tl-atlas-btn primary";
+        playBtn.id = "tl-atlas-play";
+        playBtn.textContent = tlAtlasPlayTimer ? "⏸ Pause" : "▶ Play Story";
+        playBtn.setAttribute("aria-pressed", tlAtlasPlayTimer ? "true" : "false");
+        playBtn.disabled = visibleIdx.length <= 1;
+        playBtn.addEventListener("click", function () {
+          if (tlAtlasPlayTimer) {
+            stopTlAtlasPlay();
+            return;
+          }
+          playBtn.textContent = "⏸ Pause";
+          playBtn.setAttribute("aria-pressed", "true");
+          tlAtlasPlayTimer = setInterval(function () {
+            if (activeView !== "timeline") { stopTlAtlasPlay(); return; }
+            var vis = getUnlockedAtlasIndices();
+            var cur = vis.indexOf(tlAtlasIdx);
+            if (cur < 0 || cur >= vis.length - 1) {
+              stopTlAtlasPlay();
+              return;
+            }
+            tlAtlasIdx = vis[cur + 1];
+            renderTimelineAtlas();
+            syncTlListHighlight();
+          }, 5000);
+        });
+
+        var nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "tl-atlas-btn";
+        nextBtn.id = "tl-atlas-next";
+        nextBtn.textContent = "Next →";
+        nextBtn.disabled = posInVis >= visibleIdx.length - 1;
+        nextBtn.addEventListener("click", function () {
+          stopTlAtlasPlay();
+          if (posInVis < visibleIdx.length - 1) {
+            tlAtlasIdx = visibleIdx[posInVis + 1];
+            renderTimelineAtlas();
+            syncTlListHighlight();
+          }
+        });
+
+        ctrls.appendChild(prevBtn);
+        ctrls.appendChild(playBtn);
+        ctrls.appendChild(nextBtn);
+        head.appendChild(hLeft);
+        head.appendChild(ctrls);
+        host.appendChild(head);
+
+        /* SVG Unified Cosmic & K'aresh Star-Chart */
+        var stage = document.createElement("div");
+        stage.className = "tl-atlas-stage";
+        var NS = "http://www.w3.org/2000/svg";
+        var svg = document.createElementNS(NS, "svg");
+        svg.setAttribute("viewBox", "0 0 920 430");
+        svg.setAttribute("class", "tl-atlas-svg");
+        svg.setAttribute("id", "tl-atlas-svg");
+        svg.setAttribute("role", "img");
+        svg.setAttribute("aria-label", "Interactive Cosmic and K'aresh Story Star-Chart");
+
+        function elSvg(tag, attrs) {
+          var el = document.createElementNS(NS, tag);
+          Object.keys(attrs || {}).forEach(function (k) { el.setAttribute(k, String(attrs[k])); });
+          return el;
+        }
+
+        /* Outer Cosmic Diaspora Orbit Ring */
+        svg.appendChild(elSvg("ellipse", { cx: 460, cy: 218, rx: 394, ry: 178, fill: "none", stroke: "rgba(229,188,103,0.22)", "stroke-width": 1.2, "stroke-dasharray": "5 6" }));
+        svg.appendChild(elSvg("ellipse", { cx: 460, cy: 218, rx: 236, ry: 128, fill: "rgba(79,209,217,0.04)", stroke: "rgba(79,209,217,0.24)", "stroke-width": 1.2 }));
+
+        /* Stylized K'aresh Shattered Landmass Silhouettes in Center */
+        var shards = [
+          "M 326 150 Q 355 96 410 112 Q 418 148 370 165 Z", /* Shadow Point / Manaforge */
+          "M 416 155 Q 478 134 542 162 Q 528 214 452 228 Q 408 205 416 155 Z", /* Central Wastes & Zo'Shuul */
+          "M 548 164 Q 618 144 646 196 Q 608 232 552 214 Z", /* The Oasis & Eco-Dome Al'dani */
+          "M 318 240 Q 376 226 404 268 Q 352 292 312 270 Z", /* Outlying Shattered Shard */
+          "M 418 264 Q 466 254 504 286 Q 476 322 424 310 Z"  /* Tazavesh Floating Market */
+        ];
+        shards.forEach(function (d) {
+          svg.appendChild(elSvg("path", { d: d, fill: "rgba(229,188,103,0.09)", stroke: "rgba(229,188,103,0.34)", "stroke-width": 1.1 }));
+        });
+
+        /* Subtle K'aresh & Cosmic Realm Labels (strictly spoiler-safe: only show Midnight label if #22/#23 unlocked) */
+        var realmLabels = [
+          { x: 474, y: 192, t: "K'ARESH", sz: 11, col: "rgba(229,188,103,0.58)", ls: "0.22em" },
+          { x: 458, y: 326, t: "Tazavesh", sz: 9.5, col: "rgba(79,209,217,0.72)" },
+          { x: 598, y: 158, t: "Eco-Domes", sz: 9, col: "rgba(79,209,217,0.68)" },
+          { x: 356, y: 88,  t: "Manaforge / Shadow Pt", sz: 9, col: "rgba(240,123,143,0.74)" },
+          { x: 96,  y: 262, t: "OUTLAND", sz: 9.5, col: "rgba(240,162,90,0.72)" },
+          { x: 276, y: 36,  t: "ARGUS", sz: 9.5, col: "rgba(167,139,250,0.72)" },
+          { x: 460, y: 22,  t: "TELOGRUS RIFT", sz: 9.5, col: "rgba(167,139,250,0.72)" },
+          { x: 786, y: 102, t: "SHADOWLANDS", sz: 9.5, col: "rgba(167,139,250,0.72)" },
+          { x: 836, y: 242, t: "AZEROTH", sz: 9.5, col: "rgba(79,209,217,0.72)" }
+        ];
+        if (companionCp < 0 || cut >= 21) {
+          realmLabels.push({ x: 672, y: 407, t: "QUEL'DANAS · MIDNIGHT", sz: 9.5, col: "rgba(240,123,143,0.78)" });
+        }
+        realmLabels.forEach(function (rl) {
+          var tx = elSvg("text", { x: rl.x, y: rl.y, "text-anchor": "middle", fill: rl.col, "font-size": rl.sz, "font-weight": "700", "font-family": "Inter, system-ui, sans-serif", "letter-spacing": rl.ls || "0.08em" });
+          tx.textContent = rl.t;
+          svg.appendChild(tx);
+        });
+
+        /* Chronological Path Lines (dimmed full unlocked arc + glowing gold path up to active event) */
+        if (visibleIdx.length > 1) {
+          var allPts = visibleIdx.map(function (idx) { var m = TL_ATLAS_META[idx]; return m.x + "," + m.y; }).join(" ");
+          svg.appendChild(elSvg("polyline", { points: allPts, fill: "none", stroke: "rgba(244,240,232,0.18)", "stroke-width": 1.6, "stroke-dasharray": "4 4" }));
+          if (posInVis > 0) {
+            var actPts = visibleIdx.slice(0, posInVis + 1).map(function (idx) { var m = TL_ATLAS_META[idx]; return m.x + "," + m.y; }).join(" ");
+            svg.appendChild(elSvg("polyline", { points: actPts, fill: "none", stroke: "#e5bc67", "stroke-width": 2.4, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+          }
+        }
+
+        /* Plot ONLY unlocked visible nodes (strict Spoiler Shield!) */
+        visibleIdx.forEach(function (ti) {
+          var m = TL_ATLAS_META[ti];
+          var ev = TIMELINE[ti];
+          var isAct = ti === tlAtlasIdx;
+          var g = elSvg("g", { class: "tl-atlas-node" + (isAct ? " is-active" : ""), "data-atlas-idx": ti, tabindex: "0", role: "button", "aria-label": "Event " + (ti + 1) + ": " + ev.title });
+
+          if (isAct) {
+            g.appendChild(elSvg("circle", { cx: m.x, cy: m.y, r: 15, fill: "rgba(229,188,103,0.22)", stroke: "#e5bc67", "stroke-width": 1.6 }));
+          }
+          g.appendChild(elSvg("circle", { class: "core", cx: m.x, cy: m.y, r: isAct ? 9 : 6.5, fill: m.color, stroke: "#0b0e15", "stroke-width": 2 }));
+
+          var numTxt = elSvg("text", { x: m.x, y: m.y + 3.2, "text-anchor": "middle", fill: "#0b0e15", "font-size": isAct ? 9.5 : 8, "font-weight": "800", "font-family": "Inter, system-ui, sans-serif", "pointer-events": "none" });
+          numTxt.textContent = String(ti + 1);
+          g.appendChild(numTxt);
+
+          var titleEl = document.createElementNS(NS, "title");
+          titleEl.textContent = "#" + (ti + 1) + " · " + ev.title + " (" + m.loc + ")";
+          g.appendChild(titleEl);
+
+          function pickNode() {
+            stopTlAtlasPlay();
+            tlAtlasIdx = ti;
+            renderTimelineAtlas();
+            syncTlListHighlight();
+          }
+          g.addEventListener("click", pickNode);
+          g.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickNode(); }
+          });
+          svg.appendChild(g);
+        });
+
+        stage.appendChild(svg);
+        host.appendChild(stage);
+
+        /* Inline Event Spotlight Card (#tl-atlas-spotlight) */
+        var curEv = TIMELINE[tlAtlasIdx];
+        var curMeta = TL_ATLAS_META[tlAtlasIdx];
+        var spot = document.createElement("div");
+        spot.className = "tl-atlas-spot";
+        spot.id = "tl-atlas-spotlight";
+        spot.style.borderLeftColor = curMeta.color;
+
+        var sTop = document.createElement("div");
+        sTop.className = "tl-spot-top";
+        var sNum = document.createElement("span");
+        sNum.className = "tl-atlas-pill";
+        sNum.textContent = "#" + (tlAtlasIdx + 1);
+        var sLoc = document.createElement("span");
+        sLoc.className = "tl-spot-loc";
+        sLoc.textContent = "◎ " + curMeta.loc;
+        var sWhen = document.createElement("span");
+        sWhen.className = "tl-spot-when";
+        sWhen.textContent = "· " + curEv.when;
+        sTop.appendChild(sNum);
+        sTop.appendChild(sLoc);
+        sTop.appendChild(sWhen);
+        spot.appendChild(sTop);
+
+        var sTitle = document.createElement("h4");
+        sTitle.className = "tl-spot-title";
+        sTitle.id = "tl-spot-title";
+        sTitle.textContent = curEv.title;
+        spot.appendChild(sTitle);
+
+        var isFinaleSpoiler = !!(curEv.spoiler && !tlAtlasSpoilersRevealed[tlAtlasIdx]);
+        if (isFinaleSpoiler) {
+          var spWrap = document.createElement("div");
+          spWrap.className = "tl-spot-acts";
+          var spBtn = document.createElement("button");
+          spBtn.type = "button";
+          spBtn.className = "tl-atlas-btn primary";
+          spBtn.id = "tl-spot-reveal";
+          spBtn.textContent = "Reveal Finale Spoiler";
+          spBtn.addEventListener("click", function () {
+            tlAtlasSpoilersRevealed[tlAtlasIdx] = true;
+            renderTimelineAtlas();
+          });
+          spWrap.appendChild(spBtn);
+          spot.appendChild(spWrap);
+        } else {
+          var sBody = document.createElement("p");
+          sBody.className = "tl-spot-body";
+          sBody.textContent = curEv.body;
+          spot.appendChild(sBody);
+
+          if (curEv.who && curEv.who.length) {
+            spot.appendChild(whoLinks(curEv.who));
+          }
+
+          var acts = document.createElement("div");
+          acts.className = "tl-spot-acts";
+          if (curMeta.way) {
+            var wBtn = document.createElement("button");
+            wBtn.type = "button";
+            wBtn.className = "tl-atlas-btn";
+            wBtn.id = "tl-spot-way";
+            wBtn.textContent = "Copy /way";
+            wBtn.title = curMeta.way;
+            wBtn.addEventListener("click", function () {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(curMeta.way).catch(function () {});
+              }
+              wBtn.textContent = "Copied ✓";
+              setTimeout(function () { wBtn.textContent = "Copy /way"; }, 1400);
+            });
+            acts.appendChild(wBtn);
+          }
+          if (curMeta.jump) {
+            var jBtn = document.createElement("button");
+            jBtn.type = "button";
+            jBtn.className = "tl-atlas-btn primary";
+            jBtn.id = "tl-spot-jump";
+            jBtn.textContent = curMeta.jump.label;
+            jBtn.addEventListener("click", function () {
+              stopTlAtlasPlay();
+              if (curMeta.jump.view === "tracker") {
+                setView("tracker");
+                if (typeof window.__kareshOpenTrackerScope === "function") {
+                  window.__kareshOpenTrackerScope(curMeta.jump.scope || "story");
+                }
+              } else {
+                setView(curMeta.jump.view);
+                if (curMeta.jump.sub) setSubtab(curMeta.jump.view, curMeta.jump.sub);
+              }
+            });
+            acts.appendChild(jBtn);
+          }
+          var scrollCardBtn = document.createElement("button");
+          scrollCardBtn.type = "button";
+          scrollCardBtn.className = "tl-atlas-btn";
+          scrollCardBtn.id = "tl-spot-scroll";
+          scrollCardBtn.textContent = "Jump to Timeline Card ↓";
+          scrollCardBtn.addEventListener("click", function () {
+            var targetCard = document.querySelector('#tl-list .tl-item[data-tl-idx="' + tlAtlasIdx + '"]');
+            if (targetCard) {
+              targetCard.classList.add("open");
+              targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+          });
+          acts.appendChild(scrollCardBtn);
+          spot.appendChild(acts);
+        }
+
+        host.appendChild(spot);
+      }
+
       function renderTimeline() {
         renderTlFilters();
+        renderTimelineAtlas();
         var list = document.getElementById("tl-list");
         list.innerHTML = "";
         var shown = 0;
@@ -4458,8 +4932,9 @@
             return;
           }
           var li = document.createElement("li");
-          li.className = "tl-item";
+          li.className = "tl-item" + (ti === tlAtlasIdx ? " atlas-active" : "");
           li.setAttribute("data-cat", t.cat);
+          li.setAttribute("data-tl-idx", String(ti));
           var dot = document.createElement("span");
           dot.className = "tl-dot";
           li.appendChild(dot);
@@ -4497,6 +4972,19 @@
             tchip.textContent = SRC_TIER[tSrc[0]];
             top.appendChild(tchip);
           }
+          var locBtn = document.createElement("button");
+          locBtn.type = "button";
+          locBtn.className = "tl-locate-btn";
+          locBtn.textContent = "◎ Locate on Atlas";
+          locBtn.addEventListener("click", function () {
+            stopTlAtlasPlay();
+            tlAtlasIdx = ti;
+            renderTimelineAtlas();
+            syncTlListHighlight();
+            var atlasEl = document.getElementById("tl-atlas-card");
+            if (atlasEl && atlasEl.scrollIntoView) atlasEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+          top.appendChild(locBtn);
           card.appendChild(top);
 
           var bodyWrap = document.createElement("div");
