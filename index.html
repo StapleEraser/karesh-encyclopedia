@@ -1695,6 +1695,191 @@
       .beats { list-style: none; margin: 0; padding: 0; display: grid; gap: .85rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .beats li, .steps li { background: var(--bg-raise); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; display: flex; gap: .9rem; }
       .beats .num { font-family: "Cinzel", serif; font-weight: 700; font-size: 1.45rem; color: var(--gold); line-height: 1; padding-top: .15rem; flex: none; }
+      /* ================= INLINE CODEX SMART-LINKS & HOVER LORE CARDS ================= */
+      .lore-link {
+        all: unset;
+        display: inline;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        border-bottom: 1.5px dotted rgba(212, 168, 83, .72);
+        padding-bottom: 1px;
+        border-radius: 2px;
+        transition: color .14s ease, border-color .14s ease, background .14s ease;
+      }
+      .lore-link:hover, .lore-link:focus-visible {
+        color: var(--gold);
+        border-bottom-style: solid;
+        border-bottom-color: var(--gold);
+        background: var(--gold-soft);
+        outline: none;
+      }
+      .lore-link[data-lore-type="gloss"] {
+        border-bottom-color: rgba(45, 212, 191, .68);
+      }
+      .lore-link[data-lore-type="gloss"]:hover, .lore-link[data-lore-type="gloss"]:focus-visible {
+        color: var(--arcane);
+        border-bottom-color: var(--arcane);
+        background: var(--arcane-soft);
+      }
+      :root[data-theme="light"] .lore-link {
+        border-bottom-color: rgba(154, 107, 16, .65);
+      }
+      :root[data-theme="light"] .lore-link[data-lore-type="gloss"] {
+        border-bottom-color: rgba(11, 122, 134, .65);
+      }
+      .lore-hover-card {
+        position: fixed;
+        z-index: 1150;
+        width: 332px;
+        max-width: calc(100vw - 24px);
+        background: var(--bg-raise);
+        color: var(--ink);
+        border: 1px solid var(--line-strong);
+        border-radius: 14px;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, .58), 0 0 0 1px rgba(212, 168, 83, .14);
+        overflow: hidden;
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        animation: loreHcIn .14s ease-out;
+      }
+      :root[data-theme="light"] .lore-hover-card {
+        box-shadow: 0 16px 38px rgba(32, 24, 12, .22), 0 0 0 1px rgba(154, 107, 16, .18);
+      }
+      .lore-hover-card[hidden] { display: none !important; }
+      @keyframes loreHcIn {
+        from { opacity: 0; transform: translateY(4px) scale(.985); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      .lore-hc-plate {
+        position: relative;
+        width: 100%;
+        height: 112px;
+        overflow: hidden;
+        background: var(--bg-sink);
+        border-bottom: 1px solid var(--line);
+      }
+      .lore-hc-plate img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .lore-hc-body {
+        padding: .82rem .92rem .88rem;
+        display: flex;
+        flex-direction: column;
+        gap: .46rem;
+      }
+      .lore-hc-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .45rem;
+      }
+      .lore-hc-badges {
+        display: flex;
+        align-items: center;
+        gap: .36rem;
+        flex-wrap: wrap;
+      }
+      .lore-hc-gloss-badge {
+        display: inline-flex;
+        align-items: center;
+        font-size: .69rem;
+        font-weight: 700;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        padding: .16rem .48rem;
+        border-radius: 999px;
+        color: var(--arcane);
+        background: var(--arcane-soft);
+        border: 1px solid rgba(45, 212, 191, .35);
+      }
+      .lore-hc-close {
+        all: unset;
+        cursor: pointer;
+        width: 24px;
+        height: 24px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--ink-faint);
+        font-size: 1rem;
+        line-height: 1;
+        transition: background .14s, color .14s;
+      }
+      .lore-hc-close:hover, .lore-hc-close:focus-visible {
+        background: var(--bg-sink);
+        color: var(--ink);
+        outline: 1px solid var(--line-strong);
+      }
+      .lore-hc-title {
+        margin: 0;
+        font-family: "Cinzel", Georgia, serif;
+        font-size: 1rem;
+        line-height: 1.25;
+        color: var(--ink);
+      }
+      .lore-hc-sub {
+        margin: 0;
+        font-size: .82rem;
+        color: var(--gold);
+        line-height: 1.38;
+        font-weight: 500;
+      }
+      .lore-hc-desc {
+        margin: 0;
+        font-size: .84rem;
+        line-height: 1.5;
+        color: var(--ink-soft);
+      }
+      .lore-hc-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .45rem;
+        margin-top: .22rem;
+        padding-top: .52rem;
+        border-top: 1px solid var(--line);
+        flex-wrap: wrap;
+      }
+      .lore-hc-acts {
+        display: flex;
+        align-items: center;
+        gap: .4rem;
+        flex-wrap: wrap;
+      }
+      .lore-hc-btn {
+        font-family: inherit;
+        font-size: .77rem;
+        font-weight: 600;
+        padding: .34rem .68rem;
+        border-radius: 8px;
+        border: 1px solid var(--line-strong);
+        background: var(--bg-sink);
+        color: var(--ink);
+        cursor: pointer;
+        transition: border-color .14s, background .14s, color .14s;
+      }
+      .lore-hc-btn.primary {
+        background: var(--gold-soft);
+        border-color: rgba(212, 168, 83, .55);
+        color: var(--gold);
+      }
+      .lore-hc-btn.primary:hover, .lore-hc-btn.primary:focus-visible {
+        background: var(--gold);
+        color: var(--gold-ink);
+        border-color: var(--gold);
+      }
+      .lore-hc-btn:hover, .lore-hc-btn:focus-visible {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+      .lore-hc-hint {
+        font-size: .72rem;
+        color: var(--ink-faint);
+      }
       .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: .85rem; }
       .steps .num { font-family: "Cinzel", serif; font-weight: 700; font-size: 1.38rem; color: var(--arcane); line-height: 1; padding-top: .15rem; min-width: 1.55rem; flex: none; }
       .beats strong, .steps strong { display: block; font-size: 1.04rem; line-height: 1.35; margin-bottom: .28rem; color: var(--ink); }
@@ -2900,7 +3085,8 @@
         :root, :root[data-theme="dark"] { --bg: #fff; --bg-rail: #fff; --bg-raise: #fff; --bg-sink: #f6f4ef; --ink: #111; --ink-soft: #2b2b2b; --ink-faint: #555; --line: #ccc; --line-strong: #999; --gold: #5e3b00; --gold-soft: #f7ebd0; --gold-ink: #fff; --arcane: #075e6b; --arcane-soft: #eef7f6; --sand: #7d5510; --sand-soft: #faf3e0; --danger: #8f2340; --danger-soft: #fceef2; --good: #245c2a; --good-soft: #edf6ec; --shadow: none; color-scheme: light; }
         body { background: #fff; color: #111; font-size: 10.5pt; }
         .app-shell { display: block; }
-        .sidebar, .topbar, .bottom-nav, .skip-link, .scrim, .sheet, .chron-copy, .quick-actions, .comp-actions, .deck-split, .filters, .tl-tools, .tl-toggle, .subtabs, .quiz-actions, .ex-meta, .codex-index, .trk-toolbar, .trk-upnext-actions, .trk-bulk-btn, .trk-reset-controls { display: none !important; }
+        .sidebar, .topbar, .bottom-nav, .skip-link, .scrim, .sheet, .lore-hover-card, .chron-copy, .quick-actions, .comp-actions, .deck-split, .filters, .tl-tools, .tl-toggle, .subtabs, .quiz-actions, .ex-meta, .codex-index, .trk-toolbar, .trk-upnext-actions, .trk-bulk-btn, .trk-reset-controls { display: none !important; }
+        .lore-link { border-bottom: none !important; background: none !important; color: inherit !important; }
         .stage { max-width: none; padding: 0; }
         .view-panel.active, .subpanel.active { display: block !important; }
         .codex-workspace { display: block; }
@@ -3198,6 +3384,7 @@
                     <button type="button" class="reader-ctrl-btn" id="reader-rate-btn" title="Change narration speed" hidden>1.0×</button>
                     <button type="button" class="reader-ctrl-btn" id="reader-size-dec" title="Decrease reading text size" aria-label="Decrease reading text size">A−</button>
                     <button type="button" class="reader-ctrl-btn" id="reader-size-inc" title="Increase reading text size" aria-label="Increase reading text size">A+</button>
+                    <button type="button" class="reader-ctrl-btn" id="reader-links-btn" aria-pressed="true" title="Toggle inline Codex smart-links across lore prose">Links: On</button>
                     <button type="button" class="reader-ctrl-btn" id="reader-focus-btn" aria-pressed="false" title="Toggle distraction-free Focus Reader mode">Focus</button>
                   </div>
                 </div>
@@ -3596,6 +3783,8 @@
       <button type="button" class="sheet-close" id="backup-sheet-close" aria-label="Close backup and share">×</button>
       <div id="backup-sheet-body"></div>
     </div>
+
+    <div class="lore-hover-card" id="lore-hover-card" role="dialog" aria-label="Lore quick preview" hidden></div>
 
     <script>
       /* ================= TIMELINE DATA ================= */
@@ -4180,6 +4369,7 @@
       var mainStage = document.getElementById("main-stage");
       function setView(viewName, opts) {
         if (!document.getElementById("view-" + viewName)) return;
+        if (typeof hideLoreHoverCard === "function") hideLoreHoverCard();
         activeView = viewName;
         document.querySelectorAll(".view-panel").forEach(function (p) {
           p.classList.toggle("active", p.getAttribute("data-panel") === viewName);
@@ -4194,6 +4384,7 @@
       }
       window.setActiveView = setView;
       function setSubtab(group, sub) {
+        if (typeof hideLoreHoverCard === "function") hideLoreHoverCard();
         var bar = document.querySelector('[data-subtabs="' + group + '"]');
         if (!bar) return;
         bar.querySelectorAll(".subtab-btn").forEach(function (b) {
@@ -4212,6 +4403,612 @@
           b.addEventListener("click", function () { setSubtab(grp, b.getAttribute("data-sub")); });
         });
       });
+
+      /* ---------- Inline Codex Smart-Links & Rich Hover Lore Cards (v2.4) ---------- */
+      var SMART_LINKS_KEY = "karesh-smartlinks-v1";
+      var smartLinksEnabled = true;
+      try {
+        if (localStorage.getItem(SMART_LINKS_KEY) === "off") smartLinksEnabled = false;
+      } catch (e) {}
+
+      var GLOSS_CATALOG = {};
+      (function buildGlossaryCatalog() {
+        var keyByHeading = {
+          "nexus-king / nexus-prince": "nexus-rank",
+          "the wasting": "wasting",
+          "reshii": "reshii",
+          "the radiant song": "radiant-song",
+          "worldsoul": "worldsoul",
+          "untethered space": "untethered",
+          "black blood": "black-blood",
+          "cartel": "cartel"
+        };
+        document.querySelectorAll("#glossary .gloss-card").forEach(function (card) {
+          var h3 = card.querySelector("h3");
+          var p = card.querySelector("p");
+          if (!h3 || !p) return;
+          var title = h3.textContent.trim();
+          var gKey = keyByHeading[title.toLowerCase()];
+          if (!gKey) return;
+          var shieldAttr = card.getAttribute("data-shield");
+          var openBtn = card.querySelector("[data-open]");
+          card.setAttribute("data-gloss-key", gKey);
+          GLOSS_CATALOG[gKey] = {
+            key: gKey,
+            title: title,
+            def: p.textContent.replace(/\s+/g, " ").trim(),
+            shield: shieldAttr !== null ? parseInt(shieldAttr, 10) : null,
+            openId: openBtn ? openBtn.getAttribute("data-open") : null,
+            el: card
+          };
+        });
+      })();
+
+      var SMART_TERMS = (function buildSmartTerms() {
+        var raw = [
+          /* 31 Verified Codex Entries */
+          { p: "Dimensius the All-Devouring", type: "codex", id: "dimensius" },
+          { p: "Dimensius", type: "codex", id: "dimensius" },
+          { p: "Xal'atath, the Harbinger", type: "codex", id: "xalatath" },
+          { p: "Xal'atath", type: "codex", id: "xalatath" },
+          { p: "Locus-Walker", type: "codex", id: "locus" },
+          { p: "Nexus-King Salhadaar", type: "codex", id: "salhadaar" },
+          { p: "Salhadaar", type: "codex", id: "salhadaar" },
+          { p: "Ve'nari", type: "codex", id: "venari" },
+          { p: "Alleria Windrunner", type: "codex", id: "alleria" },
+          { p: "Alleria", type: "codex", id: "alleria" },
+          { p: "Nexus-Prince Shaffar", type: "codex", id: "shaffar" },
+          { p: "Shaffar", type: "codex", id: "shaffar" },
+          { p: "The Ethereum", type: "codex", id: "ethereum" },
+          { p: "Ethereum", type: "codex", id: "ethereum" },
+          { p: "The Consortium", type: "codex", id: "consortium" },
+          { p: "Consortium", type: "codex", id: "consortium" },
+          { p: "The Protectorate", type: "codex", id: "protectorate" },
+          { p: "Protectorate", type: "codex", id: "protectorate" },
+          { p: "The Shadowguard", type: "codex", id: "shadowguard" },
+          { p: "Shadowguard", type: "codex", id: "shadowguard" },
+          { p: "The Brokers", type: "codex", id: "brokers" },
+          { p: "Brokers", type: "codex", id: "brokers" },
+          { p: "The K'aresh Trust", type: "codex", id: "trust" },
+          { p: "K'aresh Trust", type: "codex", id: "trust" },
+          { p: "Tazavesh, the Veiled Market", type: "codex", id: "tazavesh" },
+          { p: "Tazavesh", type: "codex", id: "tazavesh" },
+          { p: "Manaforge Omega", type: "codex", id: "manaforge" },
+          { p: "The Dark Heart", type: "codex", id: "darkheart" },
+          { p: "Dark Heart", type: "codex", id: "darkheart" },
+          { p: "Reshii Ribbons", type: "codex", id: "reshii" },
+          { p: "Reshii Ribbon", type: "codex", id: "reshii" },
+          { p: "Reshii Wraps", type: "codex", id: "reshii" },
+          { p: "Reshii", type: "codex", id: "reshii" },
+          { p: "The Ravel", type: "codex", id: "ravel" },
+          { p: "Ravel", type: "codex", id: "ravel" },
+          { p: "Worldsoul of K'aresh", type: "codex", id: "worldsoul" },
+          { p: "the Oracles", type: "codex", id: "worldsoul" },
+          { p: "Soul-Scribe", type: "codex", id: "soulscribe" },
+          { p: "Eco-Dome Al'dani", type: "codex", id: "ecodomes" },
+          { p: "Ecological Succession", type: "codex", id: "ecodomes" },
+          { p: "Eco-Domes", type: "codex", id: "ecodomes" },
+          { p: "Eco-Dome", type: "codex", id: "ecodomes" },
+          { p: "Untethered Space", type: "codex", id: "untethered" },
+          { p: "Phase Diving", type: "codex", id: "untethered" },
+          { p: "Nexus-Prince Haramad", type: "codex", id: "haramad" },
+          { p: "Haramad", type: "codex", id: "haramad" },
+          { p: "L'ura, the Dark Naaru", type: "codex", id: "lura" },
+          { p: "L'ura", type: "codex", id: "lura" },
+          { p: "Phase-Thief Azir", type: "codex", id: "azir" },
+          { p: "Azir", type: "codex", id: "azir" },
+          { p: "The Wastelanders", type: "codex", id: "wastelanders" },
+          { p: "Wastelanders", type: "codex", id: "wastelanders" },
+          { p: "The Devouring Host", type: "codex", id: "devouringhost" },
+          { p: "Devouring Host", type: "codex", id: "devouringhost" },
+          { p: "Jastor Gallywix", type: "codex", id: "gallywix" },
+          { p: "Gallywix", type: "codex", id: "gallywix" },
+          { p: "Arator the Redeemer", type: "codex", id: "arator" },
+          { p: "Arator", type: "codex", id: "arator" },
+          { p: "Commander Ameer", type: "codex", id: "ameer" },
+          { p: "Ameer", type: "codex", id: "ameer" },
+          { p: "K'aresh", type: "codex", id: "karesh" },
+          /* Verified Glossary Terms */
+          { p: "Nexus-King", type: "gloss", id: "nexus-rank" },
+          { p: "Nexus-Prince", type: "gloss", id: "nexus-rank" },
+          { p: "The Wasting", type: "gloss", id: "wasting", ci: true },
+          { p: "The Radiant Song", type: "gloss", id: "radiant-song" },
+          { p: "Radiant Song", type: "gloss", id: "radiant-song" },
+          { p: "Black Blood", type: "gloss", id: "black-blood" },
+          { p: "Worldsoul", type: "gloss", id: "worldsoul", ci: true },
+          { p: "Cartel Ve", type: "gloss", id: "cartel" },
+          { p: "Cartels", type: "gloss", id: "cartel" },
+          { p: "Cartel", type: "gloss", id: "cartel" }
+        ];
+        return raw.filter(function (t) {
+          return t.type === "codex" ? !!byId[t.id] : !!GLOSS_CATALOG[t.id];
+        }).map(function (t) {
+          t.lower = t.p.toLowerCase();
+          t.key = t.type + ":" + t.id;
+          return t;
+        }).sort(function (a, b) {
+          return b.p.length - a.p.length;
+        });
+      })();
+
+      function isSmartWordChar(ch) {
+        if (!ch) return false;
+        var c = ch.charCodeAt(0);
+        return (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || (c >= 48 && c <= 57) || ch === "'" || ch === "\u2019" || ch === "-";
+      }
+      function isSmartTargetAllowed(t) {
+        if (!t) return false;
+        if (t.type === "codex") {
+          return !!byId[t.id] && !entryGated(t.id);
+        }
+        var g = GLOSS_CATALOG[t.id];
+        if (!g) return false;
+        if (companionCp >= 0 && typeof g.shield === "number" && companionCp < g.shield) return false;
+        return true;
+      }
+      function stripSmartLinks(root) {
+        if (!root) return;
+        var links = root.querySelectorAll("button.lore-link");
+        if (!links.length) return;
+        for (var i = 0; i < links.length; i++) {
+          var b = links[i];
+          if (b.parentNode) b.parentNode.replaceChild(document.createTextNode(b.textContent), b);
+        }
+        root.normalize();
+      }
+      var SMART_SKIP_TAGS = { A: 1, BUTTON: 1, SCRIPT: 1, STYLE: 1, SVG: 1, INPUT: 1, TEXTAREA: 1, SELECT: 1, CODE: 1, PRE: 1, H1: 1, H2: 1, H3: 1, H4: 1, FIGCAPTION: 1 };
+      function shouldSkipSmartParent(el) {
+        while (el && el.nodeType === 1) {
+          if (SMART_SKIP_TAGS[el.tagName]) return true;
+          if (el.classList && (
+            el.classList.contains("is-locked") ||
+            el.classList.contains("shield-lock-note") ||
+            el.classList.contains("src-line") ||
+            el.classList.contains("src-note-only") ||
+            el.classList.contains("who-links") ||
+            el.classList.contains("boss-comp-bar") ||
+            el.classList.contains("boss-card-foot") ||
+            el.classList.contains("boss-loot-row") ||
+            el.classList.contains("gated-last") ||
+            el.classList.contains("tl-top") ||
+            el.classList.contains("tl-spot-acts") ||
+            el.classList.contains("tl-spot-meta") ||
+            el.classList.contains("see") ||
+            (el.classList.contains("spoiler-wrap") && !el.classList.contains("revealed"))
+          )) return true;
+          if (el.id === "midnight-spoiler" && !el.classList.contains("revealed")) return true;
+          el = el.parentElement;
+        }
+        return false;
+      }
+      function findFirstSmartMatch(normText, normLower, startPos, seen) {
+        var best = null;
+        for (var i = 0; i < SMART_TERMS.length; i++) {
+          var term = SMART_TERMS[i];
+          if (seen[term.key]) continue;
+          if (!isSmartTargetAllowed(term)) continue;
+          var hay = term.ci ? normLower : normText;
+          var needle = term.ci ? term.lower : term.p;
+          var pos = startPos;
+          while (pos < hay.length) {
+            var idx = hay.indexOf(needle, pos);
+            if (idx === -1) break;
+            if (best && idx > best.idx) break;
+            var endIdx = idx + needle.length;
+            var before = idx > 0 ? normText.charAt(idx - 1) : "";
+            var after = endIdx < normText.length ? normText.charAt(endIdx) : "";
+            var afterOk = !isSmartWordChar(after);
+            if (!afterOk && after === "'" && endIdx + 1 < normText.length) {
+              var ch2 = normText.charAt(endIdx + 1);
+              var ch3 = endIdx + 2 < normText.length ? normText.charAt(endIdx + 2) : "";
+              if ((ch2 === "s" || ch2 === "S") && !isSmartWordChar(ch3)) afterOk = true;
+            }
+            if (!isSmartWordChar(before) && afterOk) {
+              if (!best || idx < best.idx || (idx === best.idx && needle.length > best.len)) {
+                best = { idx: idx, len: needle.length, term: term };
+              }
+              break;
+            }
+            pos = idx + 1;
+          }
+        }
+        return best;
+      }
+      function linkifySmartContainer(container, opts) {
+        if (!smartLinksEnabled || !container) return;
+        var seen = (opts && opts.seen) || {};
+        if (opts && opts.selfId) seen["codex:" + opts.selfId] = true;
+        if (opts && opts.selfGloss) seen["gloss:" + opts.selfGloss] = true;
+        var textNodes = [];
+        var walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+        var cur;
+        while ((cur = walker.nextNode())) {
+          if (!cur.nodeValue || cur.nodeValue.length < 4) continue;
+          if (!cur.parentElement || shouldSkipSmartParent(cur.parentElement)) continue;
+          textNodes.push(cur);
+        }
+        for (var n = 0; n < textNodes.length; n++) {
+          var node = textNodes[n];
+          var rawText = node.nodeValue;
+          var normText = rawText.replace(/\u2019/g, "'");
+          var normLower = normText.toLowerCase();
+          var pos = 0;
+          var frag = null;
+          while (pos < rawText.length) {
+            var m = findFirstSmartMatch(normText, normLower, pos, seen);
+            if (!m) break;
+            if (!frag) frag = document.createDocumentFragment();
+            if (m.idx > pos) frag.appendChild(document.createTextNode(rawText.slice(pos, m.idx)));
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "lore-link";
+            btn.setAttribute("data-lore-type", m.term.type);
+            btn.setAttribute("data-lore-id", m.term.id);
+            btn.textContent = rawText.slice(m.idx, m.idx + m.len);
+            frag.appendChild(btn);
+            seen[m.term.key] = true;
+            pos = m.idx + m.len;
+          }
+          if (frag) {
+            if (pos < rawText.length) frag.appendChild(document.createTextNode(rawText.slice(pos)));
+            if (node.parentNode) node.parentNode.replaceChild(frag, node);
+          }
+        }
+      }
+
+      var STATIC_SMART_SELECTORS = [
+        "#story .beats > li",
+        "#twist .versus .col",
+        "#twist > div:not(.versus)",
+        "#split .split-root",
+        "#split .branch",
+        "#glance .glance-row",
+        "#grudges .grudge-row",
+        "#glossary .gloss-card",
+        "#playorder .steps > li",
+        "#decoder .steps > li",
+        "#bosses .steps > li",
+        "#bosses div[data-shield]",
+        "#paladin .callout",
+        "#midnight .steps > li",
+        "#threads .beats > li"
+      ];
+      function refreshStaticSmartLinks() {
+        STATIC_SMART_SELECTORS.forEach(function (sel) {
+          document.querySelectorAll(sel).forEach(function (card) {
+            stripSmartLinks(card);
+            if (!smartLinksEnabled) return;
+            if (card.classList.contains("is-locked")) return;
+            var gKey = card.getAttribute("data-gloss-key");
+            var opts = gKey ? { selfGloss: gKey } : {};
+            if (gKey && GLOSS_CATALOG[gKey] && GLOSS_CATALOG[gKey].openId) {
+              opts.selfId = GLOSS_CATALOG[gKey].openId;
+            }
+            linkifySmartContainer(card, opts);
+          });
+        });
+      }
+
+      /* Rich Hover Lore Card (#lore-hover-card) */
+      var loreHoverCard = document.getElementById("lore-hover-card");
+      var loreHoverAnchor = null;
+      var loreHoverShowTimer = null;
+      var loreHoverHideTimer = null;
+      var lastPointerType = "mouse";
+      document.addEventListener("pointerdown", function (ev) {
+        if (ev.pointerType) lastPointerType = ev.pointerType;
+      }, true);
+
+      function isTouchInteraction() {
+        return lastPointerType === "touch" || (window.matchMedia && window.matchMedia("(hover: none)").matches);
+      }
+      function trimLoreSnippet(str, maxLen) {
+        if (!str) return "";
+        var clean = str.replace(/\s+/g, " ").trim();
+        if (clean.length <= maxLen) return clean;
+        var cut = clean.slice(0, maxLen);
+        var sp = cut.lastIndexOf(" ");
+        return (sp > maxLen * 0.6 ? cut.slice(0, sp) : cut) + "…";
+      }
+      function hideLoreHoverCard() {
+        clearTimeout(loreHoverShowTimer);
+        clearTimeout(loreHoverHideTimer);
+        loreHoverAnchor = null;
+        if (loreHoverCard) {
+          loreHoverCard.hidden = true;
+          loreHoverCard.innerHTML = "";
+        }
+      }
+      function scheduleHideLoreHoverCard(delay) {
+        clearTimeout(loreHoverShowTimer);
+        clearTimeout(loreHoverHideTimer);
+        loreHoverHideTimer = setTimeout(hideLoreHoverCard, typeof delay === "number" ? delay : 210);
+      }
+      function openCodexFromSmartLink(id, sourceEl) {
+        hideLoreHoverCard();
+        if (!byId[id] || entryGated(id)) return;
+        var inSheet = sourceEl && sourceEl.closest && !!sourceEl.closest("#sheet");
+        if (inSheet) {
+          openEntry(id, { forceSheet: true });
+          return;
+        }
+        if (window.innerWidth >= 960 && activeView === "encyclopedia") {
+          selectCodexEntry(id, { pushHistory: true, userAction: true });
+          var art = document.getElementById("codex-article");
+          if (art && art.scrollIntoView) art.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+        openEntry(id, { forceSheet: true });
+      }
+      function openGlossaryFromSmartLink(gKey) {
+        hideLoreHoverCard();
+        var g = GLOSS_CATALOG[gKey];
+        if (!g || !g.el) return;
+        if (companionCp >= 0 && typeof g.shield === "number" && companionCp < g.shield) return;
+        setView("lore", { keepScroll: true });
+        setSubtab("lore", "glossary");
+        g.el.scrollIntoView({ behavior: "smooth", block: "center" });
+        g.el.classList.add("search-hit");
+        setTimeout(function () { g.el.classList.remove("search-hit"); }, 2200);
+      }
+      function positionLoreHoverCard(anchor) {
+        if (!loreHoverCard || !anchor) return;
+        var rect = anchor.getBoundingClientRect();
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+        var cardW = loreHoverCard.offsetWidth || 332;
+        var cardH = loreHoverCard.offsetHeight || 190;
+        var left = rect.left + (rect.width / 2) - (cardW / 2);
+        left = Math.max(12, Math.min(vw - cardW - 12, left));
+        var top = rect.bottom + 10;
+        if (top + cardH > vh - 12 && rect.top - cardH - 10 >= 12) {
+          top = rect.top - cardH - 10;
+        } else if (top + cardH > vh - 12) {
+          top = Math.max(12, vh - cardH - 12);
+        }
+        loreHoverCard.style.left = Math.round(left) + "px";
+        loreHoverCard.style.top = Math.round(top) + "px";
+      }
+      function showLoreHoverCard(anchor) {
+        if (!loreHoverCard || !anchor) return;
+        var type = anchor.getAttribute("data-lore-type");
+        var id = anchor.getAttribute("data-lore-id");
+        if (!isSmartTargetAllowed({ type: type, id: id })) {
+          hideLoreHoverCard();
+          return;
+        }
+        clearTimeout(loreHoverHideTimer);
+        loreHoverAnchor = anchor;
+        loreHoverCard.innerHTML = "";
+
+        if (type === "codex") {
+          var e = byId[id];
+          if (!e) return;
+          var plate = PLATES[id];
+          if (plate && !entryGated(id)) {
+            var pDiv = document.createElement("div");
+            pDiv.className = "lore-hc-plate";
+            var img = document.createElement("img");
+            img.src = plate.thumb || plate.src;
+            img.alt = "";
+            img.loading = "eager";
+            img.decoding = "async";
+            if (plate.pos) img.style.objectPosition = plate.pos;
+            pDiv.appendChild(img);
+            loreHoverCard.appendChild(pDiv);
+          }
+          var body = document.createElement("div");
+          body.className = "lore-hc-body";
+          var top = document.createElement("div");
+          top.className = "lore-hc-top";
+          var badges = document.createElement("div");
+          badges.className = "lore-hc-badges";
+          var kb = document.createElement("span");
+          kb.className = "kind " + e.kind;
+          kb.textContent = KIND_LABEL[e.kind] || e.kind;
+          badges.appendChild(kb);
+          top.appendChild(badges);
+          var cls = document.createElement("button");
+          cls.type = "button";
+          cls.className = "lore-hc-close";
+          cls.setAttribute("aria-label", "Close preview");
+          cls.textContent = "×";
+          cls.addEventListener("click", hideLoreHoverCard);
+          top.appendChild(cls);
+          body.appendChild(top);
+
+          var h = document.createElement("h4");
+          h.className = "lore-hc-title";
+          h.textContent = e.name;
+          body.appendChild(h);
+          if (e.sub) {
+            var sub = document.createElement("p");
+            sub.className = "lore-hc-sub";
+            sub.textContent = e.sub;
+            body.appendChild(sub);
+          }
+          var desc = document.createElement("p");
+          desc.className = "lore-hc-desc";
+          desc.textContent = trimLoreSnippet(e.who, 155);
+          body.appendChild(desc);
+
+          var foot = document.createElement("div");
+          foot.className = "lore-hc-foot";
+          var acts = document.createElement("div");
+          acts.className = "lore-hc-acts";
+          var openBtn = document.createElement("button");
+          openBtn.type = "button";
+          openBtn.className = "lore-hc-btn primary";
+          openBtn.id = "lore-hc-open";
+          openBtn.textContent = "Open Dossier →";
+          openBtn.addEventListener("click", function () { openCodexFromSmartLink(id, anchor); });
+          acts.appendChild(openBtn);
+          foot.appendChild(acts);
+          if (!isTouchInteraction()) {
+            var hint = document.createElement("span");
+            hint.className = "lore-hc-hint";
+            hint.textContent = "Click term to open";
+            foot.appendChild(hint);
+          }
+          body.appendChild(foot);
+          loreHoverCard.appendChild(body);
+        } else {
+          var g = GLOSS_CATALOG[id];
+          if (!g) return;
+          var gBody = document.createElement("div");
+          gBody.className = "lore-hc-body";
+          var gTop = document.createElement("div");
+          gTop.className = "lore-hc-top";
+          var gBadge = document.createElement("span");
+          gBadge.className = "lore-hc-gloss-badge";
+          gBadge.textContent = "Glossary Term";
+          gTop.appendChild(gBadge);
+          var gCls = document.createElement("button");
+          gCls.type = "button";
+          gCls.className = "lore-hc-close";
+          gCls.setAttribute("aria-label", "Close preview");
+          gCls.textContent = "×";
+          gCls.addEventListener("click", hideLoreHoverCard);
+          gTop.appendChild(gCls);
+          gBody.appendChild(gTop);
+
+          var gh = document.createElement("h4");
+          gh.className = "lore-hc-title";
+          gh.textContent = g.title;
+          gBody.appendChild(gh);
+          var gd = document.createElement("p");
+          gd.className = "lore-hc-desc";
+          gd.textContent = trimLoreSnippet(g.def, 210);
+          gBody.appendChild(gd);
+
+          var gFoot = document.createElement("div");
+          gFoot.className = "lore-hc-foot";
+          var gActs = document.createElement("div");
+          gActs.className = "lore-hc-acts";
+          var gBtn = document.createElement("button");
+          gBtn.type = "button";
+          gBtn.className = "lore-hc-btn primary";
+          gBtn.id = "lore-hc-open";
+          gBtn.textContent = "View in Glossary →";
+          gBtn.addEventListener("click", function () { openGlossaryFromSmartLink(id); });
+          gActs.appendChild(gBtn);
+          if (g.openId && byId[g.openId] && !entryGated(g.openId)) {
+            var cBtn = document.createElement("button");
+            cBtn.type = "button";
+            cBtn.className = "lore-hc-btn";
+            cBtn.textContent = "Open Codex →";
+            cBtn.addEventListener("click", function () { openCodexFromSmartLink(g.openId, anchor); });
+            gActs.appendChild(cBtn);
+          }
+          gFoot.appendChild(gActs);
+          gBody.appendChild(gFoot);
+          loreHoverCard.appendChild(gBody);
+        }
+
+        loreHoverCard.hidden = false;
+        positionLoreHoverCard(anchor);
+      }
+
+      if (loreHoverCard) {
+        loreHoverCard.addEventListener("mouseenter", function () { clearTimeout(loreHoverHideTimer); });
+        loreHoverCard.addEventListener("mouseleave", function () { scheduleHideLoreHoverCard(180); });
+      }
+      document.addEventListener("mouseover", function (ev) {
+        if (isTouchInteraction()) return;
+        var link = ev.target && ev.target.closest ? ev.target.closest("button.lore-link") : null;
+        if (!link) return;
+        clearTimeout(loreHoverHideTimer);
+        if (loreHoverAnchor === link && loreHoverCard && !loreHoverCard.hidden) return;
+        clearTimeout(loreHoverShowTimer);
+        loreHoverShowTimer = setTimeout(function () { showLoreHoverCard(link); }, 120);
+      });
+      document.addEventListener("mouseout", function (ev) {
+        if (isTouchInteraction()) return;
+        var link = ev.target && ev.target.closest ? ev.target.closest("button.lore-link") : null;
+        if (!link) return;
+        if (ev.relatedTarget && loreHoverCard && loreHoverCard.contains(ev.relatedTarget)) return;
+        scheduleHideLoreHoverCard(200);
+      });
+      document.addEventListener("focusin", function (ev) {
+        var link = ev.target && ev.target.closest ? ev.target.closest("button.lore-link") : null;
+        if (!link || isTouchInteraction()) return;
+        showLoreHoverCard(link);
+      });
+      document.addEventListener("focusout", function (ev) {
+        var link = ev.target && ev.target.closest ? ev.target.closest("button.lore-link") : null;
+        if (!link) return;
+        setTimeout(function () {
+          if (loreHoverCard && loreHoverCard.contains(document.activeElement)) return;
+          if (document.activeElement && document.activeElement.classList && document.activeElement.classList.contains("lore-link")) return;
+          hideLoreHoverCard();
+        }, 120);
+      });
+      document.addEventListener("click", function (ev) {
+        var link = ev.target && ev.target.closest ? ev.target.closest("button.lore-link") : null;
+        if (link) {
+          ev.preventDefault();
+          var type = link.getAttribute("data-lore-type");
+          var id = link.getAttribute("data-lore-id");
+          if (isTouchInteraction()) {
+            if (loreHoverAnchor === link && loreHoverCard && !loreHoverCard.hidden) {
+              if (type === "codex") openCodexFromSmartLink(id, link);
+              else openGlossaryFromSmartLink(id);
+            } else {
+              showLoreHoverCard(link);
+            }
+          } else {
+            if (type === "codex") openCodexFromSmartLink(id, link);
+            else openGlossaryFromSmartLink(id);
+          }
+          return;
+        }
+        if (loreHoverCard && !loreHoverCard.hidden && !loreHoverCard.contains(ev.target)) {
+          hideLoreHoverCard();
+        }
+      });
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && loreHoverCard && !loreHoverCard.hidden) {
+          hideLoreHoverCard();
+        }
+      });
+      window.addEventListener("scroll", function () {
+        if (loreHoverCard && !loreHoverCard.hidden && !isTouchInteraction()) hideLoreHoverCard();
+      }, { passive: true });
+
+      var readerLinksBtn = document.getElementById("reader-links-btn");
+      function updateReaderLinksBtn() {
+        if (!readerLinksBtn) return;
+        readerLinksBtn.setAttribute("aria-pressed", smartLinksEnabled ? "true" : "false");
+        readerLinksBtn.textContent = smartLinksEnabled ? "Links: On" : "Links: Off";
+      }
+      updateReaderLinksBtn();
+      function refreshAllSmartLinks() {
+        hideLoreHoverCard();
+        if (!smartLinksEnabled) {
+          stripSmartLinks(document);
+        }
+        refreshStaticSmartLinks();
+        if (typeof renderTimeline === "function") renderTimeline();
+        if (typeof codexSelectedId === "string" && codexSelectedId && typeof renderEntryDossier === "function" && typeof codexEls !== "undefined") {
+          renderEntryDossier(codexSelectedId, codexEls, function (cid) {
+            selectCodexEntry(cid, { pushHistory: true, userAction: true });
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+        if (typeof currentSheetId === "string" && currentSheetId && sheet && sheet.classList.contains("open")) {
+          renderEntryDossier(currentSheetId, sheetEls, function (cid) { openEntry(cid, { forceSheet: true }); sheet.scrollTop = 0; });
+        } else if (typeof sheet !== "undefined" && sheet) {
+          stripSmartLinks(sheet);
+        }
+      }
+      if (readerLinksBtn) {
+        readerLinksBtn.addEventListener("click", function () {
+          smartLinksEnabled = !smartLinksEnabled;
+          try { localStorage.setItem(SMART_LINKS_KEY, smartLinksEnabled ? "on" : "off"); } catch (e) {}
+          updateReaderLinksBtn();
+          refreshAllSmartLinks();
+        });
+      }
 
       /* ---------- Shared Entry Dossier Renderer (Codex pane + Quick-peek sheet) ---------- */
       function renderEntryDossier(id, els, onConnClick) {
@@ -4259,8 +5056,12 @@
             els.plate.appendChild(fig);
           }
         }
+        var dossierSeen = {};
+        dossierSeen["codex:" + id] = true;
         els.who.textContent = e.who;
+        linkifySmartContainer(els.who, { selfId: id, seen: dossierSeen });
         els.why.textContent = e.why;
+        linkifySmartContainer(els.why, { selfId: id, seen: dossierSeen });
         var sInfo0 = ENTRY_SRC[e.id];
         els.src.textContent = sInfo0 ? (SRC_TIER[sInfo0[0]] + " — " + sInfo0[1]) : "";
         if (entryGated(id)) {
@@ -4273,12 +5074,16 @@
           var gb = document.createElement("button");
           gb.type = "button";
           gb.textContent = "Show it anyway";
-          gb.addEventListener("click", function () { els.last.textContent = e.last; });
+          gb.addEventListener("click", function () {
+            els.last.textContent = e.last;
+            linkifySmartContainer(els.last, { selfId: id, seen: dossierSeen });
+          });
           gate.appendChild(gp);
           gate.appendChild(gb);
           els.last.appendChild(gate);
         } else {
           els.last.textContent = e.last;
+          linkifySmartContainer(els.last, { selfId: id, seen: dossierSeen });
         }
         els.conn.innerHTML = "";
         e.conn.forEach(function (cid) {
@@ -4824,6 +5629,7 @@
           var sBody = document.createElement("p");
           sBody.className = "tl-spot-body";
           sBody.textContent = curEv.body;
+          linkifySmartContainer(sBody);
           spot.appendChild(sBody);
 
           if (curEv.who && curEv.who.length) {
@@ -5007,11 +5813,16 @@
             btn.type = "button";
             btn.className = "spoiler-btn";
             btn.textContent = "Tap to reveal spoiler";
-            btn.addEventListener("click", function () { wrap.classList.add("revealed"); updateTlExpandBtn(); });
+            btn.addEventListener("click", function () {
+              wrap.classList.add("revealed");
+              linkifySmartContainer(bodyWrap);
+              updateTlExpandBtn();
+            });
             wrap.appendChild(bodyWrap);
             wrap.appendChild(btn);
             card.appendChild(wrap);
           } else {
+            linkifySmartContainer(bodyWrap);
             card.appendChild(bodyWrap);
           }
 
@@ -5766,6 +6577,7 @@
       if (midnightBtn) {
         midnightBtn.addEventListener("click", function () {
           document.getElementById("midnight-spoiler").classList.add("revealed");
+          refreshStaticSmartLinks();
           if (typeof runSearch === "function" && typeof gsInput !== "undefined" && gsInput && gsInput.value.trim()) runSearch();
         });
       }
@@ -6616,6 +7428,19 @@
         renderTimeline();
         renderExplorer();
         applyShield();
+        hideLoreHoverCard();
+        refreshStaticSmartLinks();
+        if (codexSelectedId) {
+          renderEntryDossier(codexSelectedId, codexEls, function (cid) {
+            selectCodexEntry(cid, { pushHistory: true, userAction: true });
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+        if (currentSheetId && sheet && sheet.classList.contains("open")) {
+          renderEntryDossier(currentSheetId, sheetEls, function (cid) { openEntry(cid, { forceSheet: true }); sheet.scrollTop = 0; });
+        } else if (sheet) {
+          stripSmartLinks(sheet);
+        }
         if (typeof updateScore === "function") updateScore();
         renderChronicle();
         if (typeof window.__kareshRenderTracker === "function") window.__kareshRenderTracker();
@@ -6646,6 +7471,7 @@
         }
       });
       buildPicker();
+      refreshStaticSmartLinks();
     </script>
     <script>
       /* ================= PLAY-ALONG SYNC (KareshSync import) ================= */
