@@ -1,4 +1,4 @@
-const CACHE_NAME = "karesh-codex-v3-1b";
+const CACHE_NAME = "karesh-codex-v3-2";
 const PRECACHE_URLS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
